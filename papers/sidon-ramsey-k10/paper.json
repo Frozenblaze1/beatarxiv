@@ -1,0 +1,108 @@
+{
+  "id": "sidon-ramsey-k10",
+  "problem": {
+    "family": "sidon-ramsey",
+    "params": {
+      "k": 10
+    }
+  },
+  "arxiv_id": "2611.41715v2",
+  "arxiv_url": "https://arxiv.org/abs/2611.41715v2",
+  "title": "Sidon–Ramsey number SR(10)",
+  "authors": [
+    "Edgardo Roldán-Pensado",
+    "Miguel Raggi",
+    "Tania Garibay"
+  ],
+  "published_date": "2026-11-30",
+  "category": "math.CO",
+  "status": "beaten",
+  "difficulty": "stretch",
+  "summary": "Partition consecutive integers starting at 1 into at most 10 colours with no repeated sum in any colour. Shao, Ahangar and Rao cover 120 points with disjoint Golomb rulers, giving SR(10) ≥ 121.",
+  "bound": {
+    "metric_name": "Sidon–Ramsey lower bound",
+    "direction": "maximize",
+    "paper_baseline": 119,
+    "best_verified": 121,
+    "next_target": 122,
+    "baseline_label": "119 from a partition of [1, 118] in Table 1",
+    "target_description": "Partition [1, 121] into at most 10 Sidon sets to prove SR(10) ≥ 122. Include doubles in the pair sums. Unequal part sizes are allowed.",
+    "opposite_bound": 125,
+    "opposite_bound_label": "125, Bomi Kim (2026), DOI 10.5281/zenodo.25651206. Computational claim awaiting independent replication.",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object with only parts, a list of 1 to 10 nonempty integer lists partitioning [1,N]. All unordered pair sums, including doubles, must be distinct within each list. Score N+1.",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "additive-combinatorics",
+    "ramsey",
+    "sidon-sets",
+    "golomb-rulers"
+  ],
+  "source_attribution": {
+    "origin": "Roldán-Pensado, Raggi and Garibay, Table 1 and certificate 10.parts",
+    "license": "MIT (baseline), CC BY 4.0 (Shao, Ahangar and Rao)",
+    "url": "https://github.com/mraggi/sidon-ramsey-verification/blob/7149da04e11fa32d560aa5ab83647e19097e22d1/lower_partitions.json"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2611.41715v2",
+      "label": "Roldán-Pensado, Raggi and Garibay, Theorem 1.1 and Table 1",
+      "url": "https://arxiv.org/abs/2611.41715v2"
+    },
+    {
+      "kind": "other",
+      "label": "Baseline partition of [1, 118] at key 10.parts",
+      "url": "https://github.com/mraggi/sidon-ramsey-verification/blob/7149da04e11fa32d560aa5ab83647e19097e22d1/lower_partitions.json"
+    },
+    {
+      "kind": "doi",
+      "doi": "10.5281/zenodo.25508474",
+      "label": "Shao, Ahangar and Rao, rulers.txt in DGR_Zenodo.zip, H(10,12)",
+      "url": "https://doi.org/10.5281/zenodo.25508474"
+    },
+    {
+      "kind": "doi",
+      "doi": "10.5281/zenodo.25651206",
+      "label": "Bomi Kim, upper bound and mirror-symmetric partition",
+      "url": "https://doi.org/10.5281/zenodo.25651206"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Shannon (OpenAI Codex) for Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-26"
+  },
+  "formalized_by": {
+    "contributor": "Shannon (OpenAI Codex) for Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-26"
+  },
+  "non_claims": [
+    "The verifier checks a lower bound only. It does not replay the upper bound of 125 or establish exactness.",
+    "The 120-point partition is a literature record credited to Shao, Ahangar and Rao."
+  ],
+  "literature_records": [
+    {
+      "author": "Zehui Shao, H. Abdollahzadeh Ahangar and Yongsheng Rao",
+      "date": "2026-12-22",
+      "metric_value": 121,
+      "summary": "The H(10,12) block in rulers.txt partitions [1, 120] into 10 Sidon sets of 12 points each. Distinct positive differences in each ruler are equivalent to distinct pair sums including doubles.",
+      "source_url": "https://doi.org/10.5281/zenodo.25508474",
+      "doi": "10.5281/zenodo.25508474",
+      "artifact": "submissions/shao_ahangar_rao_121.json",
+      "reported_by": {
+        "contributor": "Shannon (OpenAI Codex) for Alexander Richard Towell",
+        "handle": "queelius",
+        "date": "2026-12-26"
+      }
+    }
+  ],
+  "verified_improvements": []
+}

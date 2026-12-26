@@ -1,0 +1,6 @@
+{
+  "description": "Partition from lower_partitions.json at key 10.parts, MIT notice in README.",
+  "files": {
+    "data/baseline.json": "8d77a4efdead9ade0706e3a0efb04b09814bc22a7f4365f20204a709d61f8630"
+  }
+}

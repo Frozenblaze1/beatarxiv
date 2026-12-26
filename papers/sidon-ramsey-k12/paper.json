@@ -1,0 +1,102 @@
+{
+  "id": "sidon-ramsey-k12",
+  "problem": {
+    "family": "sidon-ramsey",
+    "params": {
+      "k": 12
+    }
+  },
+  "arxiv_id": "2611.41715v2",
+  "arxiv_url": "https://arxiv.org/abs/2611.41715v2",
+  "title": "Sidon–Ramsey number SR(12)",
+  "authors": [
+    "Edgardo Roldán-Pensado",
+    "Miguel Raggi",
+    "Tania Garibay"
+  ],
+  "published_date": "2026-11-30",
+  "category": "math.CO",
+  "status": "beaten",
+  "difficulty": "stretch",
+  "summary": "Partition consecutive integers starting at 1 into at most 12 colours with no repeated sum in any colour. Shao, Ahangar and Rao cover 156 points with disjoint Golomb rulers, giving SR(12) ≥ 157.",
+  "bound": {
+    "metric_name": "Sidon–Ramsey lower bound",
+    "direction": "maximize",
+    "paper_baseline": 155,
+    "best_verified": 157,
+    "next_target": 158,
+    "baseline_label": "155 from a partition of [1, 154] in Table 1",
+    "target_description": "Partition [1, 157] into at most 12 Sidon sets to prove SR(12) ≥ 158. Include doubles in the pair sums. Unequal part sizes are allowed.",
+    "opposite_bound": 185,
+    "opposite_bound_label": "185, Roldán-Pensado, Raggi and Garibay, Theorem 1.1 and Table 1.",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object with only parts, a list of 1 to 12 nonempty integer lists partitioning [1,N]. All unordered pair sums, including doubles, must be distinct within each list. Score N+1.",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "additive-combinatorics",
+    "ramsey",
+    "sidon-sets",
+    "golomb-rulers"
+  ],
+  "source_attribution": {
+    "origin": "Roldán-Pensado, Raggi and Garibay, Table 1 and certificate 12.parts",
+    "license": "MIT (baseline), CC BY 4.0 (Shao, Ahangar and Rao)",
+    "url": "https://github.com/mraggi/sidon-ramsey-verification/blob/7149da04e11fa32d560aa5ab83647e19097e22d1/lower_partitions.json"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2611.41715v2",
+      "label": "Roldán-Pensado, Raggi and Garibay, Theorem 1.1 and Table 1",
+      "url": "https://arxiv.org/abs/2611.41715v2"
+    },
+    {
+      "kind": "other",
+      "label": "Baseline partition of [1, 154] at key 12.parts",
+      "url": "https://github.com/mraggi/sidon-ramsey-verification/blob/7149da04e11fa32d560aa5ab83647e19097e22d1/lower_partitions.json"
+    },
+    {
+      "kind": "doi",
+      "doi": "10.5281/zenodo.25508474",
+      "label": "Shao, Ahangar and Rao, rulers.txt in DGR_Zenodo.zip, H(12,13)",
+      "url": "https://doi.org/10.5281/zenodo.25508474"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Shannon (OpenAI Codex) for Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-26"
+  },
+  "formalized_by": {
+    "contributor": "Shannon (OpenAI Codex) for Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-26"
+  },
+  "non_claims": [
+    "The verifier checks a lower bound only. It does not replay the upper bound of 185 or establish exactness.",
+    "The 156-point partition is a literature record credited to Shao, Ahangar and Rao."
+  ],
+  "literature_records": [
+    {
+      "author": "Zehui Shao, H. Abdollahzadeh Ahangar and Yongsheng Rao",
+      "date": "2026-12-22",
+      "metric_value": 157,
+      "summary": "The H(12,13) block in rulers.txt partitions [1, 156] into 12 Sidon sets of 13 points each. Distinct positive differences in each ruler are equivalent to distinct pair sums including doubles.",
+      "source_url": "https://doi.org/10.5281/zenodo.25508474",
+      "doi": "10.5281/zenodo.25508474",
+      "artifact": "submissions/shao_ahangar_rao_157.json",
+      "reported_by": {
+        "contributor": "Shannon (OpenAI Codex) for Alexander Richard Towell",
+        "handle": "queelius",
+        "date": "2026-12-26"
+      }
+    }
+  ],
+  "verified_improvements": []
+}
