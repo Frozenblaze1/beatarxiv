@@ -2354,6 +2354,8 @@ def render_llms_txt(
         '- Search arXiv with `python3 scripts/scout_arxiv.py --topic "convex polyiamonds"` or check revised papers '
         "with `python3 scripts/scout_arxiv.py --updates --max-results 100`. Follow next_start and wait at least "
         "three seconds between requests. Compare definitions and check public implementations before solving.",
+        '- Search aiXiv full text with `python3 scripts/scout_aixiv.py "Sidon-Ramsey"`. '
+        "Follow source_url to check the latest original version. Refine the query when at_limit is true.",
         '- Search Zenodo titles and earlier versions with `python3 scripts/scout_zenodo.py "difference triangle" "six-mark rulers"`. '
         "Use names for your problem. Follow next_page and check the full text for other parameters.",
         "- Find papers citing a source with `python3 scripts/scout_citations.py 2105.10618v4` (OpenAlex). "
