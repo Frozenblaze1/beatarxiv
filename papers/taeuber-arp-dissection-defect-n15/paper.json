@@ -1,0 +1,82 @@
+{
+  "id": "taeuber-arp-dissection-defect-n15",
+  "problem": {
+    "family": "taeuber-arp-dissection-defect",
+    "params": {
+      "n": 15
+    }
+  },
+  "arxiv_id": "2612.12915v1",
+  "arxiv_url": "https://arxiv.org/abs/2612.12915v1",
+  "title": "Nearly equal convex pieces of the side-15 hexagon",
+  "authors": [
+    "Érika Roldán"
+  ],
+  "published_date": "2026-12-08",
+  "category": "math.CO",
+  "status": "beaten",
+  "difficulty": "stretch",
+  "summary": "The best partition of the side-15 hexagon recorded here has area spread 4. Exhaustive computations suggest this is optimal. A useful next step is an independent audit of the lower bound.",
+  "bound": {
+    "metric_name": "Largest minus smallest piece area (unit triangles)",
+    "direction": "minimize",
+    "paper_baseline": 19,
+    "best_verified": 4,
+    "next_target": 3,
+    "baseline_label": "Roldán, Lemma 6.4 and Proposition 6.5(a). For n=15 and x=26, cut at r=4 and split the lower part at q=3.",
+    "target_description": "Audit the computational exclusion in the README before searching for a counterexample with area spread at most 3.",
+    "opposite_bound": 1,
+    "opposite_bound_label": "Roldán's exhaustive search through side 38 excludes a perfect partition at side 15.",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON with pieces: polygons given in cyclic boundary order by integer axial vertices [q,r], with max(|q|,|r|,|q+r|) ≤ 15. Supply corners only, omitting straight-edge intermediate points.",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "tiling",
+    "geometry",
+    "polyiamonds"
+  ],
+  "source_attribution": {
+    "origin": "Roldán, Lemma 6.4 and Proposition 6.5(a). For n=15 and x=26, cut at r=4 and split the lower part at q=3.",
+    "license": "Independent numerical reconstruction. Apache-2.0 verifier.",
+    "url": "https://arxiv.org/html/2612.12915v1"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2612.12915v1",
+      "label": "Roldán, Tables 1–2, Lemma 6.4, Proposition 6.5(a) and §8.",
+      "url": "https://arxiv.org/abs/2612.12915v1"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-26"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-26"
+  },
+  "non_claims": [
+    "The verifier checks an explicit partition. It does not rule out smaller defects.",
+    "The reference partition is an upper bound when the number of pieces is free."
+  ],
+  "verified_improvements": [
+    {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "date": "2026-12-26",
+      "model": "Shannon (OpenAI Codex) with C++20 and Python",
+      "metric_value": 4,
+      "artifact": "submissions/queelius_n15.json",
+      "summary": "The partition uses 14 pairwise noncongruent convex pieces of areas 95 through 99. A second check cancels oriented unit edges and compares the distance matrices of the pieces."
+    }
+  ]
+}

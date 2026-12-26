@@ -1,0 +1,6 @@
+{
+  "description": "Double the side-seven lattice coordinates read from Roldán, Figure 9. The areas are 192, 204, 192, 188, 196 and 204.",
+  "files": {
+    "data/baseline.json": "baa6343b6e93e23460ce4598ed5daf9fdc8e58dde52ad188e0ba4710769a0bfc"
+  }
+}

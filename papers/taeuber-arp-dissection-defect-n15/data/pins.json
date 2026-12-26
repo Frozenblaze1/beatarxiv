@@ -1,0 +1,6 @@
+{
+  "description": "Roldán, Lemma 6.4 and Proposition 6.5(a). For n=15 and x=26, cut at r=4 and split the lower part at q=3.",
+  "files": {
+    "data/baseline.json": "44e421d98f17aa7b97098c2bcdcaaa392de4b9bc819b56682de5585c1aa8e4e9"
+  }
+}
