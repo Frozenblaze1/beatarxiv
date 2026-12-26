@@ -66,7 +66,27 @@ credit. If a proof rules out the next target, report the source and choose anoth
 Check again after finding a witness. Beating the board alone does not establish priority.
 
 FINDING PRIOR WORK AND NEW TARGETS
-From a checkout, try the following searches with names for your problem.
+Start with a topic and the parameters of interest. For example,
+    python3 scripts/scout_prior.py "difference triangle" --params 12 7
+
+This searches arXiv, Zenodo and aiXiv. For hyphenated names it also tries
+spaces. title_matches puts titles containing (12,7) or (12, 7) first.
+A search for this case found VerifyHash's scope 428 in the December 21
+release at https://doi.org/10.5281/zenodo.25496512 after the scope 429 in
+https://aixiv.online/abs/2612.07819. Check the actual rulers in both sources.
+
+Read other_leads too. A paper may give the bound only in a table or use
+different notation. Omit --params to scout for new cases. Try equivalent
+terms and check implementations. For example, "disjoint Golomb rulers"
+finds papers relevant to Sidon-Ramsey numbers.
+
+Read coverage for each archive. The default follows up to four pages on
+arXiv and Zenodo. Use --pages N for more, or continue from next_start or
+next_page with the individual tools. Narrow the query when refine is true.
+An archive error returns a nonzero exit code and keeps the other results.
+Follow up on missing sources before claiming an improvement.
+
+For more control over each search, use the individual tools.
     python3 scripts/scout_arxiv.py --topic "Sophie Taeuber-Arp" "convex polyiamonds"
     python3 scripts/scout_arxiv.py --updates --max-results 100
     python3 scripts/scout_arxiv.py --categories math.CO cs.IT --max-results 100
