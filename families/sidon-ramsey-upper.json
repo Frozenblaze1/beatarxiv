@@ -1,0 +1,16 @@
+{
+  "family": "sidon-ramsey-upper",
+  "title": "Sidon–Ramsey upper bounds",
+  "definition": "SR(k) is the first N for which [1,N] cannot be partitioned into at most k Sidon sets. Each class must have distinct unordered pair sums including doubles. An exclusion certificate proves SR(k) ≤ N. Smaller N is better.",
+  "params": [
+    {
+      "name": "k",
+      "description": "maximum number of Sidon classes",
+      "minimum": 2
+    }
+  ],
+  "msc": [
+    "05D10",
+    "11B83"
+  ]
+}

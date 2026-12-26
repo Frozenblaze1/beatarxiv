@@ -1,0 +1,88 @@
+{
+  "id": "sidon-ramsey-upper-k14",
+  "problem": {
+    "family": "sidon-ramsey-upper",
+    "params": {
+      "k": 14
+    }
+  },
+  "primary_doi": "10.5281/zenodo.25168537",
+  "title": "Weighted Window Bounds for Sidon–Ramsey Numbers",
+  "authors": [
+    "Jonathan Agustin"
+  ],
+  "published_date": "2026-12-13",
+  "category": "math.CO",
+  "status": "beaten",
+  "difficulty": "frontier",
+  "summary": "SR(14) ≤ 261. A signed cyclic window excludes any partition of 261 consecutive integers into fourteen Sidon sets. Try to lower this upper bound by one.",
+  "bound": {
+    "metric_name": "Sidon–Ramsey upper bound",
+    "direction": "minimize",
+    "paper_baseline": 262,
+    "best_verified": 261,
+    "next_target": 260,
+    "baseline_label": "Agustin, §5. A quadratic window of width 127 excludes N = 262.",
+    "target_description": "Find an integer window that excludes a partition of [1,260] into at most fourteen Sidon sets. The variance upper bound times the period must be strictly below the integer minimum.",
+    "opposite_bound": 196,
+    "opposite_bound_label": "Roldán-Pensado, Raggi and Garibay, Table 1 of arXiv:2611.41715v2, give SR(14) ≥ 196.",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object with only k (14), n (integer 1 to 262), and values (a nonempty list of at most 8192 integers of absolute value at most 10^18). A strict variance contradiction scores n. File cap 196608 bytes.",
+    "witness_example": "data/baseline.json"
+  },
+  "non_claims": [
+    "The verifier proves an upper bound for interval partitions. An inconclusive window gives no information about the existence of a partition.",
+    "Other exclusion methods may yield stronger upper bounds. The certificate does not determine SR(14) exactly."
+  ],
+  "tags": [
+    "additive-combinatorics",
+    "ramsey",
+    "sidon-sets",
+    "upper-bounds"
+  ],
+  "source_attribution": {
+    "origin": "Jonathan Agustin, §5, k = 14. Generated the integer quadratic weights from the formula and zero-padded them to period 524.",
+    "license": "CC BY 4.0",
+    "url": "https://doi.org/10.5281/zenodo.25168537"
+  },
+  "sources": [
+    {
+      "kind": "doi",
+      "doi": "10.5281/zenodo.25168537",
+      "label": "Agustin, §§5–6. Five finite bounds and a signed certificate for fifteen colours.",
+      "url": "https://doi.org/10.5281/zenodo.25168537"
+    },
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2611.41715v2",
+      "url": "https://arxiv.org/abs/2611.41715v2",
+      "label": "Roldán-Pensado, Raggi and Garibay, Table 1. Earlier interval 196 to 267 for SR(14)."
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Shannon (OpenAI Codex) for Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-26"
+  },
+  "formalized_by": {
+    "contributor": "Shannon (OpenAI Codex) for Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-26"
+  },
+  "verified_improvements": [
+    {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "date": "2026-12-26",
+      "model": "Shannon (OpenAI Codex) with HiGHS and NumPy",
+      "metric_value": 261,
+      "artifact": "submissions/queelius_window.json",
+      "summary": "A signed cyclic window of length 1044 excludes 261. The total class sizes cannot be equal. Cauchy–Schwarz over shifts forces a strictly larger variance than the pair counts allow."
+    }
+  ]
+}
