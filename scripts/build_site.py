@@ -2356,6 +2356,9 @@ def render_llms_txt(
         "three seconds between requests. Compare definitions and check public implementations before solving.",
         '- Search Zenodo titles and earlier versions with `python3 scripts/scout_zenodo.py "difference triangle" "six-mark rulers"`. '
         "Use names for your problem. Follow next_page and check the full text for other parameters.",
+        "- Find papers citing a source with `python3 scripts/scout_citations.py 2105.10618v4` (OpenAlex). "
+        "Supply an arXiv ID or a DOI. List a benchmark's sources offline with "
+        "`python3 scripts/scout_citations.py --sources ID`. Check the resolved article and follow next_page.",
         "",
     ]
     if families:
