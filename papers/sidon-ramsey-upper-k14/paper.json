@@ -15,15 +15,15 @@
   "category": "math.CO",
   "status": "beaten",
   "difficulty": "frontier",
-  "summary": "SR(14) ≤ 261. A signed cyclic window excludes any partition of 261 consecutive integers into fourteen Sidon sets. Try to lower this upper bound by one.",
+  "summary": "SR(14) ≤ 245 using the published counts of short 18-mark rulers. A partition would need 7 disjoint classes of that size. Try to rule out 244.",
   "bound": {
     "metric_name": "Sidon–Ramsey upper bound",
     "direction": "minimize",
     "paper_baseline": 262,
-    "best_verified": 261,
-    "next_target": 260,
+    "best_verified": 245,
+    "next_target": 244,
     "baseline_label": "Agustin, §5. A quadratic window of width 127 excludes N = 262.",
-    "target_description": "Find an integer window that excludes a partition of [1,260] into at most fourteen Sidon sets. The variance upper bound times the period must be strictly below the integer minimum.",
+    "target_description": "Exclude a partition into 14 Sidon sets at length 244. Disjoint large classes exist there. A new obstruction is needed to rule out completion.",
     "opposite_bound": 196,
     "opposite_bound_label": "Roldán-Pensado, Raggi and Garibay, Table 1 of arXiv:2611.41715v2, give SR(14) ≥ 196.",
     "known_exact": false
@@ -32,12 +32,13 @@
     "kind": "executable-verifier",
     "verifier": "verify.py",
     "pins": "data/pins.json",
-    "witness_format": "JSON object with only k (14), n (integer 1 to 262), and values (a nonempty list of at most 8192 integers of absolute value at most 10^18). A strict variance contradiction scores n. File cap 196608 bytes.",
+    "witness_format": "JSON object with k = 14, integer n and one of gaps or values. gaps lists all 99 short rulers up to reflection by 17 positive consecutive gaps per row. values is a cyclic window of 1 to 8192 signed integers. See README for ranges and assumptions.",
     "witness_example": "data/baseline.json"
   },
   "non_claims": [
-    "The verifier proves an upper bound for interval partitions. An inconclusive window gives no information about the existence of a partition.",
-    "Other exclusion methods may yield stronger upper bounds. The certificate does not determine SR(14) exactly."
+    "The packing proof relies on published counts of short rulers and two optimal lengths. The verifier checks all supplied rulers and disjoint collections. It does not rederive the published counts.",
+    "Coexisting large classes need not extend to a partition. A failed exclusion gives no lower bound.",
+    "These checks do not determine SR(14) exactly or establish priority."
   ],
   "tags": [
     "additive-combinatorics",
@@ -61,7 +62,22 @@
       "kind": "arxiv",
       "arxiv_id": "2611.41715v2",
       "url": "https://arxiv.org/abs/2611.41715v2",
-      "label": "Roldán-Pensado, Raggi and Garibay, Table 1. Earlier interval 196 to 267 for SR(14)."
+      "label": "Roldán-Pensado, Raggi and Garibay, Table 1 and §4.2. Bounds 196 to 267 for SR(14) and the disjoint-class argument for 11 and 12 colours."
+    },
+    {
+      "kind": "other",
+      "label": "Michael Feiri, Near optimal Golomb rulers. Counts up to reflection at 18 marks and lengths 216 to 244.",
+      "url": "https://www.feiri.de/ogr/nearopt.html"
+    },
+    {
+      "kind": "other",
+      "label": "Feiri's numerical lists at 18 marks, used to obtain one gap sequence per reflected pair.",
+      "url": "https://www.feiri.de/ogr/18p48.zip"
+    },
+    {
+      "kind": "oeis",
+      "label": "OEIS A003022. Shortest lengths at 18 and 19 marks are 216 and 246.",
+      "url": "https://oeis.org/A003022"
     }
   ],
   "scouted_by": {
@@ -83,6 +99,15 @@
       "metric_value": 261,
       "artifact": "submissions/queelius_window.json",
       "summary": "A signed cyclic window of length 1044 excludes 261. The total class sizes cannot be equal. Cauchy–Schwarz over shifts forces a strictly larger variance than the pair counts allow."
+    },
+    {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "date": "2026-12-26",
+      "model": "Shannon (OpenAI Codex) with Python and C++20",
+      "metric_value": 245,
+      "artifact": "submissions/queelius_packing.json",
+      "summary": "Applied the disjoint-class argument of Roldán-Pensado, Raggi and Garibay to Feiri’s 18-mark ruler counts. Among 838 placements, no 7 are pairwise disjoint. Two enumerations agree."
     }
   ]
 }

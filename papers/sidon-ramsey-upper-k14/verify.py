@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify an upper bound on SR(14) by integer cyclic autocorrelations."""
+"""Verify an upper bound on SR(14) by a window or short-ruler census."""
 
 import argparse
 from dataclasses import dataclass
@@ -57,6 +57,104 @@ class Window:
         return self.n
 
 
+# Counts up to reversal for lengths SHORTEST, SHORTEST+1, ...
+# Source: Feiri, https://www.feiri.de/ogr/nearopt.html
+# SHORTEST and NEXT are the optimal lengths at MARKS and MARKS+1.
+MARKS = 18
+SHORTEST = 216
+NEXT = 246
+COUNTS = (1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 2, 0, 0, 0, 4, 3, 2, 1, 2, 3, 9, 17, 19, 32)
+MAX_N = SHORTEST + len(COUNTS)
+MAX_CALLS = 3_000_000
+
+
+@dataclass(frozen=True)
+class Packing:
+    n: int
+    rows: tuple[tuple[int, ...], ...]
+
+    @classmethod
+    def parse(cls, obj: object) -> "Packing":
+        if not isinstance(obj, dict) or set(obj) != {"k", "n", "gaps"}:
+            raise ValueError("expected k, n and gaps")
+        k, n, raw = obj["k"], obj["n"], obj["gaps"]
+        if type(k) is not int or k != K:
+            raise ValueError("wrong number of colours")
+        if type(n) is not int or not K*(MARKS-1) < n <= min(NEXT, MAX_N):
+            raise ValueError("packing length out of range")
+        if not isinstance(raw, list) or len(raw) != sum(COUNTS):
+            raise ValueError("expected the full catalogue")
+        seen = set()
+        counts = [0]*len(COUNTS)
+        for row in raw:
+            if not isinstance(row, list) or len(row) != MARKS-1:
+                raise ValueError("wrong number of gaps")
+            if any(type(d) is not int or not 1 <= d < MAX_N for d in row):
+                raise ValueError("expected small positive gaps")
+            length = sum(row)
+            if not SHORTEST <= length < MAX_N:
+                raise ValueError("unsupported length")
+            counts[length-SHORTEST] += 1
+            gaps = min(tuple(row), tuple(reversed(row)))
+            if gaps in seen:
+                raise ValueError("repeated ruler up to reversal")
+            seen.add(gaps)
+            # A difference is the sum of a nonempty consecutive block.
+            used = set()
+            for start in range(len(gaps)):
+                d = 0
+                for step in gaps[start:]:
+                    d += step
+                    if d in used:
+                        raise ValueError("repeated difference")
+                    used.add(d)
+        if tuple(counts) != COUNTS:
+            raise ValueError("ruler length census mismatch")
+        return cls(n, tuple(sorted(seen)))
+
+    def placements(self) -> list[int]:
+        masks = []
+        for row in self.rows:
+            for gaps in (row, row[::-1]):
+                x = 0
+                mask = 1
+                for gap in gaps:
+                    x += gap
+                    mask |= 1 << x
+                masks.extend(mask << shift for shift in range(self.n-x))
+        return masks
+
+    def score(self) -> int:
+        rows = self.placements()
+        forward = []
+        for i, mask in enumerate(rows):
+            bits = 0
+            for j in range(i+1, len(rows)):
+                if mask & rows[j] == 0:
+                    bits |= 1 << j
+            forward.append(bits)
+        calls = 0
+
+        def possible(bits: int, needed: int) -> bool:
+            nonlocal calls
+            calls += 1
+            if calls > MAX_CALLS:
+                raise ValueError("packing search exceeded its budget")
+            if needed == 1:
+                return bits != 0
+            while bits.bit_count() >= needed:
+                choice = bits & -bits
+                bits -= choice
+                if possible(bits & forward[choice.bit_length()-1], needed-1):
+                    return True
+            return False
+
+        if possible((1 << len(rows))-1, self.n-K*(MARKS-1)):
+            raise ValueError("the required number of large classes can coexist")
+        return self.n
+
+
+
 def unique_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
     obj: dict[str, object] = {}
     for key, value in pairs:
@@ -70,22 +168,33 @@ def reject_noninteger(_: str) -> None:
     raise ValueError("expected integer values")
 
 
-def read_witness(path: Path) -> Window:
+def read_witness(path: Path) -> Window | Packing:
     if not path.is_file() or path.stat().st_size > MAX_BYTES:
         raise ValueError("expected a regular file within the byte cap")
     with path.open("rb") as source:
         data = source.read(MAX_BYTES + 1)
     if len(data) > MAX_BYTES:
         raise ValueError("file exceeds byte cap")
-    return Window.parse(json.loads(data.decode("utf-8"), object_pairs_hook=unique_object,
-                                   parse_float=reject_noninteger, parse_constant=reject_noninteger))
+    obj = json.loads(data.decode("utf-8"), object_pairs_hook=unique_object,
+                     parse_float=reject_noninteger, parse_constant=reject_noninteger)
+    if isinstance(obj, dict) and "gaps" in obj:
+        return Packing.parse(obj)
+    return Window.parse(obj)
 
 
 def self_test() -> int:
     baseline = read_witness(Path(__file__).resolve().parent / "data" / "baseline.json")
+    if not isinstance(baseline, Window) or baseline.score() != BASELINE:
+        raise ValueError("incorrect baseline")
     upper, _ = baseline.bounds()
-    if baseline.score() != BASELINE or upper != -62_684_338_944 * len(baseline.values):
-        raise ValueError("failed to reproduce Agustin's 14-colour excess")
+    if upper != -62_684_338_944 * len(baseline.values):
+        raise ValueError("incorrect variance excess")
+    for rows in ([], [[1]*(MARKS-1)]*sum(COUNTS)):
+        try:
+            Packing.parse({"k": K, "n": MAX_N, "gaps": rows})
+        except ValueError:
+            continue
+        raise ValueError("invalid catalogue accepted")
     for k, n, values in (
         (K, BASELINE - 1, list(baseline.values)),  # changing the score alone fails
         (K, BASELINE, [0]),  # equality cannot prove exclusion

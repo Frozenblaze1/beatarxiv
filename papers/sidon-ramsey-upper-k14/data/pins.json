@@ -1,5 +1,5 @@
 {
-  "description": "Agustin \u00a75, width 127, N=262, zero-padded to period 524.",
+  "description": "Agustin, §5. A quadratic window of width 127 excludes N = 262.",
   "files": {
     "data/baseline.json": "3cb9ec300ac29ec214098ceccdf6f251dbc4ff61449ac761fb1e57791206f9af"
   }

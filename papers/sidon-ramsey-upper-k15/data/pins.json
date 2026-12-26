@@ -1,0 +1,6 @@
+{
+  "description": "Agustin, Proposition 4. An independently generated signed cyclic window reproduces the upper bound at 297.",
+  "files": {
+    "data/baseline.json": "65df92fa366bb19064c98561c926b6ec3e5f5c7b7736c7285ec767ac699573c3"
+  }
+}
