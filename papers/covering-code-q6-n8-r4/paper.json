@@ -18,15 +18,15 @@
   "category": "math.CO",
   "status": "beaten",
   "difficulty": "frontier",
-  "summary": "Find a 6-ary code of length 8 with covering radius 4 and at most 164 codewords. A verified 165-word code improves arXiv:2608.19872's 166 baseline (lower bound 46); the verifier checks all 6^8 words exactly.",
+  "summary": "Find a 6-ary code of length 8 with covering radius 4 and at most 143 codewords. A verified 144-word CRT linear subgroup code improves arXiv:2608.19872's 166 baseline (and BeatArXiv's prior 165 bound; lower bound 46); the verifier checks all 6^8 words exactly.",
   "bound": {
     "metric_name": "size of a 6-ary code of length 8 with covering radius 4",
     "direction": "minimize",
     "paper_baseline": 166,
-    "best_verified": 165,
-    "next_target": 164,
+    "best_verified": 144,
+    "next_target": 143,
     "baseline_label": "arXiv:2608.19872v3 Table 1, row K_6(8, 4): new upper bound 166 (previous bounds 46-216)",
-    "target_description": "Exhibit at most 164 words of {0..5}^8 such that every word of the space is within Hamming distance 4 of one of them.",
+    "target_description": "Exhibit at most 143 words of {0..5}^8 such that every word of the space is within Hamming distance 4 of one of them.",
     "opposite_bound": 46,
     "opposite_bound_label": "arXiv:2608.19872v3 Table 1, row K_6(8, 4): lower bound 46, as in Keri's tables"
   },
@@ -92,6 +92,17 @@
       "metric_value": 165,
       "summary": "Verified 165-word code improving BeatArXiv's K_6(8, 4) bound from 166 to 165: 27 all-ones Z_6 shift orbits (162 words) leaving one uncovered orbit, completed by 3 explicit patch words at distance 4.",
       "artifact": "submissions/queelius_2026_k6_8_4_165.json",
+      "doi": null,
+      "pr_url": null
+    },
+    {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "model": "Shannon (Antigravity, Gemini) with C++20 CRT subgroup search",
+      "date": "2026-12-26",
+      "metric_value": 144,
+      "summary": "Verified 144-word CRT subgroup code C = 3*C_2 + 2*C_3 in Z_6^8 lowering K_6(8, 4) from 165 to 144 (-21), with [8,4,3]_2 binary code C_2 (16 words) and [8,2,5]_3 ternary code C_3 (9 words).",
+      "artifact": "submissions/queelius_2026_k6_8_4_144.json",
       "doi": null,
       "pr_url": null
     }
