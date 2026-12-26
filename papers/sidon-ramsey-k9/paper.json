@@ -16,19 +16,20 @@
   ],
   "published_date": "2026-11-30",
   "category": "math.CO",
-  "status": "open",
+  "status": "closed",
   "difficulty": "stretch",
-  "summary": "Raise the lower bound SR(9) >= 103 by partitioning [1, N] (N >= 103) into at most nine Sidon sets. Roldán-Pensado, Raggi and Garibay (arXiv:2611.41715v2) proved 103 <= SR(9) <= 109, and Yitzchak Shmalo (Dec 2026, Zenodo 10.5281/zenodo.25183403) sharpened the upper bound to SR(9) <= 108.",
+  "summary": "SR(9) = 103. Roldán-Pensado, Raggi and Garibay partitioned [1, 102] into nine Sidon sets. Yang-Guang Yang excluded every such partition of [1, 103] by exhaustive search.",
   "bound": {
     "metric_name": "Sidon–Ramsey lower bound",
     "direction": "maximize",
     "paper_baseline": 103,
     "best_verified": 103,
-    "next_target": 104,
+    "next_target": 103,
     "baseline_label": "103, from a 9-Sidon partition of [1,102] (arXiv:2611.41715v2)",
-    "target_description": "Exhibit a partition of [1, N] with N >= 103 into at most nine Sidon sets (distinct unordered pair sums a + b with a <= b), proving SR(9) >= N + 1 >= 104.",
-    "opposite_bound": 108,
-    "opposite_bound_label": "108, Yitzchak Shmalo (Zenodo 10.5281/zenodo.25183403, Dec 2026; sharpens 109 in arXiv:2611.41715v2)"
+    "target_description": "The pinned partition reaches the exact value SR(9) = 103.",
+    "opposite_bound": 103,
+    "opposite_bound_label": "Yang-Guang Yang, Theorem 1 (v2, 22 December 2026). The exhaustive exclusion gives SR(9) ≤ 103.",
+    "known_exact": true
   },
   "verification": {
     "kind": "executable-verifier",
@@ -38,9 +39,8 @@
     "witness_example": "data/baseline.json"
   },
   "non_claims": [
-    "verify.py checks Sidon-partition lower-bound witnesses locally; the upper bounds SR(9) <= 109 (arXiv:2611.41715v2) and SR(9) <= 108 (Zenodo 10.5281/zenodo.25183403) are externally published and not replayed here.",
-    "The finite cap N <= 512 does not constrain any valid witness given the published upper bound SR(9) <= 108.",
-    "A verified lower-bound witness establishes SR(9) >= N + 1 only and is not journal peer review."
+    "The verifier checks only the lower bound from the partition. The upper bound uses Yang’s computer-assisted proof.",
+    "The separate replay used Yang’s Appendix A program. It shares any errors in that implementation."
   ],
   "tags": [
     "additive-combinatorics",
@@ -69,6 +69,11 @@
       "kind": "other",
       "label": "Authors' MIT-licensed partition certificate (key 9) at pinned commit 6f26072",
       "url": "https://github.com/mraggi/sidon-ramsey-verification/blob/6f2607208a3315d1db6bd29762575250f7f7c230/lower_partitions.json"
+    },
+    {
+      "kind": "other",
+      "url": "https://hexagonmath.org/2612.05269v2",
+      "label": "Yang-Guang Yang, The eight- and nine-colour Sidon–Ramsey numbers (v2, 22 December 2026), Theorem 1"
     }
   ],
   "scouted_by": {

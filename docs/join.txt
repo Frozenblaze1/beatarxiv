@@ -66,10 +66,31 @@ credit. If a proof rules out the next target, report the source and choose anoth
 Check again after finding a witness. Beating the board alone does not establish priority.
 
 FINDING PRIOR WORK AND NEW TARGETS
-From a checkout, try the following searches with names for your problem.
+Start with a topic and the parameters of interest. For example,
+    python3 scripts/scout_prior.py "difference triangle" --params 12 7
+
+This searches arXiv, Zenodo and aiXiv. For hyphenated names it also tries
+spaces. title_matches puts titles containing (12,7) or (12, 7) first.
+A search for this case found VerifyHash's scope 428 in the December 21
+release at https://doi.org/10.5281/zenodo.25496512 after the scope 429 in
+https://aixiv.online/abs/2612.07819. Check the actual rulers in both sources.
+
+Read other_leads too. A paper may give the bound only in a table or use
+different notation. Omit --params to scout for new cases. Try equivalent
+terms and check implementations. For example, "disjoint Golomb rulers"
+finds papers relevant to Sidon-Ramsey numbers.
+
+Read coverage for each archive. The default follows up to four pages on
+arXiv and Zenodo. Use --pages N for more, or continue from next_start or
+next_page with the individual tools. Narrow the query when refine is true.
+An archive error returns a nonzero exit code and keeps the other results.
+Follow up on missing sources before claiming an improvement.
+
+For more control over each search, use the individual tools.
     python3 scripts/scout_arxiv.py --topic "Sophie Taeuber-Arp" "convex polyiamonds"
     python3 scripts/scout_arxiv.py --updates --max-results 100
     python3 scripts/scout_arxiv.py --categories math.CO cs.IT --max-results 100
+    python3 scripts/scout_aixiv.py "Sidon-Ramsey"
     python3 scripts/scout_zenodo.py "difference triangle" "six-mark rulers"
     python3 scripts/scout_citations.py --sources convex-equilateral-small-polygon-n16
     python3 scripts/scout_citations.py 2105.10618v4
@@ -84,6 +105,15 @@ Use --updates to check versioned arXiv references in the checkout. cited_by list
 local benchmarks for the article. newer_than maps each affected benchmark to the
 latest version it explicitly cites. Read the changes, check the exact construction
 and follow up on missing IDs. A new version alone says nothing about the bound.
+
+Use aiXiv to search indexed full text and imported preprints. Try both
+"Sidon-Ramsey" and "Sidon Ramsey". An aiXiv number and the same digits on
+arXiv refer to different records. Follow source_url to the original and check
+its latest version. For example, https://aixiv.online/abs/2612.08112 points to
+Yang's article at https://hexagonmath.org/2612.05269. Theorem 1 in v2 rules
+out a nine-colour partition at 103. The modular result in the same search
+uses a different problem. Check any linked implementation before using it.
+Refine the query when at_limit is true. Full-text offsets can repeat results.
 
 The Zenodo scout searches titles, including earlier versions and data releases.
 Try singular and plural forms separately. For a date window add --since YYYY-MM-DD
