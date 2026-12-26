@@ -15,15 +15,15 @@
   "category": "math.CO",
   "status": "beaten",
   "difficulty": "frontier",
-  "summary": "SR(13) ≤ 214 using the published counts of short 17-mark rulers. A partition would need 6 disjoint classes of that size. Try to rule out 213.",
+  "summary": "SR(13) ≤ 213, using published short-ruler counts. After placing the largest classes, a smaller class must fit inside a short interval. Try to exclude length 212.",
   "bound": {
     "metric_name": "Sidon–Ramsey upper bound",
     "direction": "minimize",
     "paper_baseline": 228,
-    "best_verified": 214,
-    "next_target": 213,
+    "best_verified": 213,
+    "next_target": 212,
     "baseline_label": "Agustin, §5. A quadratic window of width 114 excludes N = 228.",
-    "target_description": "Exclude a partition into 13 Sidon sets at length 213. Disjoint large classes exist there. A new obstruction is needed to rule out completion.",
+    "target_description": "Exclude a partition of 212 points into 13 Sidon sets. Test whether the remaining 16-point classes can coexist after placing all larger classes.",
     "opposite_bound": 175,
     "opposite_bound_label": "Roldán-Pensado, Raggi and Garibay, Table 1 of arXiv:2611.41715v2, give SR(13) ≥ 175.",
     "known_exact": false
@@ -32,13 +32,13 @@
     "kind": "executable-verifier",
     "verifier": "verify.py",
     "pins": "data/pins.json",
-    "witness_format": "JSON object with k = 13, integer n and one of gaps or values. gaps lists all 90 short rulers up to reflection by 16 positive consecutive gaps per row. values is a cyclic window of 1 to 8192 signed integers. See README for ranges and assumptions.",
+    "witness_format": "JSON with k = 13, integer n and gaps listing 90 rulers by 16 positive gaps per row. For a second layer include short (one character per gap) and widths (one span per remaining domain). For a window use k, n and values instead.",
     "witness_example": "data/baseline.json"
   },
   "non_claims": [
-    "The packing proof relies on published counts of short rulers and two optimal lengths. The verifier checks all supplied rulers and disjoint collections. It does not rederive the published counts.",
-    "Coexisting large classes need not extend to a partition. A failed exclusion gives no lower bound.",
-    "These checks do not determine SR(13) exactly or establish priority."
+    "The verifier checks all differences, counts by span and disjoint placements. Completeness depends on the published ruler counts and optimal lengths.",
+    "Packing the largest classes need not suffice for a partition. An unsuccessful exclusion gives no lower bound.",
+    "The exclusion does not determine SR(13) exactly or establish priority."
   ],
   "tags": [
     "additive-combinatorics",
@@ -66,7 +66,7 @@
     },
     {
       "kind": "other",
-      "label": "Michael Feiri, Near optimal Golomb rulers. Counts up to reflection at 17 marks and lengths 199 to 213.",
+      "label": "Michael Feiri, Near optimal Golomb rulers. Counts at 17 marks through span 213 and 16 marks through 195.",
       "url": "https://www.feiri.de/ogr/nearopt.html"
     },
     {
@@ -78,6 +78,12 @@
       "kind": "oeis",
       "label": "OEIS A003022. Shortest lengths at 17 and 18 marks are 199 and 216.",
       "url": "https://oeis.org/A003022"
+    },
+    {
+      "kind": "doi",
+      "doi": "10.5281/zenodo.25508474",
+      "url": "https://doi.org/10.5281/zenodo.25508474",
+      "label": "Shao, Abdollahzadeh Ahangar and Rao, The regularity threshold for disjoint Golomb rulers. Related deletion argument and disjoint families."
     }
   ],
   "scouted_by": {
@@ -99,6 +105,15 @@
       "metric_value": 214,
       "artifact": "submissions/queelius_packing.json",
       "summary": "Applied the disjoint-class argument of Roldán-Pensado, Raggi and Garibay to Feiri’s 17-mark ruler counts. Among 544 placements, no 6 are pairwise disjoint. Two enumerations agree."
+    },
+    {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "date": "2026-12-26",
+      "model": "Shannon (OpenAI Codex) with Python and C++20",
+      "metric_value": 213,
+      "artifact": "submissions/queelius_intervals.json",
+      "summary": "After placing all 17-point classes, 133 distinct remainders survive up to reflection. Temporarily deleting endpoints forces a 16-point class into a short interval. Two searches exclude every case using Feiri’s counts."
     }
   ]
 }

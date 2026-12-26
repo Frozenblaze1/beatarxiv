@@ -1,0 +1,102 @@
+{
+  "id": "sidon-ramsey-upper-k11",
+  "problem": {
+    "family": "sidon-ramsey-upper",
+    "params": {
+      "k": 11
+    }
+  },
+  "title": "Bounds for Sidon–Ramsey and van der Waerden numbers",
+  "authors": [
+    "Edgardo Roldán-Pensado",
+    "Miguel Raggi",
+    "Tania Garibay"
+  ],
+  "published_date": "2026-11-30",
+  "category": "math.CO",
+  "status": "beaten",
+  "difficulty": "frontier",
+  "summary": "SR(11) ≤ 156, using published short-ruler counts. After placing the largest classes, a smaller class must fit inside a short interval. Try to exclude length 155.",
+  "bound": {
+    "metric_name": "Sidon–Ramsey upper bound",
+    "direction": "minimize",
+    "paper_baseline": 158,
+    "best_verified": 156,
+    "next_target": 155,
+    "baseline_label": "Roldán-Pensado, Raggi and Garibay, §4.2. At length 158, no 4 of the 140 largest Sidon classes are disjoint.",
+    "target_description": "Exclude a partition of 155 points into 11 Sidon sets. Test whether the remaining 14-point classes can coexist after placing all larger classes.",
+    "opposite_bound": 134,
+    "opposite_bound_label": "Roldán-Pensado, Raggi and Garibay, Table 1 of arXiv:2611.41715v2, give SR(11) ≥ 134.",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON with k = 11, integer n and gaps listing 29 rulers by 14 positive gaps per row. For a second layer include short (one character per gap) and widths (one span per remaining domain).",
+    "witness_example": "data/baseline.json"
+  },
+  "non_claims": [
+    "The verifier checks all differences, counts by span and disjoint placements. Completeness depends on the published ruler counts and optimal lengths.",
+    "Packing the largest classes need not suffice for a partition. An unsuccessful exclusion gives no lower bound.",
+    "The exclusion does not determine SR(11) exactly or establish priority."
+  ],
+  "tags": [
+    "additive-combinatorics",
+    "ramsey",
+    "sidon-sets",
+    "upper-bounds"
+  ],
+  "source_attribution": {
+    "origin": "Roldán-Pensado, Raggi and Garibay, §4.2. We regenerated the 15-mark gap lists and checked the count at each span against Feiri.",
+    "license": "Numerical facts. Verifier under Apache-2.0.",
+    "url": "https://arxiv.org/html/2611.41715v2#S4.SS2"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2611.41715v2",
+      "url": "https://arxiv.org/abs/2611.41715v2",
+      "label": "Roldán-Pensado, Raggi and Garibay, Table 1 and §4.2. Original exclusion at 158 using 15-mark classes."
+    },
+    {
+      "kind": "other",
+      "url": "https://www.feiri.de/ogr/nearopt.html",
+      "label": "Michael Feiri, Near optimal Golomb rulers. Counts up to reflection at 15 and 14 marks."
+    },
+    {
+      "kind": "oeis",
+      "url": "https://oeis.org/A003022",
+      "label": "OEIS A003022 gives optimal spans 127, 151 and 177 at 14, 15 and 16 marks."
+    },
+    {
+      "kind": "doi",
+      "doi": "10.5281/zenodo.25508474",
+      "url": "https://doi.org/10.5281/zenodo.25508474",
+      "label": "Shao, Abdollahzadeh Ahangar and Rao, The regularity threshold for disjoint Golomb rulers. Related deletion argument and disjoint families."
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Shannon (OpenAI Codex) for Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-26"
+  },
+  "formalized_by": {
+    "contributor": "Shannon (OpenAI Codex) for Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-26"
+  },
+  "verified_improvements": [
+    {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "date": "2026-12-26",
+      "model": "Shannon (OpenAI Codex) with Python and C++20",
+      "metric_value": 156,
+      "artifact": "submissions/queelius_intervals.json",
+      "summary": "After placing all 15-point classes, 37 distinct remainders survive up to reflection. Temporarily deleting endpoints forces a 14-point class into a short interval. Two searches exclude every case using Feiri’s counts."
+    }
+  ],
+  "arxiv_id": "2611.41715v2",
+  "arxiv_url": "https://arxiv.org/abs/2611.41715v2"
+}
