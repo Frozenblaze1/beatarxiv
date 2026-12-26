@@ -1,0 +1,6 @@
+{
+  "description": "SHA-256 of the scope-429 baseline converted to positive marks.",
+  "files": {
+    "data/fly_ctrl_n12_k7_s429.json": "73a0da9a1f2d9e13ddc8dda3429426231eb5a0e7069f12fd86583f0def0a1a73"
+  }
+}

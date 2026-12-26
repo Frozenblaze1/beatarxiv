@@ -1,0 +1,6 @@
+{
+  "description": "SHA-256 of the scope-349 baseline converted to positive marks.",
+  "files": {
+    "data/fly_ctrl_n14_k6_s349.json": "e86802698350d0272a97bf006223931197b7897d4734c60b8babc40bf206147d"
+  }
+}

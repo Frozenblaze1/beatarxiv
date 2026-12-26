@@ -1,0 +1,6 @@
+{
+  "description": "SHA-256 of the scope-372 baseline converted to positive marks.",
+  "files": {
+    "data/fly_ctrl_n15_k6_s372.json": "017960c9abfae62d1ba8afcb309248f8d48f506ec1e2aaf9caf3ee62633446bb"
+  }
+}

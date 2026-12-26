@@ -1,0 +1,112 @@
+{
+  "id": "difference-triangle-set-n7-k7",
+  "problem": {
+    "family": "difference-triangle-set",
+    "params": {
+      "n": 7,
+      "k": 7
+    }
+  },
+  "arxiv_id": "2502.19517",
+  "arxiv_url": "https://arxiv.org/abs/2502.19517",
+  "title": "New Difference Triangle Sets by an FPGA-Based Search Technique",
+  "authors": [
+    "Mohannad Shehadeh",
+    "William Kingsford",
+    "Frank R. Kschischang"
+  ],
+  "published_date": "2025-02-26",
+  "category": "cs.IT",
+  "status": "beaten",
+  "difficulty": "frontier",
+  "summary": "Pack 7 eight-mark rulers into scope 241 or less. All 196 within-ruler distances must be distinct across the collection.",
+  "bound": {
+    "metric_name": "scope of a (7,7) difference triangle set",
+    "direction": "minimize",
+    "paper_baseline": 249,
+    "best_verified": 242,
+    "next_target": 241,
+    "baseline_label": "arXiv:2502.19517v2, Table I and Appendix A give scope 249.",
+    "target_description": "Find 7 rulers with 196 distinct distances and maximum mark at most 241.",
+    "opposite_bound": 217,
+    "opposite_bound_label": "Shearer (1999), Table 1, row 7, column 7."
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"rows\": [[...], ...]} with 7 rows of seven strictly increasing positive integers each. Leave out the leading zero of each ruler. Optional string fields are source, url and notes. The score is the largest mark.",
+    "witness_example": "data/ssk_n7_k7_s249.json"
+  },
+  "tags": [
+    "difference-triangle-sets",
+    "golomb-rulers",
+    "combinatorial-designs",
+    "convolutional-codes"
+  ],
+  "source_attribution": {
+    "origin": "Shehadeh, Kingsford and Kschischang, arXiv:2502.19517v2, Table I and Appendix A, (7,7).",
+    "license": "arXiv non-exclusive license / Apache-2.0 verifier",
+    "url": "https://arxiv.org/abs/2502.19517v2"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "label": "Table I and Appendix A, seven rulers with eight marks each and scope 249.",
+      "url": "https://arxiv.org/abs/2502.19517v2",
+      "arxiv_id": "2502.19517v2"
+    },
+    {
+      "kind": "zenodo",
+      "url": "https://doi.org/10.5281/zenodo.25501865",
+      "doi": "10.5281/zenodo.25501865",
+      "label": "VerifyHash, combinatorial-designs v1.158.0 (21 December 2026), scope 244."
+    },
+    {
+      "kind": "journal",
+      "url": "https://doi.org/10.37236/1463",
+      "doi": "10.37236/1463",
+      "label": "James B. Shearer, Improved LP Lower Bounds for Difference Triangle Sets, Table 1, row 7, column 7. Lower bound 217."
+    }
+  ],
+  "verified_improvements": [
+    {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "date": "2026-12-26",
+      "model": "Shannon (OpenAI Codex) with C++20 and Python",
+      "metric_value": 242,
+      "artifact": "submissions/queelius_n7_k7.json",
+      "summary": "The search covered two intervals with the exterior distances, then chose interior marks avoiding all repeated distances. The 7 rulers have 196 distinct distances and total length 1652."
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-26"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-26"
+  },
+  "non_claims": [
+    "A construction proves an upper bound only. The verifier checks the marks. It does not check the lower bound or establish priority."
+  ],
+  "literature_records": [
+    {
+      "author": "VerifyHash",
+      "date": "2026-12-21",
+      "metric_value": 244,
+      "summary": "The v1.158.0 data give 7 rulers with 196 different distances, total length 1654 and scope 244. The converted rows omit the leading zeros.",
+      "source_url": "https://doi.org/10.5281/zenodo.25501865",
+      "doi": "10.5281/zenodo.25501865",
+      "artifact": "submissions/verifyhash_244.json",
+      "reported_by": {
+        "contributor": "Alexander Richard Towell",
+        "handle": "queelius",
+        "date": "2026-12-26"
+      }
+    }
+  ]
+}

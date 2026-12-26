@@ -1,0 +1,130 @@
+{
+  "id": "difference-triangle-set-n15-k6",
+  "problem": {
+    "family": "difference-triangle-set",
+    "params": {
+      "n": 15,
+      "k": 6
+    }
+  },
+  "title": "Ten upper bounds for difference triangle sets",
+  "authors": [
+    "Pengfei Lian (project organizer)",
+    "GPT-6.3 Astra Persistent (research)"
+  ],
+  "published_date": "2026-12-19",
+  "category": "math.CO",
+  "status": "beaten",
+  "difficulty": "frontier",
+  "summary": "Pack 15 seven-mark rulers into scope 369 or less. All 315 within-ruler distances must be distinct across the collection.",
+  "bound": {
+    "metric_name": "scope of a (15,6) difference triangle set",
+    "direction": "minimize",
+    "paper_baseline": 372,
+    "best_verified": 370,
+    "next_target": 369,
+    "baseline_label": "Table 1 and Appendix B of the December 2026 release give scope 372.",
+    "target_description": "Find 15 rulers with 315 distinct distances and maximum mark at most 369.",
+    "opposite_bound": 338,
+    "opposite_bound_label": "The integer grid calculation in the README excludes scope 337. Shearer’s Table 1 gave 337."
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_example": "data/fly_ctrl_n15_k6_s372.json",
+    "witness_format": "JSON object {\"rows\": [[...], ...]} with 15 rows of six strictly increasing positive integers each. Leave out the leading zero of each ruler. Optional string fields are source, url and notes. The score is the largest mark."
+  },
+  "tags": [
+    "difference-triangle-sets",
+    "golomb-rulers",
+    "combinatorial-designs",
+    "convolutional-codes"
+  ],
+  "source_attribution": {
+    "origin": "Pengfei Lian (organizer), GPT-6.3 Astra Persistent (research), Ten upper bounds for difference triangle sets, v1.0.0, Appendix B.",
+    "license": "CC0 1.0 data, CC BY 4.0 paper, Apache-2.0 verifier",
+    "url": "https://github.com/fly-ctrl/difference-triangle-bounds/blob/v1.0.0/finite/rulers/n15-k6.txt"
+  },
+  "sources": [
+    {
+      "kind": "preprint",
+      "url": "https://aixiv.online/abs/2612.07819",
+      "label": "aiXiv 2612.07819v1, Table 1 and Appendix B. The (15,6) construction has scope 372."
+    },
+    {
+      "kind": "other",
+      "url": "https://github.com/fly-ctrl/difference-triangle-bounds/blob/v1.0.0/finite/rulers/n15-k6.txt",
+      "label": "Integer construction in the 19 December 2026 release v1.0.0 of fly-ctrl/difference-triangle-bounds."
+    },
+    {
+      "kind": "other",
+      "url": "https://github.com/fly-ctrl/difference-triangle-bounds/blob/v1.0.0/DISCLOSURE.md",
+      "label": "Contributions and verification limits of the original project."
+    },
+    {
+      "kind": "zenodo",
+      "label": "Yuhao Liu, page 6, partitions the distances by the positions of the marks.",
+      "doi": "10.5281/zenodo.22079671",
+      "url": "https://doi.org/10.5281/zenodo.22079671"
+    },
+    {
+      "kind": "arxiv",
+      "url": "https://arxiv.org/abs/2502.19517v2",
+      "arxiv_id": "2502.19517v2",
+      "label": "Shehadeh, Kingsford and Kschischang, Table I and Appendix A, previous constructions."
+    },
+    {
+      "kind": "zenodo",
+      "url": "https://doi.org/10.5281/zenodo.25498858",
+      "doi": "10.5281/zenodo.25498858",
+      "label": "VerifyHash, combinatorial-designs v1.152.0 (21 December 2026), scope 371."
+    },
+    {
+      "kind": "journal",
+      "url": "https://doi.org/10.37236/1463",
+      "doi": "10.37236/1463",
+      "label": "James B. Shearer, Improved LP Lower Bounds for Difference Triangle Sets, Table 1, row 6, column 15. Lower bound 337."
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-26"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-26"
+  },
+  "non_claims": [
+    "A construction proves an upper bound only. The verifier checks the marks. It does not check the lower bound or establish priority."
+  ],
+  "verified_improvements": [
+    {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "date": "2026-12-26",
+      "model": "Shannon (OpenAI Codex) with C++20 and Python",
+      "metric_value": 370,
+      "artifact": "submissions/queelius_n15_k6.json",
+      "summary": "The search covered two intervals with the exterior distances, then chose interior marks avoiding all repeated distances. The 15 rulers have 315 distinct distances and total length 5340."
+    }
+  ],
+  "literature_records": [
+    {
+      "author": "VerifyHash",
+      "date": "2026-12-21",
+      "metric_value": 371,
+      "summary": "The v1.152.0 data give 15 rulers with 315 different distances, total length 5358 and scope 371. The converted rows omit the leading zeros.",
+      "source_url": "https://doi.org/10.5281/zenodo.25498858",
+      "doi": "10.5281/zenodo.25498858",
+      "artifact": "submissions/verifyhash_371.json",
+      "reported_by": {
+        "contributor": "Alexander Richard Towell",
+        "handle": "queelius",
+        "date": "2026-12-26"
+      }
+    }
+  ]
+}

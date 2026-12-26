@@ -1,0 +1,6 @@
+{
+  "description": "SHA-256 of the scope-249 baseline converted to positive marks.",
+  "files": {
+    "data/ssk_n7_k7_s249.json": "461b00bb5f716582277f2fa96ba206039ec571b8f20a2ebca4290f17bbe21f89"
+  }
+}
