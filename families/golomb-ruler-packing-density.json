@@ -1,0 +1,29 @@
+{
+  "family": "golomb-ruler-packing-density",
+  "title": "Limiting density of Golomb-ruler difference packings",
+  "definition": "Fix t. Put t distinct integer marks on each ruler. All positive differences must be distinct within and across the rulers and lie in 1 through U. Write P_t(U) for the maximum number of distances covered. Maximize a certified lower bound on liminf P_t(U)/U, rounded down to parts per billion. A witness is a weighted collection of grid patterns whose perturbations give a bounded-load fractional matching. The matching theorem converts its mass to an asymptotic guarantee.",
+  "params": [
+    {
+      "name": "t",
+      "description": "number of marks on each ruler",
+      "minimum": 3
+    }
+  ],
+  "msc": [
+    "05B10",
+    "05C65",
+    "05D40"
+  ],
+  "first_stated_in": {
+    "citation": "Torleiv Kløve, Bounds on the size of optimal difference triangle sets, IEEE Transactions on Information Theory 34 (1988), 355–361, after Theorem 6.",
+    "year": 1988,
+    "doi": "10.1109/18.2652",
+    "url": "https://doi.org/10.1109/18.2652",
+    "note": "Kløve asked whether the least scope divided by the number of rulers has a limit at fixed J = t − 1. Ma and Yi use the equivalent coverage formulation.",
+    "reported_by": {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "date": "2026-12-26"
+    }
+  }
+}

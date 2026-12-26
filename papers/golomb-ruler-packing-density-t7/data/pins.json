@@ -1,0 +1,7 @@
+{
+  "description": "Shehadeh, Kingsford and Kschischang, arXiv:2502.19517v2, Appendix A. Restore zero to each of the five seven-mark rows and use weight one on a grid of span 119. The second file gives prices for the separate upper bound.",
+  "files": {
+    "data/baseline.json": "908ce884a8a4351e1f44077bc1eb6645de15061aad075b487c1472f02cee5a52",
+    "data/prices.json": "e7f2a64c4d61834fbe9794a8a5c463e72f8a40b7145281161208d73513877883"
+  }
+}

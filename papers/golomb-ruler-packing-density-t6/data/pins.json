@@ -1,0 +1,7 @@
+{
+  "description": "Garcia-Milà v1.1 §1 and 124-949.txt. Eight six-mark rows, each given weight one on a grid of span 125. The second file gives prices for the separate upper bound.",
+  "files": {
+    "data/baseline.json": "8f80821e0836370a73f21fde88a6aadd1288520ade0bfd14487bf17ee641f4c3",
+    "data/prices.json": "368732f05340c6b9cb11073a2372da12334a5e60977230e8e4651c229800ce05"
+  }
+}

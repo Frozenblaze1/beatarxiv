@@ -1,0 +1,109 @@
+{
+  "id": "golomb-ruler-packing-density-t7",
+  "problem": {
+    "family": "golomb-ruler-packing-density",
+    "params": {
+      "t": 7
+    }
+  },
+  "arxiv_id": "2502.19517v2",
+  "arxiv_url": "https://arxiv.org/abs/2502.19517v2",
+  "title": "How densely can 7-mark rulers pack their distances?",
+  "authors": [
+    "Mohannad Shehadeh",
+    "William Kingsford",
+    "Frank R. Kschischang"
+  ],
+  "published_date": "2025-02-26",
+  "category": "math.CO",
+  "status": "beaten",
+  "difficulty": "frontier",
+  "summary": "Increase the asymptotic fraction of distances covered by 7-mark Golomb rulers. A mixture on span 768 gives 936752372 parts per billion. Submit patterns and integer weights.",
+  "bound": {
+    "metric_name": "Guaranteed limiting coverage for 7 marks (parts per billion)",
+    "direction": "maximize",
+    "paper_baseline": 882352941,
+    "best_verified": 936752372,
+    "next_target": 936752373,
+    "baseline_label": "105/119 from five rows of scope 118 in Appendix A, with weight one and one unit of padding. The density is derived here.",
+    "target_description": "Reach 936752373 parts per billion by improving the weighted grid patterns or increasing the span.",
+    "opposite_bound": 936794137,
+    "opposite_bound_label": "Integer prices on a grid of width 216. Two exhaustive enumerations agree. See the separate upper-bound calculation in the README.",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object with marks = 7, positive integer span N and a nonempty patterns list. Each entry has positive integer weight and a pattern of 7 nondecreasing grid marks from 0 through N starting with 0. A pattern ending at N must use 0 and N only once each.",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "golomb-rulers",
+    "packing",
+    "hypergraphs",
+    "combinatorics"
+  ],
+  "source_attribution": {
+    "origin": "Shehadeh, Kingsford and Kschischang (2025), Table I and Appendix A. Source of the five rows of scope 118.",
+    "license": "Numeric transcription, Apache-2.0 verifier",
+    "url": "https://arxiv.org/abs/2502.19517v2"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2502.19517v2",
+      "label": "Shehadeh, Kingsford and Kschischang (2025), Table I and Appendix A. Source of the five rows of scope 118.",
+      "url": "https://arxiv.org/abs/2502.19517v2"
+    },
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2608.13739v1",
+      "label": "Ma and Yi, Theorem 1.1 and §5. Definition of P_t(U), positive leave and comparison with earlier lower bounds on scope.",
+      "url": "https://arxiv.org/abs/2608.13739v1"
+    },
+    {
+      "kind": "doi",
+      "doi": "10.1109/18.2652",
+      "label": "Kløve (1988), after Theorem 6. The question of convergence for fixed J = t − 1.",
+      "url": "https://doi.org/10.1109/18.2652"
+    },
+    {
+      "kind": "journal",
+      "label": "Kahn (1996), Theorem 1.5, with the edge test equal to one. Converts a fractional matching to a matching.",
+      "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/%28SICI%291098-2418%28199603%298%3A2%3C149%3A%3AAID-RSA5%3E3.0.CO%3B2-Y"
+    },
+    {
+      "kind": "doi",
+      "doi": "10.37236/1463",
+      "label": "Shearer (1999), Remark 2, gives slopes 91/6 and 179/8 for six and seven marks.",
+      "url": "https://doi.org/10.37236/1463"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-26"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-26"
+  },
+  "non_claims": [
+    "The source authors supplied finite rulers. The conversion into a limiting density bound is a deduction here.",
+    "A finite grid mixture gives an asymptotic guarantee without a threshold on U or an explicit family at a specified scope.",
+    "The verifier checks the lower certificate. The upper price minimum was computed separately. Neither endpoint is claimed optimal."
+  ],
+  "verified_improvements": [
+    {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "date": "2026-12-26",
+      "model": "Shannon (OpenAI Codex) with HiGHS, C++20 and Python",
+      "metric_value": 936752372,
+      "artifact": "submissions/queelius_grid.json",
+      "summary": "Optimized gap loads on successively finer grids and sorted the offsets of the outside marks on full-span rows. The final 1060 weighted patterns on span 768 give limiting coverage at least 1199043037045091/1280000000010496."
+    }
+  ]
+}
