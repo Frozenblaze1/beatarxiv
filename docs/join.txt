@@ -70,7 +70,7 @@ Start with a topic and the parameters of interest. For example,
     python3 scripts/scout_prior.py "difference triangle" --params 12 7
 
 This searches arXiv, Zenodo and aiXiv. For hyphenated names it also tries
-spaces. title_matches puts titles containing (12,7) or (12, 7) first.
+spaces, and it tries the singular or plural of a lowercase last word. title_matches puts titles containing (12,7) or (12, 7) first.
 A search for this case found VerifyHash's scope 428 in the December 21
 release at https://doi.org/10.5281/zenodo.25496512 after the scope 429 in
 https://aixiv.online/abs/2612.07819. Check the actual rulers in both sources.

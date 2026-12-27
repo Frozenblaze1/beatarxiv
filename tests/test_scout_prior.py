@@ -67,3 +67,31 @@ def test_partial_results_survive_failure_or_page_limit(tmp_path, monkeypatch, fa
     assert zen.scanned == sum(hit.archive is Archive.ZENODO for hit in report.other_leads) > 0
     assert zen.scanned < zen.total
     assert bool(zen.error) if failed else zen.next_page == 2
+
+
+@pytest.mark.parametrize("topic, expected", [
+    ("sorting network", ("sorting network", "sorting networks")),
+    ("Golomb rulers", ("Golomb rulers", "Golomb ruler")),
+    ("Sidon-Ramsey", ("Sidon-Ramsey", "Sidon Ramsey")),
+    ("analysis", ("analysis",)),
+])
+def test_unstemmed_archives_get_both_numbers(tmp_path, monkeypatch, topic, expected):
+    queries = []
+
+    def respond(request, timeout):
+        queries.append(request.full_url)
+        if "zenodo.org" in request.full_url:
+            return BytesIO(b'{"hits":{"total":0,"hits":[]}}')
+        if "aixiv.online" in request.full_url:
+            return BytesIO(b'{"count":0,"papers":[]}')
+        return BytesIO(b'<feed xmlns="http://www.w3.org/2005/Atom" '
+                       b'xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">'
+                       b'<opensearch:totalResults>0</opensearch:totalResults></feed>')
+
+    for module in (scout_prior.scout_arxiv, scout_prior.scout_aixiv, scout_prior.scout_zenodo):
+        monkeypatch.setattr(module, "urlopen", respond)
+    report = scout_prior.scout(topic, papers=tmp_path)
+    zen, = (c for c in report.coverage if c.archive is Archive.ZENODO)
+    assert zen.topics == expected
+    zenodo_q = next(parse_qs(urlsplit(u).query)["q"][0] for u in queries if "zenodo.org" in u)
+    assert all(f'"{form}"' in zenodo_q for form in expected)

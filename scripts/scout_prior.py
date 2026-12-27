@@ -98,6 +98,25 @@ def collect(archive: Archive, topics: tuple[str, ...], pages: int, papers: Path,
     return Coverage(archive, topics, scanned, total, next_page=page)
 
 
+def number_variant(phrase: str) -> str:
+    """Switch the last word between singular and plural, e.g. ruler <-> rulers."""
+    head, _, word = phrase.rpartition(" ")
+    if not word.isalpha() or word[0].isupper():
+        return phrase
+    lower = word.lower()
+    if lower.endswith(("ss", "us", "is")):
+        return phrase
+    if lower.endswith(("ches", "shes", "xes", "sses")):
+        word = word[:-2]
+    elif lower.endswith("s"):
+        word = word[:-1]
+    elif lower.endswith(("ch", "sh", "x")):
+        word += "es"
+    else:
+        word += "s"
+    return f"{head} {word}" if head else word
+
+
 def scout(topic: str, *, params: tuple[int, ...] = (), pages: int = 4,
           papers: Path = scout_arxiv.PAPERS) -> Report:
     topic = " ".join(topic.split())
@@ -107,7 +126,10 @@ def scout(topic: str, *, params: tuple[int, ...] = (), pages: int = 4,
     # For example, Zenodo has returned no hits for "Sidon-Ramsey" while
     # the spaced form found two results with an en dash in the title.
     spaced = " ".join("".join(" " if category(c) == "Pd" else c for c in topic).split())
-    topics = (topic, spaced) if spaced and spaced != topic else (topic,)
+    # Zenodo titles are not stemmed: "sorting network" and "sorting networks"
+    # returned disjoint sets of 8 and 66 records on 2026-12-27.
+    topics = tuple(dict.fromkeys(form for term in (topic, spaced) if term
+                                 for form in (term, number_variant(term))))
     coverage = (
         collect(Archive.ARXIV, topics, pages, papers, leads),
         collect(Archive.ZENODO, topics, pages, papers, leads),

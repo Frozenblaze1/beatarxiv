@@ -20,7 +20,7 @@ Any snake in the 9-dimensional cube with **192 or more** edges.
 
 The paper prints one length-191 snake in Appendix E, and arXiv distributes v3 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). That snake is the baseline witness:
 
-- [`data/orland_appendix_e_length191.json`](data/orland_appendix_e_length191.json) holds the Appendix E transitions, copied unchanged from [arXiv:2607.15270v3, Appendix E](https://arxiv.org/html/2607.15270v3#A5), with the source and licence in the file. The construction is due to Orland and colleagues. The [exhibit](../../docs/exhibits/snake-in-the-box-n9.html) replays the same sequence, and a test keeps the two identical.
+- [`data/orland_appendix_e_length191.json`](data/orland_appendix_e_length191.json) holds the Appendix E transitions, copied unchanged from [arXiv:2607.15270v3, Appendix E](https://arxiv.org/html/2607.15270v3#A5), with the source and licence in the file. The construction is due to Orland and colleagues.
 - [`data/baseline.json`](data/baseline.json) records the value 191, the witness file, its SHA-256 and, under `provenance`, the earlier hash-only pin described below.
 - [`data/example_length114.json`](data/example_length114.json) is a valid snake of length 114 made for this folder by a one-minute random depth-first search. It shows the file format.
 - [`data/pins.json`](data/pins.json) pins all three files.
