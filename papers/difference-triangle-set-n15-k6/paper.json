@@ -16,15 +16,15 @@
   "category": "math.CO",
   "status": "beaten",
   "difficulty": "frontier",
-  "summary": "Pack 15 seven-mark rulers into scope 367 or less. All 315 within-ruler distances must be distinct across the collection.",
+  "summary": "Pack 15 seven-mark rulers into scope 366 or less. All 315 within-ruler distances must be distinct across the collection.",
   "bound": {
     "metric_name": "scope of a (15,6) difference triangle set",
     "direction": "minimize",
     "paper_baseline": 372,
-    "best_verified": 368,
-    "next_target": 367,
+    "best_verified": 367,
+    "next_target": 366,
     "baseline_label": "Table 1 and Appendix B of the December 2026 release give scope 372.",
-    "target_description": "Find 15 rulers with 315 distinct distances and maximum mark at most 367.",
+    "target_description": "Find 15 rulers with 315 distinct distances and maximum mark at most 366.",
     "opposite_bound": 338,
     "opposite_bound_label": "The integer grid calculation in the README excludes scope 337. Shearer’s Table 1 gave 337."
   },
@@ -118,6 +118,15 @@
       "metric_value": 368,
       "artifact": "submissions/queelius_2026_n15_k6_s368.json",
       "summary": "Flexible-outer-gap BP-guided multi-restart exact cover found 15 seven-mark rulers with 315 distinct distances, scope 368, and total length 5328 (-2 vs 370, -4 vs 372). Exterior distances cover 309 through 368."
+    },
+    {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "date": "2026-12-27",
+      "model": "Shannon (Antigravity / Gemini) with C++20 BP-guided flexible-gap exact cover",
+      "metric_value": 367,
+      "artifact": "submissions/queelius_2026_n15_k6_s367.json",
+      "summary": "Flexible-outer-gap BP-guided multi-restart exact cover found 15 seven-mark rulers with 315 distinct distances, scope 367, and total length 5320 (-1 vs 368, -5 vs 372). Exterior distances cover 308 through 367."
     }
   ],
   "literature_records": [
