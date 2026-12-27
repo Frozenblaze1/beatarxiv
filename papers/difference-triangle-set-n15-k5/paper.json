@@ -16,15 +16,15 @@
   "category": "math.CO",
   "status": "beaten",
   "difficulty": "frontier",
-  "summary": "Pack 15 six-mark rulers into scope 241 or less. The 225 positive differences within the rulers must be distinct across the whole family.",
+  "summary": "Pack 15 six-mark rulers into scope 240 or less. The 225 positive differences within the rulers must be distinct across the whole family.",
   "bound": {
     "metric_name": "scope of a (15,5) difference triangle set",
     "direction": "minimize",
     "paper_baseline": 246,
-    "best_verified": 242,
-    "next_target": 241,
+    "best_verified": 241,
+    "next_target": 240,
     "baseline_label": "Table 1 and Appendix A of the December 2026 release give scope 246.",
-    "target_description": "Find 15 rulers with 225 distinct distances and maximum mark at most 241.",
+    "target_description": "Find 15 rulers with 225 distinct distances and maximum mark at most 240.",
     "opposite_bound": 231,
     "opposite_bound_label": "The trigonometric bound in the README excludes 230, applying Ma and Yi’s inequality to five missing distances."
   },
@@ -110,6 +110,15 @@
       "metric_value": 242,
       "artifact": "submissions/queelius_n15_k5.json",
       "summary": "A weighted exact cover search found 15 six-mark rulers with 225 distinct distances and total length 3438. Their four longest exterior distances per ruler cover 183 through 242."
+    },
+    {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "date": "2026-12-27",
+      "model": "Shannon (Antigravity / Gemini) with C++20 BP-guided multi-restart exact cover",
+      "metric_value": 241,
+      "artifact": "submissions/queelius_2026_n15_k5_s241.json",
+      "summary": "A multi-restart belief-propagation exact cover search found 15 six-mark rulers with 225 distinct distances, scope 241, and total length 3416 (-1 vs 242, -5 vs paper baseline 246). Their four longest exterior distances cover 182 through 241."
     }
   ]
 }

@@ -1,12 +1,12 @@
 # Six marks on 15 rulers
 
-**The verified scope is 242.** Can it reach 241? The lower bound below is 231.
+**The verified scope is 241.** Can it reach 240? The lower bound below is 231.
 
 Give each ruler six strictly increasing integer marks starting at zero. Within each ruler take every positive difference of two marks. All 225 distances must be distinct across the entire collection. Minimize the largest mark.
 
 ## Check a construction
 
-The [published example](data/fly_ctrl_n15_k5_s246.json) reaches 246. The [improved construction](submissions/queelius_n15_k5.json) reaches 242 with total length 3438. The score uses only the largest mark.
+The [published example](data/fly_ctrl_n15_k5_s246.json) reaches 246. The [previous improvement](submissions/queelius_n15_k5.json) reached 242 with total length 3438, and the [current construction](submissions/queelius_2026_n15_k5_s241.json) reaches 241 with total length 3416. The score uses only the largest mark.
 
 Write a JSON object with a `rows` array of 15 rows. Each row contains the five positive marks. Leave out the initial zero. Optional string fields are `source`, `url` and `notes`. From the repository root run
 
@@ -19,7 +19,7 @@ python3 scripts/check_witness.py difference-triangle-set-n15-k5 candidate.json
 
 ## Construction
 
-The search fixed four exterior marks $0,a,d-b,d$ on each ruler. Across the rulers, the four distances $d,d-a,d-b,d-a-b$ fill 183 through 242. The outer gaps are distinct but need not fill the initial interval. Here they are 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27, 29, 33, 43, 44. The search enumerated pairs of interior marks and used belief propagation to order the choices in a search for disjoint distance sets. A separate check formed all sums of consecutive gaps. These restrictions apply only to the search. The verifier accepts any valid construction.
+The search fixed four exterior marks $0,a,d-b,d$ on each ruler. Across the rulers, the four distances $d,d-a,d-b,d-a-b$ fill 182 through 241. The outer gaps are distinct but need not fill the initial interval. Here they are 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 31, 32, 36, 37. The search enumerated pairs of interior marks and used multi-restart belief propagation to order the choices in a search for disjoint distance sets. A separate check formed all sums of consecutive gaps. These restrictions apply only to the search. The verifier accepts any valid construction.
 
 ## Lower bound
 
