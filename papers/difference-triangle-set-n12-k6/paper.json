@@ -16,15 +16,15 @@
   "category": "math.CO",
   "status": "beaten",
   "difficulty": "frontier",
-  "summary": "Pack 12 seven-mark rulers into scope 293 or less. All 252 within-ruler distances must be distinct across the collection.",
+  "summary": "Pack 12 seven-mark rulers into scope 291 or less. All 252 within-ruler distances must be distinct across the collection.",
   "bound": {
     "metric_name": "scope of a (12,6) difference triangle set",
     "direction": "minimize",
     "paper_baseline": 297,
-    "best_verified": 294,
-    "next_target": 293,
+    "best_verified": 292,
+    "next_target": 291,
     "baseline_label": "Table 1 and Appendix B of the December 2026 release give scope 297.",
-    "target_description": "Find 12 rulers with 252 distinct distances and maximum mark at most 293.",
+    "target_description": "Find 12 rulers with 252 distinct distances and maximum mark at most 291.",
     "opposite_bound": 270,
     "opposite_bound_label": "Shearer (1999), Table 1, row 6, column 12."
   },
@@ -109,6 +109,15 @@
       "metric_value": 294,
       "artifact": "submissions/queelius_n12_k6.json",
       "summary": "The search covered two intervals with the exterior distances, then chose interior marks avoiding all repeated distances. The 12 rulers have 252 distinct distances and total length 3396."
+    },
+    {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "date": "2026-12-27",
+      "model": "Shannon (Antigravity / Gemini) with C++20 BP-guided flexible-gap exact cover",
+      "metric_value": 292,
+      "artifact": "submissions/queelius_2026_n12_k6_s292.json",
+      "summary": "Flexible-outer-gap BP-guided multi-restart exact cover found 12 seven-mark rulers with 252 distinct distances, scope 292, and total length 3391 (-2 vs 294, -5 vs 297). Exterior distances cover 245 through 292."
     }
   ],
   "literature_records": [

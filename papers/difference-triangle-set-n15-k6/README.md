@@ -1,6 +1,6 @@
 # Seven marks on 15 rulers
 
-**The verified scope is 370.** The next target is 369. The lower bound is 338.
+**The verified scope is 368.** The next target is 367. The lower bound is 338.
 
 Start every ruler at zero. Take all positive differences between its
 marks. Each of the 315 distances must occur exactly once across the
@@ -27,14 +27,12 @@ The [original construction](data/fly_ctrl_n15_k6_s372.json) has scope 372.
 [371](submissions/verifyhash_371.json) on 21 December 2026. The archive gives 315 distinct distances, total length 5358.
 Only the scope determines the score.
 
-The [new construction](submissions/queelius_n15_k6.json) reaches 370 with total length 5340.
+The [previous improvement](submissions/queelius_n15_k6.json) reached 370 with total length 5340, and the [current construction](submissions/queelius_2026_n15_k6_s368.json) reaches 368 with total length 5328.
 Its search used the four exterior marks $0,a,d-b,d$ from
-[Lian's project, §2](https://aixiv.online/pdf/2612.07819#page=2).
-The outer gaps cover 1 through 30. The four distances
-$d,d-a,d-b,d-a-b$ across all rows cover 311 through 370.
-After fixing some rows, the search enumerated options for the three
-interior marks of each remaining row. It tried the row with the fewest
-options and removed conflicting choices. A second check used sums of
+[Lian's project, §2](https://aixiv.online/pdf/2612.07819#page=2), allowing flexible outer gaps beyond $2n=30$ (here 1 through 24, 27, 28, 29, 33, 41, 43). The four distances
+$d,d-a,d-b,d-a-b$ across all rows cover 309 through 368.
+After fixing five rows using low-collision sampling, the search enumerated options for the three
+interior marks of each remaining row and ran damped belief-propagation-guided multi-restart exact cover. A second check used sums of
 consecutive gaps. These restrictions apply only to the search.
 
 ## Lower bound
