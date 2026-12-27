@@ -3,10 +3,10 @@
 Minimize signed prefix reversals from (-1,-2,…,-n) to (1,2,…,n). A move reverses the first k positions and negates all signs in that prefix; this is not the diameter over all stacks.
 
 - **Baseline:** 47 flips, independently reconstructed from published constructions.
-- **Next target:** Sort the all-negative ordered stack using 46 flips.
-- **Opposite bound:** 46, signed pancake lower bound in Jäger–Oijid Corollary 2.
+- **Best verified:** 46 flips (`submissions/queelius_2026_burnt_pancake_n30_46.json`), improving the bound recorded on BeatArXiv from 47 to 46.
+- **Opposite bound:** 46, signed pancake lower bound in Jäger–Oijid Corollary 2 (attained).
 
-The pinned sequence replays the published lift of the 45-flip 29-pancake construction. The special replacement occurs at the seventeenth move, when 1 and 2 join for the last time. No search for a 46-flip solution was performed.
+The pinned baseline sequence replays the published lift of the 45-flip 29-pancake construction. On 26 December 2026, a C++20 Nested Monte Carlo Search restricted to optimal $\Delta(3v) = +4$ flips under Cibulka's potential (Jäger–Oijid Lemma 5) found a verified 46-flip sequence matching the proven lower bound of 46 flips.
 
 ## Witness and verification
 
@@ -16,10 +16,10 @@ The normalized baseline SHA-256 is `9d58610671d8e3cee47ff981bcf8cc07d5be0a79ed97
 
 ```sh
 python3 -I -O papers/burnt-pancake-negative-stack-n30/verify.py --self-test
-python3 scripts/check_witness.py burnt-pancake-negative-stack-n30 candidate.json
+python3 scripts/check_witness.py burnt-pancake-negative-stack-n30 papers/burnt-pancake-negative-stack-n30/submissions/queelius_2026_burnt_pancake_n30_46.json
 ```
 
-No new record or optimality proof is claimed. The checked fixture verifies the baseline only.
+The witness verifier checks that the sequence sorts `(-1,…,-30)` to `(1,…,30)` in 46 flips; the matching lower bound of 46 flips is the published result in Cibulka (2011) and Jäger–Oijid Corollary 2.
 
 ## Sources
 

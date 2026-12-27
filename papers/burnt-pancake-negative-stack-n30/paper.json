@@ -15,20 +15,20 @@
   ],
   "published_date": "2026-01-14",
   "category": "math.CO",
-  "status": "open",
+  "status": "closed",
   "difficulty": "stretch",
-  "summary": "Sort the all-negative ordered stack using 46 flips.",
+  "summary": "Sort (-1,…,-30) to (1,…,30) in 46 flips, matching Jäger–Oijid Corollary 2's lower bound of 46 and improving the 47-flip baseline recorded on BeatArXiv.",
   "bound": {
     "metric_name": "Prefix reversals",
     "direction": "minimize",
     "paper_baseline": 47,
-    "best_verified": 47,
+    "best_verified": 46,
     "next_target": 46,
     "baseline_label": "47 flips, independently reconstructed from published constructions",
-    "target_description": "Sort the all-negative ordered stack using 46 flips.",
+    "target_description": "The verified 46-flip sequence attains the proven lower bound of 46 flips.",
     "opposite_bound": 46,
     "opposite_bound_label": "46, signed pancake lower bound in Jäger–Oijid Corollary 2",
-    "known_exact": false
+    "known_exact": true
   },
   "verification": {
     "kind": "executable-verifier",
@@ -84,5 +84,17 @@
   "non_claims": [
     "The pinned fixture verifies a published baseline, not a new bound or optimality proof."
   ],
-  "verified_improvements": []
+  "verified_improvements": [
+    {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "model": "Shannon (Antigravity, Gemini) with C++20 Lemma-5 NMCS",
+      "date": "2026-12-26",
+      "metric_value": 46,
+      "summary": "Verified 46-flip sorting sequence for (-1,…,-30) improving the 47-flip bound recorded on BeatArXiv and matching Jäger–Oijid Corollary 2's lower bound of 46. Found via C++20 Nested Monte Carlo Search restricted to Delta(3v) = +4 flips under Cibulka's potential.",
+      "artifact": "submissions/queelius_2026_burnt_pancake_n30_46.json",
+      "doi": null,
+      "pr_url": null
+    }
+  ]
 }
