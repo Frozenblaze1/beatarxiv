@@ -177,3 +177,16 @@ What the board still lacks, with ledger material ready: qubit stabilizer codes, 
 Access limits: the shell reaches GitHub hosts only, so the board's own scout_*.py tools (arXiv API, Zenodo, OpenAlex, aiXiv) could not run; prior-work checks were done by web search and page fetches. Not read: arXiv 2612.27521, 2612.29020, the appendices of 2612.19445, most of Ma and Zhao's paper, the 150-point no-three-in-line witness. Several sources were read only through fetch summaries; each record says which.
 
 Left undone: the 204 leads; benchmarks for the next picks (quantum code [[51,27]], Kobon 16 lines, kissing d12, hypercube n = 22); the R(4,13) literature record; idea notes are in the ideas folder under beatarxiv/2026-12-29-*.
+
+## Run 6, follow-up — 2026-12-29 18:55–19:35 UTC (four out-of-date board entries updated at Alex's word)
+
+Asked for: the main chat asked Alex whether to open PRs updating four out-of-date entries and merge them once they pass; he answered "Yes, update those four". No workers were used. Main was at commit 1ed703c; none of the four was covered on main or in an open PR.
+
+- PR 209 (lit, merged): ramsey-s4-t13 gets a literature record, R(4,13) >= 148, the 147-vertex graph of P. Vachharajani (27 Dec 2026, Apache-2.0). Checked: the board's verifier accepts it (45,485,448 of 50,000,000 work units, so close to the cap); the converted file equals the upstream graph6 file (own parser); an auditor's separate checker agreed earlier in the day; no value between 139 and 148 found in four catalogues. The upstream README says there has been no external review.
+- PR 210 (fix, merged): linear-code-min-distance-q8-n85-k6 upper bound 71 -> 70. Fully re-checked here: Delsarte's linear programming bound with the certificate of VerifyHash's release 447 (coefficients 1, 827/3731, 59/3731, 3/3731) gives at most 14981120/533 < 8^5 words at length 83 and distance 70, so no [83,5,70] code over GF(8); puncture and shorten. A runnable check is in the entry's README.
+- PR 211 (fix, merged by the repo's own auto-merge): cage-k4-g10 lower bound 243 -> 250, from a Lean proof in the Leaps in Bounds registry (calderaprime, 28 Dec 2026).
+- PR 212 (fix, merged): snake-in-the-box-n10 upper bound 511 -> 488, from a Lean proof in the same registry (Wenlan Wei, 25 Dec 2026).
+
+For the two Lean-based bounds the check was by reading only: the registry's statement files (written by its maintainer in November) match the board's problems exactly; the modules each proof depends on (24 modules, 7,954 lines; 7 modules, 8,333 lines) contain no sorry, native_decide or new axiom; the registry's verified.yml records its own kernel check on the day of each submission. Lean was not run here, and the registry's CI run pages could not be opened (fetch service rate-limited). Each entry's label, README and non_claims say "read, not replayed here".
+
+Seen on the way: two open PRs from other contributors, one a beat on the Turán benchmark merged the night before (score 78595 against 77835), one on no-four-coplanar grid sets. Not touched.

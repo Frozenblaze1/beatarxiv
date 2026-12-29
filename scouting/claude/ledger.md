@@ -111,6 +111,7 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 4 | qubit-stabilizer-code-distance-k14-n38 | max |  release README table and code file | 7 | 7 (github.com/verifyhash/coding-theory-rec…) | 9 | 8 | in hand: witnesses/qubit-stabilizer-code-distanc… |
 | 4 | sorting-network-depth-n29to32 | min | 2511.04107 Table 1, rows n=29..32 (upper bound 14,… | 14 | 14 (Dobbelaere extended list accessed 2026-…) | 10 | 13 | in hand: witnesses/sorting-network-depth-n29to32… |
 | 4 | sum-distinct-set-n19 | min |  OEIS A276661 comment by Zachary Sharp (… | 129517 | 129517 (Zachary Sharp, OEIS A276661, Oct 20 202…) | 92378 | 129516 | in hand: witnesses/sum-distinct-n19/sharp_2026_n… |
+| 4 | snake-in-the-box-n10 | max | 2607.15270 Table 1 | 379 | 379 (2607.15270v3 Table 1) | 488 | 380 | in hand: witnesses/snake-in-the-box-n10/snake_n1… |
 | 4 | sidon-set-f2-t15 | max | 2411.12911 Theorem 4.1 (quadratic APN F_2^8 -> F_2… | 192 | 192 (codetables.de read 2026-12-10: [192,176…) | 254 | 193 | not in hand: constructive given one of the four… |
 | 4 | qubit-stabilizer-code-distance-k12-n44 | max |  release README table and code file | 9 | 9 (github.com/verifyhash/coding-theory-rec…) | 12 | 10 | in hand: witnesses/qubit-stabilizer-code-distanc… |
 | 4 | qubit-stabilizer-code-distance-k6-n38 | max |  release README table and code file | 9 | 9 (github.com/verifyhash/coding-theory-rec…) | 12 | 10 | in hand: witnesses/qubit-stabilizer-code-distanc… |
@@ -154,7 +155,6 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 4 | sbox-circuit-size-basisand-xor-xnor-metricga… | min |  usnistgov/Circuits, data/slp/aes/aes-sb… | 103 | 103 (103: NIST file aes-sbox-a32-ad7-g103-gd…) |  | 102 | in hand: witn… |
 | 4 | slp-xor-count-gatexor2-matrixgrostl-n64 | min |  https://github.com/jeckside/crypto-circ… | 339 | 339 (339@13: v3/linear/grostl/grostl-xor339-…) |  | 338 | in hand: witn… |
 | 4 | slp-xor-count-gatexor2-matrixwhirlpool-n64 | min |  https://github.com/jeckside/crypto-circ… | 376 | 376 (376@8: v3/linear/whirlpool-maelstrom/wh…) |  | 375 | in hand: witn… |
-| 4 | snake-in-the-box-n10 | max | 2607.15270 Table 1 | 379 | 379 (2607.15270v3 Table 1) |  | 380 | in hand: witnesses/snake-in-the-box-n10/snake_n1… |
 | 4 | snake-in-the-box-n11 | max | 2607.15270 Table 1 | 746 | 750 (minortriad.com/snake live table (Ace), …) |  | 751 | in hand: witnesses/snake-in-the-box-n11/snake_n1… |
 | 4 | snake-in-the-box-n12 | max | 2607.15270 Table 1 | 1476 | 1480 (minortriad.com/snake live table (Ace), …) |  | 1481 | in hand: witnesses/snake-in-the-box-n12/snake_n1… |
 | 4 | snake-in-the-box-n13 | max | 2607.15270 Table 1 | 2924 | 2946 (minortriad.com/snake live table (Ace), …) |  | 2947 | in hand: witnesses/snake-in-the-box-n13/snake_n1… |
