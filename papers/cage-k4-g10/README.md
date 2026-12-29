@@ -10,7 +10,10 @@ This benchmark fixes k = 4 and g = 10. The exact value of n(4, 10) is unknown.
 
 - **Source:** G. Exoo, J. Goedgebeur, J. Jooken, L. Stubbe and T. Van den Eede, *New small regular graphs of given girth: the cage problem and beyond*, [arXiv:2511.07247](https://arxiv.org/abs/2511.07247) (v3 of 2026-11-30), Table 2, row (4, 10).
 - **Value:** a (4, 10)-graph on **320** vertices. The same row gives the previous upper bound 384 (from the Exoo and Jajcay dynamic cage survey) and the lower bound 243.
-- **Not proven optimal:** the true value lies between 243 and 320.
+- **Not proven optimal:** the true value lies between 250 and 320.
+- **Lower bound, now 250:** the paper's table gives 243. On 28 December 2026 the GitHub user calderaprime submitted a Lean proof of n(4, 10) >= 250 to the [Leaps in Bounds registry](https://github.com/daniel-munro/leaps-in-bounds/blob/42f72127b3b3305ed47af617af0c0da4d1df38f8/certificates/cage/cage-4-10-lower-250.yml) (MIT), theorem `LeapsInBounds.Proofs.CageEvenWalkCells.lower_4_10`. Its note says it was found and written by AI agents; it is not peer reviewed. The registry also holds Lean proofs of 245 (10 December) and 246 (23 December, a bound first stated by N. Mghirbi and S. Douglas in a Zenodo preprint).
+  - *Checked for this folder on 2026-12-29, by reading:* the registry's statement file `Statements/Cage.lean`, written by the registry's maintainer in November 2026, defines the bound as "no graph on fewer than 250 vertices is 4-regular with girth exactly 10", which is this benchmark's problem; the proof's 24 modules (7,954 lines) contain no `sorry`, no `native_decide` and no new axiom; the registry's `verified.yml` records a kernel check of the certificate by its CI on 2026-12-28.
+  - *Not checked:* the proof was not run here (no Lean was available where this was prepared), and the page of the registry's CI run could not be opened.
 
 ## Target
 

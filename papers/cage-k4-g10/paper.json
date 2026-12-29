@@ -21,7 +21,7 @@
   "category": "math.CO",
   "status": "open",
   "difficulty": "frontier",
-  "summary": "Find a 4-regular graph of girth 10 with fewer than 320 vertices. Table 2 of arXiv:2511.07247 gives 320 as the new upper bound on the cage number n(4, 10) (previous record 384, lower bound 243). A witness is an edge list; the verifier checks regularity and girth exactly.",
+  "summary": "Find a 4-regular graph of girth 10 with fewer than 320 vertices. Table 2 of arXiv:2511.07247 gives 320 as the new upper bound on the cage number n(4, 10) (previous record 384; the paper's table gives the lower bound 243, and a Lean proof in a public registry, December 2026, gives 250). A witness is an edge list; the verifier checks regularity and girth exactly.",
   "bound": {
     "metric_name": "order of a 4-regular graph of girth 10 (upper bound on n(4, 10))",
     "direction": "minimize",
@@ -30,8 +30,8 @@
     "next_target": 319,
     "baseline_label": "arXiv:2511.07247v3 Table 2, row (4, 10): new upper bound 320 (previous 384)",
     "target_description": "Exhibit a simple 4-regular graph of girth exactly 10 on at most 319 vertices accepted by verify.py.",
-    "opposite_bound": 243,
-    "opposite_bound_label": "arXiv:2511.07247v3 Table 2, row (4, 10): lower bound 243"
+    "opposite_bound": 250,
+    "opposite_bound_label": "n(4,10) >= 250: Lean proof by calderaprime, Leaps in Bounds registry, 28 Dec 2026, checked by the registry's CI; read, not replayed here. Paper's table: 243"
   },
   "verification": {
     "kind": "executable-verifier",
@@ -43,7 +43,10 @@
   "non_claims": [
     "The published 320-vertex graph is GPL-3.0 licensed and is not copied into this repository; only a SHA-256 of its edge list is pinned, and data/example_n3420.json is a much larger graph made for this folder.",
     "The girth must be exactly 10. This loses nothing: n(k, g) is strictly increasing in g, so a graph of larger girth is never smaller than a cage of girth 10.",
-    "The lower bound 243 is quoted from the paper's table and was not re-derived. A verified graph certifies an upper bound only and is not peer review."
+    "A verified graph certifies an upper bound only and is not peer review. The paper's table gives the lower bound 243, quoted and not re-derived.",
+    "The lower bound 250 is not from the paper. It is a Lean proof submitted by the GitHub user calderaprime to the Leaps in Bounds registry on 28 Dec 2026, found and written by AI agents by its own note. It is not peer reviewed.",
+    "That proof was not run (no Lean at hand). Read on 2026-12-29: the registry's statement file (no 4-regular graph of girth exactly 10 on fewer than 250 vertices) and the 24 proof modules, which hold no sorry, native_decide or new axiom.",
+    "The registry's verified.yml records its own kernel check of that certificate on 2026-12-28; the page of that run could not be opened. The registry also holds Lean proofs of 245 and 246 (246 first stated by Mghirbi and Douglas, Zenodo)."
   ],
   "scouted_by": {
     "contributor": "Alexander Richard Towell",
@@ -88,6 +91,11 @@
       "kind": "journal",
       "label": "Exoo and Jajcay, Dynamic cage survey, Electronic Journal of Combinatorics DS16 (2013 edition): previous upper bound 384 for (4, 10)",
       "url": "https://www.combinatorics.org/files/Surveys/ds16/ds16v3-2013.pdf"
+    },
+    {
+      "kind": "other",
+      "label": "Leaps in Bounds registry (MIT), certificate cage-4-10-lower-250 by calderaprime (28 Dec 2026): Lean theorem CageEvenWalkCells.lower_4_10. Read raw at fbe2d4d",
+      "url": "https://github.com/daniel-munro/leaps-in-bounds/blob/42f72127b3b3305ed47af617af0c0da4d1df38f8/certificates/cage/cage-4-10-lower-250.yml"
     }
   ],
   "verified_improvements": []
