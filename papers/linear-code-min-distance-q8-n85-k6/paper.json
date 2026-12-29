@@ -18,7 +18,7 @@
   "category": "cs.IT",
   "status": "open",
   "difficulty": "frontier",
-  "summary": "Find a linear code of length 85 and dimension 6 over GF(8) with minimum distance above 67. Theorem 1 of arXiv:2611.14433 gives a [85, 6, 67] code from a quasi-cyclic code and Construction X (previous lower bound 66, upper bound 71). The verifier enumerates all 8^6 codewords.",
+  "summary": "Find a linear code of length 85 and dimension 6 over GF(8) with minimum distance above 67. Theorem 1 of arXiv:2611.14433 gives a [85, 6, 67] code from a quasi-cyclic code and Construction X (previous lower bound 66; the table's upper bound was 71, and a linear programming certificate of December 2026 lowers it to 70). The verifier enumerates all 8^6 codewords.",
   "bound": {
     "metric_name": "minimum distance of a linear [85, 6] code over GF(8)",
     "direction": "maximize",
@@ -27,8 +27,8 @@
     "next_target": 68,
     "baseline_label": "arXiv:2611.14433v2 Theorem 1 and Table 1: a [85, 6, 67] code over GF(8) (previous lower bound 66)",
     "target_description": "Exhibit 6 linearly independent rows of length 85 over GF(8) whose span has minimum nonzero Hamming weight at least 68.",
-    "opposite_bound": 71,
-    "opposite_bound_label": "Upper bound 71 from arXiv:2611.14433v2 Table 1; codetables.de showed the same on 2026-12-10"
+    "opposite_bound": 70,
+    "opposite_bound_label": "70: a Delsarte LP certificate rules out [83,5,70] over GF(8) (VerifyHash, 20 Dec 2026; re-checked here exactly), then puncture and shorten. Paper's table: 71"
   },
   "verification": {
     "kind": "executable-verifier",
@@ -40,7 +40,9 @@
   "non_claims": [
     "On 2026-12-10 codetables.de still showed 66 as the lower bound for this cell; the value 67 is the paper's, replayed here by full enumeration (4998 codewords of weight 67, as in the paper's Table 1).",
     "The Zenodo record named in the author's repository was not opened; the matrix was taken from the repository at a fixed commit and equals a rebuild from the polynomials printed in Section 3.7 of the paper.",
-    "A verified generator matrix certifies a lower bound on the minimum distance only; it does not show optimality and is not peer review."
+    "A verified generator matrix certifies a lower bound on the minimum distance only; it does not show optimality and is not peer review.",
+    "The upper bound 70 is not from the paper. It rests on a pseudonymous, unreviewed release (VerifyHash, 20 Dec 2026): a Delsarte LP certificate that no [83, 5, 70] code over GF(8) exists, re-checked here in exact fractions on 2026-12-29.",
+    "Puncturing and then shortening a [85, 6, 71] code would give a [83, 5, >= 70] code, so 71 is impossible. That standard step is argued in README.md, not machine-checked. The Zenodo record named by the release was not opened."
   ],
   "scouted_by": {
     "contributor": "Alexander Richard Towell",
@@ -86,6 +88,11 @@
       "kind": "other",
       "label": "codetables.de (M. Grassl), bounds for linear codes over GF(8), cell n = 85, k = 6 read 2026-12-10: lower 66, upper 71",
       "url": "https://www.codetables.de/"
+    },
+    {
+      "kind": "other",
+      "label": "VerifyHash, coding-theory-records release 447 (MIT, 20 Dec 2026): exact Delsarte LP certificates; root 55 rules out [83,5,70] over GF(8). Read raw at 1ce5c1d",
+      "url": "https://github.com/verifyhash/coding-theory-records/tree/1ce5c1d7094906bf5975e358827f3d7e72ae4064/releases/447-codetables-bklc-delsarte-lp-upper-bounds-20261220-r130"
     }
   ],
   "verified_improvements": []
