@@ -3,7 +3,8 @@
 - **Source:** Ansh Nagda, Prabhakar Raghavan and Abhradeep Thakurta, *Reinforced Generation of Combinatorial Structures: Ramsey Numbers*, [arXiv:2603.09172](https://arxiv.org/abs/2603.09172) (v5, 21 April 2026, CC BY 4.0), Table 1 in Section 1.1, row `r = 4`, column `s = 13`: 139. The paper gives the previous bound as 138 (Exoo and Tatarevic 2015, arXiv:1504.02403).
 - **Problem:** Maximize `n + 1` via an explicit simple graph on `n` vertices with no `K_4` and no independent set of size 13. Such a graph certifies `R(4, 13) >= n + 1`.
 - **Pinned baseline:** `R(4, 13) >= 139` (`data/nagda_raghavan_thakurta_r413_n138.json`). The graph has 138 vertices, 3,011 edges and 11,033 triangles.
-- **Next target:** `R(4, 13) >= 140` (a graph on `>= 139` vertices).
+- **Current record:** `R(4, 13) >= 148` (Poojan Vachharajani, 27 December 2026, `submissions/vachharajani_148.json`, a graph on 147 vertices; see "Published record" below).
+- **Next target:** `R(4, 13) >= 149` (a graph on `>= 148` vertices).
 - **Other side:** `R(4, 13) <= 256` (Angeltveit and McKay, as listed in Table Ib of Radziszowski's dynamic survey *Small Ramsey Numbers*, DS1 revision 18 of 24 April 2026). The same revision lists the lower bound 139 in Table Ia with the reference [NaRT].
 
 ## Where the pinned graph comes from
@@ -24,6 +25,14 @@ open("nagda_raghavan_thakurta_r413_n138.json", "w").write(json.dumps(doc, separa
 ```
 
 Credit for the graph goes to the authors of the paper. The repository's README releases its datasets under CC BY 4.0 and its source files under Apache-2.0, and its LICENSE file is Apache-2.0; the paper itself is CC BY 4.0.
+
+## Published record
+
+On 27 December 2026 Poojan Vachharajani published a 147-vertex graph with no `K_4` and no independent set of size 13, which gives `R(4, 13) >= 148`: [`graphs/R4_13_n147.g6`](https://github.com/pj-mathematician/ramsey-lower-bounds/blob/37029d79cd80672cf50f9b038f9a8815e2df1dbc/graphs/R4_13_n147.g6) in the repository `ramsey-lower-bounds` (Apache-2.0), SHA-256 `d8fc666af1057bae771a42b21ae94f61018310965e2b98d7101c85d0c74f9850`, first commit `37029d7` of 27 December 2026 (UTC). The graph has 3,087 edges and is 42-regular. Credit for it goes to its author. `submissions/vachharajani_148.json` is that graph with the same vertex labels, converted from graph6 to the witness format and otherwise unchanged.
+
+The repository's README says the work was done with AI assistance and that "there has been no external review yet". The [Ramsey Graph Repository](https://www.ramseygraphs.org/cell/4/13) listed the graph as machine-checked and awaiting review on 29 December 2026. Here the graph is replayed by `verify.py` in CI, and it was also checked on 2026-12-29 with a separately written program (no `K_4`, largest independent set 12). No value between 139 and 148 was found in the google-research repository, the Leaps in Bounds registry, the Ramsey Graph Repository or J. A. Liu's `ramsey_records` on that day.
+
+The record graph needs 45,485,448 of the verifier's 50,000,000 work units (about 13 s on a shared 4-core machine). A larger graph may well pass the budget and be rejected although it is valid; as the notes below say, that needs a maintainer fix to the verifier, not a weaker check.
 
 ## Verifier
 

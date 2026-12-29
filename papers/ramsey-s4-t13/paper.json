@@ -17,17 +17,17 @@
   ],
   "published_date": "2026-03-10",
   "category": "math.CO",
-  "status": "open",
+  "status": "beaten",
   "difficulty": "frontier",
-  "summary": "Beat the 138-vertex graph of Nagda, Raghavan and Thakurta (arXiv:2603.09172, Table 1) with no 4-clique and no independent set of size 13, which certifies R(4, 13) >= 139 (previous bound 138, Exoo and Tatarevic 2015), by exhibiting a verified simple graph on n >= 139 vertices with the same two properties.",
+  "summary": "Raise the lower bound on the Ramsey number R(4, 13). Nagda, Raghavan and Thakurta gave 139 in March 2026 (arXiv:2603.09172, a 138-vertex graph; previous bound 138, Exoo and Tatarevic 2015). A public 147-vertex graph by P. Vachharajani (27 December 2026, replayed here, no external review yet) gives 148. A witness is a simple graph on n >= 148 vertices with no 4-clique and no independent set of size 13. The upper bound is 256.",
   "bound": {
     "metric_name": "R(4, 13) lower bound",
     "direction": "maximize",
     "paper_baseline": 139,
-    "best_verified": 139,
-    "next_target": 140,
+    "best_verified": 148,
+    "next_target": 149,
     "baseline_label": "Nagda, Raghavan, Thakurta (arXiv:2603.09172v5, Table 1, row r = 4, column s = 13): R(4, 13) >= 139 (138-vertex witness)",
-    "target_description": "Exhibit an explicit simple graph on n >= 139 vertices containing no K_4 and no independent set of size 13, certifying R(4, 13) >= n + 1 >= 140.",
+    "target_description": "Exhibit an explicit simple graph on n >= 148 vertices containing no K_4 and no independent set of size 13, certifying R(4, 13) >= n + 1 >= 149.",
     "opposite_bound": 256,
     "opposite_bound_label": "Radziszowski, Small Ramsey Numbers (DS1 rev. 18, 24 Apr 2026), Table Ib (Angeltveit and McKay): R(4, 13) <= 256"
   },
@@ -94,7 +94,32 @@
       "label": "M. Kejriwal, Small Ramsey Numbers in Lean (arXiv:2612.04412, 5 Dec 2026): lists R(4,13) >= 139 from the same witness, survey value 139",
       "url": "https://arxiv.org/abs/2612.04412",
       "arxiv_id": "2612.04412"
+    },
+    {
+      "kind": "other",
+      "label": "P. Vachharajani, ramsey-lower-bounds (Apache-2.0): graphs/R4_13_n147.g6 at its first commit (27 Dec 2026); README read at d1e2456",
+      "url": "https://github.com/pj-mathematician/ramsey-lower-bounds/tree/37029d79cd80672cf50f9b038f9a8815e2df1dbc"
+    },
+    {
+      "kind": "other",
+      "label": "Ramsey Graph Repository, cell R(4,13), read 2026-12-29 through a fetch tool: lists the 147-vertex graph as machine-checked, awaiting review",
+      "url": "https://www.ramseygraphs.org/cell/4/13"
     }
   ],
-  "verified_improvements": []
+  "verified_improvements": [],
+  "literature_records": [
+    {
+      "author": "Poojan Vachharajani",
+      "date": "2026-12-27",
+      "metric_value": 148,
+      "summary": "A 147-vertex, 42-regular graph (3,087 edges) with no 4-clique and no independent 13-set, proving R(4, 13) >= 148. No external review yet, by its README. Witness Apache-2.0, converted from graph6.",
+      "source_url": "https://github.com/pj-mathematician/ramsey-lower-bounds/blob/37029d79cd80672cf50f9b038f9a8815e2df1dbc/graphs/R4_13_n147.g6",
+      "artifact": "submissions/vachharajani_148.json",
+      "reported_by": {
+        "contributor": "Alexander Richard Towell",
+        "handle": "queelius",
+        "date": "2026-12-29"
+      }
+    }
+  ]
 }
