@@ -1,0 +1,105 @@
+{
+  "id": "turan-3graph-pattern-excess-k5-l26",
+  "problem": {
+    "family": "turan-3graph-pattern-excess",
+    "params": {
+      "k": 5,
+      "l": 26
+    }
+  },
+  "title": "A 26-label counterexample and improved lower bounds for the Turán densities of 3-graph cliques",
+  "authors": [
+    "Matthew Teschke"
+  ],
+  "published_date": "2026-12-27",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Turán's conjectured density 3/4 for 3-graphs with no complete 3-graph on five vertices is false. Beat 3/4 by more with a weighted pattern on at most 26 labels. Teschke's best 26-label pattern gives an excess of 7.7835 × 10⁻¹³, a score of 77835. Submit masses, arrows and missing triples.",
+  "bound": {
+    "metric_name": "Excess over 3/4 in units of 10⁻¹⁷, rounded down",
+    "direction": "maximize",
+    "paper_baseline": 77835,
+    "best_verified": 77835,
+    "next_target": 77836,
+    "baseline_label": "Teschke, Theorem 2, second pattern: N = 432735, N³ − 4P = 252291, excess 84097/108045032598220500 > 7.7835 × 10⁻¹³",
+    "target_description": "Give a pattern on at most 26 labels, free of five-cliques, whose excess over 3/4 is at least 7.7836 × 10⁻¹³ (score 77836).",
+    "opposite_bound": 1953300000000000,
+    "opposite_bound_label": "π(K₅⁽³⁾) < 0.769533, Falgas-Ravry and Vaughan, arXiv:1110.1623v2, §4.1 (Flagmatic): the excess is below 0.019533. Quoted, not re-derived.",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object with clique = 5, weights (1 to 26 integers from 1 to 10^40), arrows (pairs [i, j] with i ≠ j: two vertices of label i with one of label j form no edge) and missing (triples [i, j, k] with i < j < k that form no edge). No duplicates, no other keys. See README.md.",
+    "witness_example": "data/baseline.json"
+  },
+  "non_claims": [
+    "The verifier certifies one explicit pattern: no five labels, repeats allowed, span a complete 3-graph, and N and P are exact. This proves π(K₅⁽³⁾) ≥ 1 − P/N³ and nothing about optimality. It is not peer review.",
+    "Larger public patterns beat this board. Teschke's 552-label pattern has excess about 3.859 × 10⁻¹² (score 385898) and his analytic limit is slightly higher. Both lie outside the 26-label cap of this benchmark.",
+    "The disproof of Turán's conjecture is due to Ma and Zhao (arXiv:2612.29241). Their construction colours some pairs at random, and the sections read fix no numerical excess. It is not given as a pattern in this sense.",
+    "The baseline file was rebuilt here from the table and rule in Teschke's Section 2. It reproduces his N and N³ − 4P. Upstream, Lean checks only his first pattern. His paper is a preprint; no arXiv posting was found.",
+    "The opposite bound 0.769533 is quoted, not re-derived. Newer reports (0.757017, Lidický and Volec, and 0.755308486127, a public note) were not replayed either. All were read through fetch summaries.",
+    "Scores are rounded down to units of 10⁻¹⁷. An improvement of the excess below 10⁻¹⁷ may leave the score unchanged.",
+    "Teschke's paper was read from its TeX source in his MIT repository, and nothing from that repository was run. Of Ma and Zhao's paper only the abstract and Sections 1 and 2 were read, through fetch summaries."
+  ],
+  "tags": [
+    "hypergraphs",
+    "turan-density",
+    "extremal-combinatorics",
+    "lower-bounds"
+  ],
+  "source_attribution": {
+    "origin": "Matthew Teschke, A 26-label counterexample and improved lower bounds for the Turán densities of 3-graph cliques (December 2026), Theorem 2 and Section 2",
+    "license": "MIT upstream, © 2026 Matthew Teschke; Apache-2.0 verifier",
+    "url": "https://github.com/Tchotchke/math-companions/tree/dbeb628d3c8979df5bb7ccdcd9040b05e7b874b0a9156194eca598a996ee19b1/turan-3graph-cliques"
+  },
+  "sources": [
+    {
+      "kind": "preprint",
+      "label": "Teschke (December 2026), Theorem 2, paragraphs Finite patterns and Compression; TeX source and Lean data in the companion repository (MIT)",
+      "url": "https://github.com/Tchotchke/math-companions/tree/dbeb628d3c8979df5bb7ccdcd9040b05e7b874b0a9156194eca598a996ee19b1/turan-3graph-cliques"
+    },
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2612.29241v1",
+      "label": "Ma and Zhao, Turán's conjecture for complete 3-uniform hypergraphs is false, Theorem 1.1: the disproof for every k ≥ 5",
+      "url": "https://arxiv.org/abs/2612.29241v1"
+    },
+    {
+      "kind": "arxiv",
+      "arxiv_id": "1110.1623v2",
+      "label": "Falgas-Ravry and Vaughan, §4.1: 3/4 ≤ π(K₅) < 0.769533, computed with Flagmatic",
+      "url": "https://arxiv.org/abs/1110.1623v2"
+    },
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2610.33850v1",
+      "label": "Lidický and Volec, Table 2: reported upper bound 0.757017 for π(K₅). Not used as the opposite bound.",
+      "url": "https://arxiv.org/abs/2610.33850v1"
+    },
+    {
+      "kind": "other",
+      "label": "Public note of 19 December 2026 claiming π(K₅⁽³⁾) ≤ 0.755308486127, with a certificate. Not peer reviewed, not replayed here.",
+      "url": "https://github.com/bacabyz/turan-k5-3-upper-bound"
+    },
+    {
+      "kind": "zenodo",
+      "doi": "10.5281/zenodo.25386074",
+      "label": "Crick, Lean 4 verification of the Ma–Zhao disproof with explicit excess 5.73 × 10⁻¹⁸ for five vertices",
+      "url": "https://doi.org/10.5281/zenodo.25386074"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-29"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-29"
+  },
+  "verified_improvements": []
+}

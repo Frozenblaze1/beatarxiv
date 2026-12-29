@@ -1,0 +1,7 @@
+{
+  "description": "Two 26-label patterns of Teschke (December 2026), Theorem 2, rebuilt from the table and rule of his Section 2 (MIT repository Tchotchke/math-companions, commit dbeb628d). baseline.json is the second pattern (N = 432735, score 77835). teschke_small.json is the first (N = 260929, score 13117) and equals the upstream Lean data.",
+  "files": {
+    "data/baseline.json": "a697cc42d00fb6470eb269bacdfbafcdca1dec54ddeacf8ca9554d9ec07177ef",
+    "data/teschke_small.json": "52d0cb0e183bf2ac5a3a30360d2193cfcd06b4920a01f115fa7919be3aec1e09"
+  }
+}

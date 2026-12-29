@@ -1,0 +1,33 @@
+{
+  "family": "turan-3graph-pattern-excess",
+  "title": "Excess over Turán's conjectured density from K_k-free label patterns",
+  "definition": "A pattern has labels 0..L-1 with positive integer masses w_i, a set of arrows (i, j) with i ≠ j and a set of triples of distinct labels. A multiset of three labels is missing if it is {i, i, i}, or {i, i, j} with the arrow (i, j) listed, or a listed triple. All others are present. The pattern is K_k-free if every multiset of k labels contains a missing multiset of three labels. Replace label i by an independent class holding the share w_i/N of the vertices, N being the total mass, and take as edges the vertex triples of present type. These 3-graphs contain no complete 3-graph on k vertices and their edge density tends to 1 − P/N³, where P sums w_a·w_b·w_c over the ordered label triples (a, b, c) of missing type. Hence the Turán density of the complete 3-graph on k vertices is at least 1 − P/N³. Turán conjectured that it equals 1 − 4/(k−1)². Maximize the excess 4/(k−1)² − P/N³ over K_k-free patterns with at most l labels. Each benchmark scores the excess as an integer after a fixed scaling.",
+  "params": [
+    {
+      "name": "k",
+      "description": "number of vertices of the forbidden complete 3-graph",
+      "minimum": 4
+    },
+    {
+      "name": "l",
+      "description": "largest number of labels a pattern may use",
+      "minimum": 2
+    }
+  ],
+  "msc": [
+    "05C65",
+    "05C35",
+    "05D05"
+  ],
+  "first_stated_in": {
+    "citation": "Matthew Teschke, A 26-label counterexample and improved lower bounds for the Turán densities of 3-graph cliques, preprint, December 2026, paragraph Finite patterns, Theorem 2 and Open questions.",
+    "year": 2026,
+    "url": "https://github.com/Tchotchke/math-companions/tree/dbeb628d3c8979df5bb7ccdcd9040b05e7b874b0a9156194eca598a996ee19b1/turan-3graph-cliques",
+    "note": "Defines these patterns and asks whether a weighted counterexample needs 26 labels. The conjecture is Turán's. Ma and Zhao (arXiv:2612.29241) disproved it for every k ≥ 5.",
+    "reported_by": {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "date": "2026-12-29"
+    }
+  }
+}
