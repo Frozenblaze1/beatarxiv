@@ -11,7 +11,7 @@ Files
 - worker-brief.md: the vetting bar and record format every run follows.
 - routine-prompt.md: the prompt for the hourly scouting routine.
 - worker-brief-run5.md: run 5 additions (witness replayed and holder named for every vetted record; network notes).
-- board-snapshot.json: the benchmarks on the board's main branch when the ledger was last rebuilt (2026-12-20: 90). Ledger records whose problem_id equals a board id carry an `on_board` field.
+- board-snapshot.json: the benchmarks on the board's main branch when the ledger was last rebuilt (2026-12-29: 193). board-map.json maps ledger problem ids to board ids where the two name a problem differently. Ledger records that are on the board carry an `on_board` field.
 - board-audit.md: literature check of the board's benchmarks (2026-12-20). Findings for a maintainer, not ledger problems.
 - run5-new-vetted.md: the 103 problems that reached the vetted bar on 2026-12-20, with holder and source.
 
@@ -23,3 +23,4 @@ Status meanings
 - lead: something on that list is missing; `todo` says what.
 - rejected: with `reason`, so later runs skip it.
 - already-on-board: checks on the five board problems.
+- formalizer-brief.md and auditor-brief.md: the rules given on 2026-12-29 to the workers that build a benchmark folder from a ledger record and to the workers that try to cheat its verifier before a PR.

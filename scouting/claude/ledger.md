@@ -1,12 +1,12 @@
 # BeatArXiv scout ledger
 
-Built 2026-12-20 by tools/merge.py from raw/*.jsonl. Full records (sources, checker plans, provenance logs) are in ledger.jsonl.
+Built 2026-12-29 by tools/merge.py from raw/*.jsonl. Full records (sources, checker plans, provenance logs) are in ledger.jsonl.
 
-Counts: vetted 326, already-on-board 14, lead 192, rejected 119, witness_in_hand 287
+Counts: vetted 342, already-on-board 16, lead 204, rejected 130, witness_in_hand 304
 
 Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is the best value known anywhere (table or later paper), which can be better than the arXiv paper's value; the target is to beat "Best".
 
-## Vetted (326)
+## Vetted (342)
 
 | A | Problem | Dir | arXiv (where) | Paper | Best (source) | Other side | Target | Witness |
 |---|---|---|---|---|---|---|---|---|
@@ -21,18 +21,22 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 5 | fjsp-makespan-instancebehnke39 | min | 2611.17682 mode C campaign (Sec. 4.3/6.2, Table 10… | 387 | 387 (this paper (schedule re-checked here). …) | 384 | 386 | in hand: witnesses/fjsp-makespan-instancebehnke3… |
 | 5 | fjsp-makespan-instancebehnke35 | min | 2611.17682 mode C campaign (Sec. 4.3/6.2, Table 10… | 213 | 213 (this paper (schedule re-checked here). …) | 211 | 212 | in hand: witnesses/fjsp-makespan-instancebehnke3… |
 | 5 | constant-weight-code-n36-d4-w5-q2 | max | 2611.24958 Table 1, row (36,4,5) (Section 1) | 11207 | 11247 (https://aeb.win.tue.nl/codes/Andw.html …) | 11397 | 11248 | not in hand: Paper: ancillary ORBIT_MANIFEST.cs… |
-| 5 | no-three-in-line-n75 | max | 2602.07751 abstract + Table 1 (orbit representativ… | 2n achieved for all… | 148 (148 points: a 74 x 74 solution (Prellbe…) | 150 | 149 | in hand: witnesses/no-three-in-line-n75/einstein… |
 | 5 | constant-weight-code-n60-d4-w5-q2 | max | 2611.24958 Table 1, row (60,4,5) (Section 1) | 94105 | 94105 (https://aeb.win.tue.nl/codes/Andw.html …) | 95748 | 94106 | not in hand: Paper: ancillary ORBIT_MANIFEST.cs… |
 | 5 | constant-weight-code-n27-d8-w6-q2 | max |  Brouwer Andw.html, table d=8, row n=27,… |  | 130 (Brouwer's table Andw.html, d=8, n=27, w…) | 135 | 131 | in hand: witnesses/constant-weight-code-n27-d8-w… |
 | 5 | constant-weight-code-n23-d8-w6-q2 | max |  Brouwer Andw.html, table d=8, row n=23,… |  | 77 (Brouwer's table Andw.html, d=8, n=23, w…) | 80 | 78 | in hand: witnesses/constant-weight-code-n23-d8-w… |
 | 5 | slp-xor-count-gatexor2-matrixaes-mixcolumns-… | min |  github.com/Joe-b-20/slp-plateau-search,… | 97 | 97 (Three independent 97@3 circuits, all re…) | 93 | 96 | in hand: witn… |
 | 5 | covering-code-q8-n4-r2 | min | 2608.19872 Section 5.4 (open problem; would give K… | 23 | 23 (Keri 6-21 table, accessed 2026-12-10) | 22 | 22 | not in hand: not given in paper (upper-bound co… |
 | 5 | constant-weight-code-n29-d6-w5-q2 | max | 2611.24958 Table 1, row (29,6,5) (Section 1) | 333 | 336 (https://aeb.win.tue.nl/codes/Andw.html …) | 364 | 337 | not in hand: Paper: ancillary ORBIT_MANIFEST.cs… |
+| 5 | hypercube-metric-dimension-n19 | min | 2612.39091 Section 'open problems', paragraph 'Can… | 11 | 11 (Cohen's repository: certificate experim…) | 10 | 10 | in hand: witnesses/hypercube-metric-dimension-n1… |
+| 5 | qubit-stabilizer-code-distance-k27-n51 | max |  release README table and code file | 7 | 7 (github.com/verifyhash/coding-theory-rec…) | 8 | 8 | in hand: witnesses/qubit-stabilizer-code-distanc… |
 | 5 | slp-xor-count-gatexor2-matrixaes-mixcolumns-… | min |  ePrint 2026/1481, Algorithm 1 (location… | 88 | 88 (IACR ePrint 2026/1481 (Jean, 2026-07-20…) | 75 | 87 | in hand: witn… |
+| 5 | qubit-stabilizer-code-distance-k27-n47 | max |  release README table and code file | 6 | 6 (github.com/verifyhash/coding-theory-rec…) | 7 | 7 | in hand: witnesses/qubit-stabilizer-code-distanc… |
+| 5 | qubit-stabilizer-code-distance-k39-n61 | max |  release README table and code file | 6 | 6 (github.com/verifyhash/coding-theory-rec…) | 7 | 7 | in hand: witnesses/qubit-stabilizer-code-distanc… |
 | 5 | sum-distinct-set-n12 | min |  OEIS A276661 comments section | 1157 | 1157 (Ven Popov, OEIS comment 2025-11-27 (edi…) | 924 | 1156 | in hand: witnesses/sum-distinct-n12/oeis_a276661… |
 | 5 | sum-distinct-set-n14 | min |  OEIS A276661 comment by Zachary Sharp (… | 4403 | 4403 (Zachary Sharp, OEIS A276661, Oct 20 202…) | 3432 | 4402 | in hand: witnesses/sum-distinct-n14/sharp_2026_n… |
 | 5 | sum-distinct-set-n13 | min |  OEIS A276661 comments section | 2249 | 2249 (Ven Popov, OEIS comment 2025-11-27 (edi…) | 1716 | 2248 | in hand: witnesses/sum-distinct-n13/oeis_a276661… |
 | 5 | kendall-permutation-code-n7-d11 | max | 2406.06029 Theorem IV.6 (8 <= P(7,11) <= 10); lowe… | 8 | 8 (no larger code found in searches (2026-…) | 10 | 9 | in hand: witnesses/kendall-permutation-code-n7-d… |
+| 5 | turan-3graph-min-labels-k5 | min |  Theorem 2 (existence, two explicit patt… | 26 | 26 (Teschke, Theorem 2; Lean theorem patter…) | 3 | 25 | in hand: witnesses/turan-3graph-pattern-k5/tesch… |
 | 5 | mondrian-art-n67 | min |  OEIS A276523 raw comment by Mia Muessig… | 16 | 16 (OEIS A276523 raw entry (#116, 2026-12-1…) | 1 | 15 | in hand: witnesses/mondrian-art-n67/muessig_layo… |
 | 5 | primes-in-arithmetic-progression-measuremin-… | min |  https://www.pzktupel.de/PAP/aprecords.p… | 696112717486210091 | 696112717486210091 ((1006686614 + 81292139*n)*23# + 3169573…) | 12783396861134173 | 69611271748… | in hand: witnesses/prime-ap-min-end-k27/gahan_20… |
 | 5 | stepping-stones-n11 | max |  AZsPCs Stepping Stones Final Report, po… | 110 | 110 (AZsPCs Final Report (stored copy 2026-1…) | 977 | 111 | in hand: witnesses/stepping-stones-n11/beyleveld… |
@@ -47,6 +51,8 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 5 | rectilinear-crossing-number-n35..100 | min | 2612.20719 Table 3 (columns Lower, Upper, NEW, del… | {'35': 18808, '36':… | {'35': 18808, '36':… (per n: min of (a) arXiv 2612.20719 Tabl…) | {'35': 18796, '36… |  | in hand: witnesses/rectilinear-crossing-number-n… |
 | 5 | skew-hadamard-matrix-existence-order356 | min | 2610.27175 Table 3 (smallest open orders for relat… | 356 smallest open s… | still open on 2026-… (github.com/vatskishan03/Hadamard skew/ …) | none (skew-Hadama… |  | not in hand: n/a (target) |
 | 5 | snake-in-the-box-n9 | max | 2607.15270 Table 1 | 191 | 191 (2607.15270v3 Table 1) |  | 192 | in hand: witnesses/snake-in-the-box-n9/snake_n9_… |
+| 5 | turan-3graph-density-k5 | max | 2612.29241 Theorem 1.1 and Section 2 (density iden… | pi(K_5^(3)) > 3/4 (… | 3/4 + 4367057622178… (M. Teschke, 'A 26-label counterexample …) | 0.769533 (upper b… |  | in hand: witnesses/turan-3graph-pattern-k5/tesch… |
+| 5 | turan-3graph-pattern-excess-k5-labels26 | max |  Theorem 2 ('small'); Section 8 (missing… | two patterns: (N, N… | 84097/1080450325982… (Teschke, Theorem 2, second pattern; reb…) |  |  | in hand: witnesses/turan-3graph-pattern-k5/tesch… |
 | 4 | rectilinear-crossing-number-n28 | min | 1102.5065 Table 1 (lower bounds cre(n)) | lower bound 7233 (T… | 7234 (Aichholzer table value; matched (not be…) | 7233 | 7233 | in hand: witnesses/rectilinear-crossing-number-n… |
 | 4 | rectilinear-crossing-number-n29 | min | 1102.5065 Table 1 (lower bounds cre(n)) | lower bound 8421 (T… | 8423 (Aichholzer table value; matched (not be…) | 8421 | 8422 | in hand: witnesses/rectilinear-crossing-number-n… |
 | 4 | superpermutation-n9 | min |  Almanac front page (record by William E… | 408689 | 408689 (Superpermutation Almanac word W-0270 (s…) | 408470 | 408688 | in hand: witnesses/superpermutation-n9/minimal-s… |
@@ -81,12 +87,19 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 4 | binary-code-n20-d4 | max | 2610.23626 Table 1; coset structure Table 2 | 24576 | 24576 (https://aeb.win.tue.nl/codes/binary-1.h…) | 26168 | 24577 | not in hand: Zenodo doi:10.5281/zenodo.21633500… |
 | 4 | binary-code-n17-d4 | max | 2610.23626 Table 1; coset structure Table 2 | 3072 | 3072 (https://aeb.win.tue.nl/codes/binary-1.h…) | 3276 | 3073 | not in hand: Zenodo doi:10.5281/zenodo.21633500… |
 | 4 | linear-code-min-distance-q2-n78-k24 | max | 2412.15551 Table 3 (group-code construction; see T… | 24 | 24 (this paper (claimed); codetables.de sti…) | 26 | 25 | in hand: witnesses/linear-code-min-distance-q2-n… |
+| 4 | ternary-euclidean-lcd-distance-k7-n25 | max |  release README, table 'Ternary Euclidea… | 12 | 12 (VerifyHash release (github.com/verifyha…) | 13 | 13 | in hand: witnesses/ternary-euclidean-lcd-distanc… |
+| 4 | ternary-euclidean-lcd-distance-k8-n25 | max |  release README, table 'Ternary Euclidea… | 11 | 11 (VerifyHash release (github.com/verifyha…) | 12 | 12 | in hand: witnesses/ternary-euclidean-lcd-distanc… |
 | 4 | linear-code-min-distance-q9-n44-k7 | max | 2611.14433 Theorem 1 / Table 1, Section 3.5 | 31 | 31 (this paper; codetables.de still shows 3…) | 34 | 32 | in hand: witnesses/linear-code-min-distance-q9-n… |
 | 4 | linear-covering-code-length-q2-codim10-r2 | min | 2608.27494 main result / abstract; columns in Tabl… | 50 | 50 (2608.27494 (search 2026-12-10 found not…) | 45 | 49 | in hand: witnesses/linear-covering-code-length-q… |
+| 4 | ternary-euclidean-lcd-distance-k10-n25 | max |  release README, table 'Ternary Euclidea… | 10 | 10 (VerifyHash release (github.com/verifyha…) | 11 | 11 | in hand: witnesses/ternary-euclidean-lcd-distanc… |
 | 4 | difference-triangle-set-n5-k6 | min | 2502.19517 Table I row (k=6, n=5); DTS in Appendix… | 118 | 118 (2502.19517v2 (no later improvement foun…) | 105 | 117 | in hand: witnesses/difference-triangle-set-n5-k6… |
+| 4 | ternary-euclidean-lcd-distance-k11-n24 | max |  release README, table 'Ternary Euclidea… | 8 | 8 (VerifyHash release (github.com/verifyha…) | 9 | 9 | in hand: witnesses/ternary-euclidean-lcd-distanc… |
+| 4 | ternary-euclidean-lcd-distance-k12-n25 | max |  release README, table 'Ternary Euclidea… | 8 | 8 (VerifyHash release (github.com/verifyha…) | 9 | 9 | in hand: witnesses/ternary-euclidean-lcd-distanc… |
 | 4 | constant-weight-code-n28-d8-w6-q2 | max | 2608.13906 Table 1, n=28 (d,w)=(8,6): 131 -> 132 | 132 | 132 (https://aeb.win.tue.nl/codes/Andw.html …) | 149 | 133 | in hand: witnesses/constant-weight-code-n28-d8-w… |
 | 4 | subspace-code-d4-k3-n7-q2 | max | 1708.06224 Theorem 2 (Section 1), Appendix B (grou… | 333 | 333 (Heinlein, Kiermaier, Kurz & Wassermann,…) | 381 | 334 | in hand: witnesses/subspace-code-q2-n7-d4-k3/hkk… |
+| 4 | hypercube-metric-dimension-n24 | min | 2612.39091 repository only: results.json upper_bou… | 13 | 13 (Cohen's repository: certificate matrice…) | 11 | 12 | in hand: witnesses/hypercube-metric-dimension-n2… |
 | 4 | difference-triangle-set-n4-k7 | min | 2502.19517 Table I row (k=7, n=4); DTS in Appendix… | 134 | 134 (2502.19517v2 (no later improvement foun…) | 112 | 133 | in hand: witnesses/difference-triangle-set-n4-k7… |
+| 4 | hypercube-metric-dimension-n22 | min | 2612.39091 Theorem 'seeds' (beta(Q_22) <= 12 and b… | 12 | 12 (Cohen's repository: certificate experim…) | 10 | 11 | in hand: witnesses/hypercube-metric-dimension-n2… |
 | 4 | covering-code-q8-n6-r4 | min | 2608.19872 Table 1 (Section 3), row K_8(6,4) | 19 | 19 (this paper (Keri tables not updated sin…) | 15 | 18 | in hand: witnesses/covering-code-q8-n6-r4/K8_6_4… |
 | 4 | sum-distinct-set-n11 | min |  OEIS A276661 comments section | 594 | 594 (Michael S. Branicky, OEIS comment 2026-…) | 462 | 593 | in hand: witnesses/sum-distinct-n11/oeis_a276661… |
 | 4 | sum-distinct-set-n16 | min |  OEIS A276661 comment by Zachary Sharp (… | 16946 | 16946 (Zachary Sharp, OEIS A276661, Oct 20 202…) | 12870 | 16945 | in hand: witnesses/sum-distinct-n16/sharp_2026_n… |
@@ -95,9 +108,12 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 4 | sum-distinct-set-n18 | min |  OEIS A276661 comment by Zachary Sharp (… | 65412 | 65412 (Zachary Sharp, OEIS A276661, Oct 20 202…) | 48620 | 65411 | in hand: witnesses/sum-distinct-n18/sharp_2026_n… |
 | 4 | sum-distinct-set-n17 | min |  OEIS A276661 comment by Zachary Sharp (… | 33280 | 33280 (Zachary Sharp, OEIS A276661, Oct 20 202…) | 24310 | 33279 | in hand: witnesses/sum-distinct-n17/sharp_2026_n… |
 | 4 | sum-distinct-set-n20 | min |  OEIS A276661 comment by Zachary Sharp (… | 256715 | 256715 (Zachary Sharp, OEIS A276661, Oct 20 202…) | 184756 | 256714 | in hand: witnesses/sum-distinct-n20/sharp_2026_n… |
+| 4 | qubit-stabilizer-code-distance-k14-n38 | max |  release README table and code file | 7 | 7 (github.com/verifyhash/coding-theory-rec…) | 9 | 8 | in hand: witnesses/qubit-stabilizer-code-distanc… |
 | 4 | sorting-network-depth-n29to32 | min | 2511.04107 Table 1, rows n=29..32 (upper bound 14,… | 14 | 14 (Dobbelaere extended list accessed 2026-…) | 10 | 13 | in hand: witnesses/sorting-network-depth-n29to32… |
 | 4 | sum-distinct-set-n19 | min |  OEIS A276661 comment by Zachary Sharp (… | 129517 | 129517 (Zachary Sharp, OEIS A276661, Oct 20 202…) | 92378 | 129516 | in hand: witnesses/sum-distinct-n19/sharp_2026_n… |
 | 4 | sidon-set-f2-t15 | max | 2411.12911 Theorem 4.1 (quadratic APN F_2^8 -> F_2… | 192 | 192 (codetables.de read 2026-12-10: [192,176…) | 254 | 193 | not in hand: constructive given one of the four… |
+| 4 | qubit-stabilizer-code-distance-k12-n44 | max |  release README table and code file | 9 | 9 (github.com/verifyhash/coding-theory-rec…) | 12 | 10 | in hand: witnesses/qubit-stabilizer-code-distanc… |
+| 4 | qubit-stabilizer-code-distance-k6-n38 | max |  release README table and code file | 9 | 9 (github.com/verifyhash/coding-theory-rec…) | 12 | 10 | in hand: witnesses/qubit-stabilizer-code-distanc… |
 | 4 | grid-no-axis-square-n17 | max |  OEIS A227133 raw comment (Karpov, 2016-… | 158 | 158 (OEIS A227133 raw entry (#148, 2026-09-1…) | 218 | 159 | in hand: witnesses/grid-no-axis-square-n17/karpo… |
 | 4 | covering-sequence-q2-n10-r1 | min | 2502.08424 Table I, row n=10, R=1 (upper bound fro… | 175 | 175 (2502.08424 v2 Table I; no later improve…) | 107 | 174 | in hand: witnesses/covering-sequence-q2-n10-r1/c… |
 | 4 | cage-k4-g9 | min | 2511.07247 Table 2, row k=4 g=9 (2 graphs) | 270 | 270 (this paper; none better found 2026-12-10) | 162 | 269 | not in hand: GitHub repo / House of Graphs (not… |
@@ -112,6 +128,7 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 4 | kissing-number-dim20 | max | 2411.04916 Theorem 1.1 and Section 2 of arXiv 2411… | 19448 | 19448 (Cohn kissing table, read 2026-12-20: 19…) | 36128 | 19449 | in hand: witnesses/kissing-number-dim20/D20-1944… |
 | 4 | regular-induced-ramsey-k6-orderexactly | max | 2604.08215 arXiv 2604.08215v3 Theorem 1.2: "N_6 >=… | 27 | 27 (order 27 (N_6 >= 28): Dyson and McKay, …) | 51 | 28 | in hand: witnesses/ramsey-regular-induced-eq6/eq… |
 | 4 | kissing-number-dim19 | max | 2603.10425 abstract/main theorem; witness file in … | 11948 | 12460 (K. Li, Hexagon preprint hexagonmath.org…) | 24366 | 12461 | in hand: witnesses/kissing-number-dim19/D19-1246… |
+| 4 | ramsey-s5-t10 | max | 2612.34717 abstract (as summarised by the index pa… | 150 | 150 (leaps-in-bounds registry, github.com/da…) | 381 | 151 | in hand: witnesses/ramsey-s5-t10/leaps_ramsey-5-… |
 | 4 | ramsey-s6-t8 | max | 2610.12122 Theorem 1 (Section 1); witness = colour… | 135 | 135 (This paper (no later improvement found …) | 423 | 136 | in hand: witnesses/ramsey-s6-t8/n134-gpt-6.1-sol… |
 | 4 | mols-n22 | max | 2611.16299 Table 1 / Theorem 2.1, row n=22; constr… | 4 | 4 (2611.16299 (no later improvement found …) | 21 | 5 | in hand: witnesses/mols-n22/mols_022_04.txt.gz |
 | 4 | weak-schur-k5 | max | 2611.22032 arXiv 2611.22032v1 Section 6 'The 207 c… | 207 | 207 (F. Rowley, comment in OEIS A072842, 202…) | 1630 | 208 | in hand: witnesses/weak-schur-k5/weak-schur-5-lo… |
@@ -182,6 +199,7 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 3 | ramsey-s3-t13 | max | 2603.09172 Abstract + results table (R(3,13): 60 -… | 61 | 61 (DS1 rev #18 lists 61..68 citing [NaRT]) | 68 | 62 | in hand: witnesses/ramsey-s3-t13/google-research… |
 | 3 | linear-code-min-distance-q2-n172-k21 | max | 2609.37056 Table 2; Appendix A (m=85, index 2, Con… | 66 | 66 (this paper; codetables.de still lists 6…) | 74 | 67 | in hand: witnesses/linear-code-min-distance-q2-n… |
 | 3 | linear-code-min-distance-q2-n189-k22 | max | 2609.37056 Table 2; Appendix A (m=63, index 3, no … | 72 | 72 (this paper; codetables.de still lists 7…) | 81 | 73 | in hand: witnesses/linear-code-min-distance-q2-n… |
+| 3 | hypercube-metric-dimension-n27 | min | 2612.39091 Theorem 'seeds' (beta(Q_27) <= 14); low… | 14 | 14 (Cohen's repository: certificate experim…) | 12 | 13 | in hand: witnesses/hypercube-metric-dimension-n2… |
 | 3 | linear-code-min-distance-q2-n110-k21 | max | 2412.15551 Table 3 (group-code construction; see T… | 38 | 38 (this paper (claimed); codetables.de sti…) | 44 | 39 | in hand: witnesses/linear-code-min-distance-q2-n… |
 | 3 | degree-diameter-d2-d15 | max |  no arXiv source; value from Comellas (D… | 190 | 190 (leaps-in-bounds registry, github.com/da…) | 222 | 191 | in hand: witnesses/degree-diameter-d15-D2/degree… |
 | 3 | degree-diameter-d2-d16 | max |  no arXiv source; value from Comellas (D… | 216 | 216 (leaps-in-bounds registry, github.com/da…) | 254 | 217 | in hand: witnesses/degree-diameter-d16-D2/degree… |
@@ -232,10 +250,9 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 3 | ramsey-s4-t13 | max | 2603.09172 results table (138 -> 139); witness on … | 139 | 139 (DS1 rev #18 lists it citing [NaRT]) | 256 | 140 | in hand: witnesses/ramsey-s4-t13/google-research… |
 | 3 | covering-code-q10-n10-r6 | min | 2608.19872 Table 1 (Section 3), row K_10(10,6) | 802 | 802 (this paper (Keri tables not updated sin…) | 122 | 801 | in hand: covering-code-q10-n10-r6/K10_10_6_M802.… |
 | 3 | kissing-number-dim18 | max | 2411.04916 table of improvements | 7654 | 8358 (Kravatskiy GitHub (MIT licence) verific…) | 16368 | 8359 | in hand: witnesses/kissing-number-dim18/D18-8358… |
-| 3 | taxicab-number-n7 | min |  C. Boyer, 'New upper bounds for Taxicab… | 2488518931788589897… | 2488518931788589897… (OEIS A011541 raw (comment 'a(7) <= 2488…) | 24153319581254312… | 24885189317… | in hand: witnesses/taxicab-number-n7/boyer_2006_… |
 | 3 | constant-weight-code-n32-d8-w8-q2 | max | 2611.03682 Table 3 (A(n,8,8) sizes); Table 2 (kiss… | 1713 | 1713 (https://aeb.win.tue.nl/codes/Andw.html …) | 3540 | 1714 | in hand: witnesses/constant-weight-code-n32-d8-w… |
 | 3 | ramsey-s4-t14 | max | 2603.09172 results table (147 -> 148); witness on … | 148 | 148 (DS1 rev #18 lists it citing [NaRT]) | 307 | 149 | in hand: witnesses/ramsey-s4-t14/google-research… |
-| 3 | ramsey-s4-t15 | max | 2603.09172 results table (158 -> 159); witness on … | 159 | 163 (google-research/google-research ramsey_…) | 364 | 164 | in hand: witnesses/ramsey-s4-t15/google-research… |
+| 3 | ramsey-s4-t15 | max | 2603.09172 results table (158 -> 159); witness on … | 159 | 164 (leaps-in-bounds registry, github.com/da…) | 364 | 165 | in hand: witnesses/ramsey-s4-t15/leaps_ramsey-4-… |
 | 3 | binary-code-n25-d10 | max | 2610.11609 Proposition 3.1 and Table 1 | 196 | 196 (https://aeb.win.tue.nl/codes/binary-1.h…) | 466 | 197 | not in hand: inline in paper Section 4 (decimal… |
 | 3 | constant-weight-code-n37-d8-w8-q2 | max | 2611.03682 Table 3 (A(n,8,8) sizes); Table 2 (kiss… | 2860 | 2860 (https://aeb.win.tue.nl/codes/Andw.html …) | 7492 | 2861 | in hand: witnesses/constant-weight-code-n37-d8-w… |
 | 3 | mols-n45 | max | 2611.16299 Table 1 / Theorem 2.1, row n=45; constr… | 7 | 7 (2611.16299 (no later improvement found …) | 44 | 8 | in hand: witnesses/mols-n45/mols_045_07.txt.gz |
@@ -292,7 +309,6 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 2 | unit-distances-n30 | max | 2412.11914 Theorem 1(b) table (Section 1) | 93 <= u(30) <= 110 | 93 (Engel et al. arXiv 2406.15317v3 Table 2…) | 110 | 94 | in hand: witnesses/unit-distances-n30/udg30_93_m… |
 | 2 | sorting-network-size-n21 | min |  Dobbelaere, 'Smallest and fastest sorti… | 99 | 99 (SorterHunter, Dobbelaere 2022-01-02; Do…) | 80 | 98 | in hand: witnesses/sorting-network-size-n21/Sort… |
 | 2 | sorting-network-size-n22 | min |  Dobbelaere, 'Smallest and fastest sorti… | 106 | 106 (SorterHunter, Dobbelaere 2022-01-15; Do…) | 85 | 105 | in hand: witnesses/sorting-network-size-n22/Sort… |
-| 2 | sidon-set-f2-t11 | max | 2411.12911 Table 2, best known size (not improved … | 48 | 48 (codetables.de cell [49,37] read 2026-12…) | 58 | 49 | not in hand: classical (APN-graph / BCH-type) c… |
 | 2 | sorting-network-size-n24 | min |  Dobbelaere, 'Smallest and fastest sorti… | 120 | 120 (SorterHunter, Dobbelaere 2018-07-18; Do…) | 95 | 119 | in hand: witnesses/sorting-network-size-n24/Sort… |
 | 2 | sorting-network-size-n23 | min |  Dobbelaere, 'Smallest and fastest sorti… | 114 | 114 (SorterHunter, Dobbelaere 2022-01-02; Do…) | 90 | 113 | in hand: witnesses/sorting-network-size-n23/Sort… |
 | 2 | degree-diameter-d3-d4 | max |  no arXiv source; value from Comellas (D… | 41 | 41 (leaps-in-bounds registry, github.com/da…) | 50 | 42 | in hand: witnesses/degree-diameter-d4-D3/degree-… |
@@ -337,7 +353,7 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 1 | constant-weight-code-n29-d6-w10-q2 | max | 2610.24025 Table 3 (round-2 values); orbit reps in… | 27183 | 27183 (https://aeb.win.tue.nl/codes/Andw.html …) | 90465 | 27184 | in hand: witnesses/constant-weight-code-n29-d6-w… |
 | 1 | constant-weight-code-n29-d6-w11-q2 | max | 2610.24025 Table 3 (round-2 values); orbit reps in… | 42042 | 42042 (https://aeb.win.tue.nl/codes/Andw.html …) | 178845 | 42043 | in hand: witnesses/constant-weight-code-n29-d6-w… |
 
-## Checks on board problems (14)
+## Checks on board problems (16)
 
 | A | Problem | Dir | arXiv (where) | Paper | Best (source) | Other side | Target | Witness |
 |---|---|---|---|---|---|---|---|---|
@@ -351,12 +367,14 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 2 | van-der-waerden-k3-r17 | max | 2611.22205 arXiv 2611.22205v1 Table 2 row W(17,3) | 3620 | 4277 (BeatArXiv board, main 0fbba3fe7882be9d2…) |  | 4278 | in hand: witnesses/van-der-waerden-r17-k3/board_… |
 | 2 | van-der-waerden-k3-r8 | max | 2611.22205 arXiv 2611.22205v1 Table 2 row W(8,3) | 522 | 567 (BeatArXiv board, main 0fbba3fe7882be9d2…) |  | 568 | in hand: witnesses/van-der-waerden-r8-k3/board_g… |
 | 1 | other-perm-decoding-2612.06826 | max | 2612.06826  |  | 176 (board permutation-array-n30-d29: baseli…) | 870 | 177 | not in hand:  |
+|  | linear-code-min-distance-k6-n85-q8 | max |   |  | 67 () | 70 | 68 | not in hand:  |
+|  | cage-g10-k4 | min |   |  | 320 () | 250 | 319 | not in hand:  |
 |  | fides-sbox-mc-n6 | min |   |  | 11 (board (Ivan Besevic, Zenodo 10.5281/zen…) | 7 | 10 | not in hand: board file papers/fides-sbox-mc-n6… |
 |  | multiset-single-deletion-code-q11-n7 | max |   |  | 1768 () | 3105 | 1769 | not in hand:  |
 | None | hales-jewett-rowsmouhibtable1 | max | 2611.22205  |  | board bests on 2026… (BeatArXiv board, main 0fbba3fe7882be9d2…) |  |  | not in hand:  |
 | None | schur-k6 | max | 2610.31362 arXiv 2610.31362 Theorem 1 | 537 | 545 (BeatArXiv board, main 0fbba3fe7882be9d2…) |  | 546 | in hand: witnesses/schur-k6/board_eser_545.json |
 
-## Leads (what is left is in todo) (192)
+## Leads (what is left is in todo) (204)
 
 | A | Problem | arXiv | Paper | Best | Other side | Left to do |
 |---|---|---|---|---|---|---|
@@ -378,6 +396,7 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 4 | max-independent-set-instance-instance1zc.1024 |  | 112 | 112 | 117 | download the graph file and a best-known independent set from a session whose network all… |
 | 4 | max-independent-set-instance-instance1zc.2048 |  | 198 | 198 | 210 | download the graph file and a best-known independent set from a session whose network all… |
 | 4 | poly-mult-rank-n6-fieldf3 | 2603.07280 | 14 | 15 | 14 | Unchanged blocker, checked again 2026-12-20: the only source of the rank-15 F3 formula is… |
+| 4 | ternary-euclidean-lcd-distance-k6-n25 |  | 13 | 13 | 14 | (1) settle who first had a ternary LCD [25,6,13]: read Table 8 and Tables 6-7 of the jour… |
 | 4 | max-independent-set-instance-instance1zc.4096 |  | 379 | 379 | 410 | download the graph file and a best-known independent set from a session whose network all… |
 | 4 | covering-code-q7-n4-r2 | 2608.19872 | 19 | 19 | 17 | No arXiv paper states it (2608.19872 v3 does not mention K_7(4,2); coldcase cov/bounds.js… |
 | 4 | min-chromatic-girth-chromatic6-girth4 | 1707.07581 | 40 | 40 | 32 | Read the paper body for theorem numbers; fetch a 40-vertex witness (House of Graphs 30633… |
@@ -389,15 +408,18 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 4 | knights-domination-n22 |  |  | 75 |  | Open Rubin's per-board page for 22x22 (and 23..26), transcribe the 75-knight covering, wr… |
 | 4 | matmul-rank-n2-m7-p9-ringany | 2612.19445 | 98 | 98 |  | (1) read Sections 8-12 and Appendix E of arXiv 2612.19445 (PDF) for the list of seven sha… |
 | 4 | max-clique-instance-instancec2000.9 |  | 80 | 80 |  | find who first reached 80 and when; search 2015-2026 exact-solver and heuristic papers fo… |
-| 4 | median-network-size-n13..24 | 2612.27521 | title only: optimal… | {'13': 32, '14': 38… |  | (1) read arXiv 2612.27521 (abs, PDF and HTML addresses all hit the fetch service's rate l… |
+| 4 | median-network-size-n13..24 | 2612.27521 | title only: optimal… | {'13': 32, '14': 38… | {'13': 31} | (1) read arXiv 2612.27521 itself for the n = 13 bound (31 is second-hand) and for any bou… |
 | 4 | min-saturated-no-three-in-line-n13 | 2203.13170 | optimal general-pos… | {'13': 12, '14': 12… | no lower bound for … | (1) Get the best known sets for n=13..30 (Pegg's notebook, or Aichholzer et al. figures f… |
 | 4 | other-zarankiewicz-Z33-open | 2605.01120 | exact Z(11,21;3,3)=… | per cell; see todo |  | Family record, state on 2026-12-20. ON THE BOARD: zarankiewicz-m13-n19-s3-t3, closed at 1… |
+| 4 | qubit-stabilizer-code-distance-seeidqecc2-sm… |  |  |  |  | (1) pick the cells with gap 1 to the table's upper bound ([[33,11,7]] vs 8 is the smalles… |
 | 4 | square-packing-in-square-n50 |  |  | 53/7 = 7.5714285714… | s(50) > 7 (49 = 7^2… | (1) Get square-50.svg with ordinary web access and convert it with exact fractions (the p… |
+| 4 | turan-3graph-density-k6 | 2612.29241 |  | 21/25 + 63858992514… |  | (1) rebuild a finite K_6-free pattern from Section 3 of the paper (constants LIFT / DIREC… |
 | 3 | consecutive-squares-in-square-n38 |  |  | 139 | 138 | Check whether n = 38, 40, 42, 48, 52, 53, 55 were settled after 2010 (Hougardy 2012; Balo… |
 | 3 | queens-domination-n75 |  |  | 39 | 38 | (1) List the odd orders 75..239 whose value is still open (Östergård-Weakley 2001 tables;… |
 | 3 | jobshop-makespan-instanceta41 | 2504.16106 |  | 2005 | 1926 | The two live tables disagree on 2026-12-20: ScheduleOpt bks.json gives UB 2005 (CPO2015 a… |
 | 3 | qap-instance-instancesko100a |  | 152002 | 152002 | 143846 | (1) the QAPLIB page is from 2018: search 2018-2026 papers for a lower cost or a higher bo… |
 | 3 | qap-instance-instancetho150 |  | 8133398 | 8133398 | 7620628 | (1) the QAPLIB page is from 2018: search 2018-2026 papers for a lower cost or a higher bo… |
+| 3 | binary-euclidean-lcd-distance-k13-n37 |  | 11 | 11 | 12 | binary LCD tables are crowded (Bouyuklieva 2021; Ishizuka-Saito 2023; Wang-Liu-Liu 2024, … |
 | 3 | linear-code-min-distance-q2-n183-k21 | 2609.37056 | 71 | 71 | 79 | Table 3 entries give no explicit witness; need generator matrix from authors' files (not … |
 | 3 | qap-instance-instancetai100a |  | 21044752 | 21044752 | 17853840 | (1) the QAPLIB page is from 2018: search 2018-2026 papers for a lower cost or a higher bo… |
 | 3 | permutation-array-n12-d11 | 2612.06826 | 112 | 112 | 132 | Read Table 1 from the PDF itself to confirm the digit and whether the entry is bold (new … |
@@ -412,8 +434,10 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 3 | min-chromatic-girth-chromatic4-girth7 |  | 171 | 171 | 30 | 2019 value; search for anything newer (Rampone 2026 treats girth 6 only), fetch witness, … |
 | 3 | permutation-array-n10-d9 | 2612.06826 | 49 | 49 | 90 | Read Table 1 from the PDF itself to confirm the digit and whether the entry is bold (new … |
 | 3 | kissing-number-dim17 | 2411.04916 | 5730 | 5730 | 10951 | Witness still not in hand. Kravatskiy's README says Cohn's coordinate file 'dimensions1-2… |
+| 3 | taxicab-number-n7 |  | 2488518931788589897… | 2488518931788589897… | 2415331958125431206… | Before benchmarking, confirm or refute two December 2026 claims found by a formalizer: B.… |
 | 3 | permutation-array-n15-d14 | 2612.06826 | 90 | 90 | 210 | Read Table 1 from the PDF itself to confirm the digit and whether the entry is bold (new … |
 | 3 | permutation-array-n21-d20 | 2612.06826 | 147 | 147 | 420 | Read Table 1 from the PDF itself to confirm the digit and whether the entry is bold (new … |
+| 3 | constant-weight-code-n28-d8-w11-q2 |  | 3879 | 3879 | 11896 | read the live Brouwer cell A(28,8,11) (the table moves weekly; Francony raised it on 2026… |
 | 3 | permutation-array-n14-d13 | 2612.06826 | 59 | 59 | 182 | Read Table 1 from the PDF itself to confirm the digit and whether the entry is bold (new … |
 | 3 | permutation-array-n18-d17 | 2612.06826 | 99 | 99 | 306 | Read Table 1 from the PDF itself to confirm the digit (99 or 90) and whether the entry is… |
 | 3 | permutation-array-n20-d19 | 2612.06826 | 120 | 120 | 380 | Read Table 1 from the PDF itself to confirm the digit and whether the entry is bold (new … |
@@ -433,7 +457,6 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 3 | covering-array-seepaper | 2612.15106 |  |  |  | Abstract read 2026-12-20: CPHF((n-1)(t-1)+1; q^n+1, q, t) for prime powers q; applies to … |
 | 3 | cunningham-chain-kind1-measurelength |  | 17 | 17 |  | read the primary records page for the current record (Wikipedia table is dated Feb 2025);… |
 | 3 | cunningham-chain-kind2-measurelength |  | 19 | 19 |  | read the primary records page (pzktupel.de Cunningham chain records; the URL I had return… |
-| 3 | generalized-schur-seeidgen-schur-s3-2-2-k-26… | 2612.27463 |  |  |  | read the abstract and tables: range of k with exact values, any k with only a lower bound… |
 | 3 | girth5-extremal-number-n100 | 2508.05562 | 451 | 451 |  | Only bar item 2 is still open, and it could not be closed today: the previous value 443 i… |
 | 3 | girth5-extremal-number-n110 | 2508.05562 | 519 | 519 |  | Only bar item 2 is still open, and it could not be closed today: the previous value 496 i… |
 | 3 | girth5-extremal-number-n126 | 2508.05562 | 647 | 647 |  | Only bar item 2 is still open, and it could not be closed today: the previous value 630 i… |
@@ -447,14 +470,18 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 3 | graph-colouring-instance-instancelatinsquare… |  | 97 | 97 |  | (1) find the current best k and who/when from 2012-2026 sources (the page is from 2011; l… |
 | 3 | hadamard-matrix-existence-typeskewtosymmetric | 2612.12658 |  | smallest open order… |  | Paper read (fetch summary): a census up to order 10,000; 769 orders open for skew and 666… |
 | 3 | heilbronn-triangle-n37..100-variantsquaretoc… | 2611.38364 | pipeline holds 218 … | live table math.tej… | none useful for n>=… | (1) open the per-entry pages (exact coordinates) for the 86 cells not in hand; (2) open F… |
+| 3 | kissing-number-seeidkissing-upper-5-6-7-dec2… |  |  |  |  | find the arXiv number and read the paper: method (SDP certificates?), whether certificate… |
 | 3 | linear-code-min-distance-q2-n210-k19 | 2612.07669 | 88 | 88 |  | open http://www.codetables.de/BKLC/BKLC.php?q=2&n=210&k=19 to confirm lower 84 and read t… |
+| 3 | linear-code-min-distance-seeidbklc-q2-251-26… | 2612.30175 |  |  |  | read the paper (abs and HTML hit the fetch service's rate limit on 2026-12-29): list of c… |
+| 3 | linear-layer-cnot-depth-seeidlinear-layer-qu… | 2612.40562 |  |  |  | read the paper: table of circuits (depth, CNOT count) for named linear layers against pre… |
 | 3 | max-clique-instance-instancec1000.9 |  | 68 | 68 |  | find who first reached 68 and when; search 2015-2026 exact-solver and heuristic papers fo… |
 | 3 | max-cut-gset-graphg63 | 2510.21105 | 27047 | 27047 |  | Read arXiv 2606.25203 (claims a new G63 best per qvsc SOURCES.md); if higher and its part… |
 | 3 | max-cut-gset-graphg64 | 2605.30355 | 8753 | 8753 |  | Get a clean copy of the S5 hex string (arXiv source tarball or another rendering), re-che… |
 | 3 | minimal-no-three-in-line-n13 |  |  | 12 |  | Open Pegg's post (community.wolfram.com/groups/-/m/t/3740214) and arXiv:2203.13170 for th… |
 | 3 | multicolour-ramsey-lower-cliquesseveral33534… |  |  |  |  | Read Section 6.1.1 of revision #18 (PDF text beyond the fetch cap; direct download of the… |
+| 3 | multiplicative-complexity-seeidmc-explicit-l… | 2612.22834 |  |  |  | read the abstract and tables: which functions, which bounds; compare with the opposite bo… |
 | 3 | one-step-product-rank-f2-seestatement | 2612.03901 | {'abc N=3': 14, 'ab… | as paper_value (fir… | {'abc N=3': 11, 'ab… | (1) get the ancillary files (schemes) and the exact target definitions (Section on target… |
-| 3 | other-anatomy-2612.19445-388-records | 2612.19445 |  |  |  | read the PDF's Section 10 and Appendices E and I for the record list, sources and data lo… |
+| 3 | other-anatomy-2612.19445-388-records | 2612.19445 |  |  |  | the appendices cannot be reached through the fetch tool (stored copies are cut at 120,000… |
 | 3 | other-book-ramsey-wesley | 2410.03625 | 33 |  |  | State on 2026-12-20 from the leaps-in-bounds registry (read raw): the cells named in the … |
 | 3 | other-cvrp-xl-2601.11467 | 2601.11467 |  |  |  | Read the paper and the challenge report (galgos.inf.puc-rio.br/cvrplib/uploads/files/repo… |
 | 3 | other-dts-family-k5-k7 | 2502.19517 | 461 | 461 |  | State on 2026-12-20: three cells of Table I of arXiv 2502.19517 are on the board with bas… |
@@ -464,6 +491,7 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 3 | other-multicolor-wesley-K4-K4e-K4e | 2509.03784 | 35 |  | 47 | Fetch arXiv HTML 2509.03784 and transcribe the inline digit strings (3-colouring of K34, … |
 | 3 | other-poly-F2-larger | 2603.07280 |  |  |  | split into per-cell records. Cell data now pinned: Wang prev_results.csv UBs: P7 22 (Mont… |
 | 3 | other-shannon-capacity-C7 |  | 367^{1/5} = 3.2579 … | 3.25883262 (Tan2026… | 3.3177 | Not started this run. Find the certificate repository for the current best independent se… |
+| 3 | other-verifyhash-other-records |  |  |  |  | (1) binary linear codes: compare each cell with codetables.de and arXiv 2612.30175 / 2612… |
 | 3 | qary-code-q3-n16-d5 | 2612.19445 | 20898 | 20898 |  | (1) read Appendix E of arXiv 2612.19445; (2) read the A_3(16,5) cell of Brouwer's ternary… |
 | 3 | slp-xor-count-gatexor2-matrixtwofish-mds-n32 |  | 106 | 106 |  | Open the Twofish rows of the 2021-2025 tables (Lin-Xiang-Zeng-Zhang ToSC 2021; Yuan et al… |
 | 3 | smallest-5-chromatic-unit-distance-graph | 2611.28518 | 449 | 449 |  | Checking a smaller graph needs (a) exact coordinates and unit distances, easy, and (b) a … |
@@ -472,7 +500,6 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 3 | tsp-tour-instancepareja160k |  | 7619953 | 7619953 |  | find the best proved lower bound for this instance (not on the art page); open the .tsp h… |
 | 3 | tsp-tour-instancevangogh120k |  | 6543609 | 6543609 |  | find the best proved lower bound for this instance (not on the art page); open the .tsp h… |
 | 3 | tsp-tour-instancevenus140k |  | 6810665 | 6810665 |  | find the best proved lower bound for this instance (not on the art page); open the .tsp h… |
-| 3 | turan-density-3graph-seeidturan-complete-3gr… | 2612.29241 |  |  |  | read the abstract: which t, the new density lower bound against the conjectured 1 - (2/(t… |
 | 3 | van-der-waerden-r14-k3 |  | 2716 | 2717 |  | Best known is Schubr's colouring of [1,2717]; his page offers a package zip (not reachabl… |
 | 3 | van-der-waerden-r15-k3 |  | 4090 | 4091 |  | Best known is Ding's colouring of [1,4091] on Zenodo (not reachable from the shell); in h… |
 | 2 | tsp-tour-instanceworld |  |  | 7515755912 | 7512218268 | Not from an arXiv paper (record found by Nagata, not on arXiv). Download tour and data fr… |
@@ -484,17 +511,19 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 2 | other-qecc-lu-56-9 | 2610.36700 | 12 | 12 | 17 | exact distance check not cheap in pure stdlib for n>=50; would need a stdlib Brouwer-Zimm… |
 | 2 | other-ca-t4-v11-k61 | 2510.13122 | 43921 | 43921 | 14641 | Covering arrays: Colbourn table still blocked by robots this run (not retried). Remaining… |
 | 2 | degree-diameter-d3-d8 |  | 253 | 256 | 455 | BEST KNOWN MOVED on 2026-12-18: Comellas table now shows 256 for (8,3) (Yugeswardeenoo), … |
-| 2 | borsuk-seeidborsuk-ternary-cube-2612.29020 | 2612.29020 |  |  |  | read the abstract; reject if it is a 'conjecture holds' result. Related and not in the le… |
+| 2 | borsuk-seeidborsuk-ternary-cube-2612.29020 | 2612.29020 |  |  |  | read the abstract of arXiv 2612.29020 (rate-limited on 2026-12-20 and 2026-12-29); reject… |
 | 2 | cap-set-n15 | 2601.16917 | 124928 | 124928 |  | find Edel's 2004 'Extensions of generalized product caps' table for AG(15,3) lower bound;… |
 | 2 | convex-k-gon-density-k6 | 2612.20719 | 0.0043104203 (state… | 0.0043104203 | 0.0031559129 | read Appendix C; decide whether the density is an exact finite computation; find the prev… |
-| 2 | girth5-extremal-number-seeidgirth5-dense-261… | 2612.27630 |  |  |  | read the abstract: if it gives explicit constructions with edge counts for specific n, co… |
+| 2 | digraph-splitting-seeidalon-digraph-splittin… | 2612.24977 |  |  |  | read the paper: is the lower bound an explicit small digraph (then 'largest minimum out-d… |
 | 2 | graph-colouring-instance-instancec2000.9 |  | 408 | 408 |  | (1) find the current best k from 2013-2026 sources and who/when; (2) find the best proved… |
-| 2 | hadamard-matrix-existence-seeidhadamard-skew… | 2612.27940 |  |  |  | read the abstract: does it settle any small open order (skew 356, symmetric 236?) or only… |
+| 2 | graph-pebbling-seeidkneser-pebbling-2612.376… | 2612.37687 |  |  |  | read the paper: is a weight-function certificate a finite object an exact verifier can ch… |
+| 2 | hadamard-matrix-existence-seeidhadamard-skew… | 2612.27940 |  |  |  | read arXiv 2612.27940 (rate-limited on 2026-12-20 and 2026-12-29) for the list of 79 orde… |
 | 2 | kissing-number-dim910131415162223 | 2207.08266 |  | {'10': 510, '13': 1… | {'10': 552, '13': 2… | Get Cohn's coordinate file by ordinary web access, split by dimension, replay each block,… |
 | 2 | linear-code-min-distance-q2-cells666seestate… | 2612.07889 |  |  |  | (1) download construct.log from Zenodo; (2) pick the cells with the smallest k (36-40) an… |
 | 2 | market-split-feasibility-libraryqoblib-openi… | 2611.25087 | first CPU-only solu… | 15 instances still … | infeasibility unkno… | open QOBLIB leaderboard for the instance list and current status; this is a benchmark, no… |
 | 2 | max-clique-instance-instancec500.9 |  | 57 | 57 |  | find who first reached 57 and when; search 2015-2026 exact-solver and heuristic papers fo… |
-| 2 | orthogonal-array-existence-seeidoa-3-6-v-261… | 2612.20554 |  |  |  | read the abstract (two addresses rate-limited today): which v were new, which cases stay … |
+| 2 | nontransitive-dice-cycle-seeiddice-nontransi… | 2612.35806 |  |  |  | read the paper: are the c(n) exact maxima (then closed for n <= 12 and the first open n i… |
+| 2 | other-ai-counterexample-benchmarks-dec2026 | 2612.38824 |  |  |  | read both: lists of problems with explicit constructions, licences of the data, and pick … |
 | 2 | other-birreg-cages-2411.17351 | 2411.17351 | 122 improved upper … |  |  | Not started this run: read tables in v2 (2026-11-29), pick cells with gap <= 2 to the low… |
 | 2 | other-capset-capacity-4a |  | 2.2202 | 2.2292 (Lu 2026, ex… | 2.756 | Not started this run; another worker has cap-set records (capset-F3-9/11/15). Identify th… |
 | 2 | other-capset-growth-constant-lu | 2611.30110 | 2.22920646813 | 2.22920646813 |  | Not started this run; same as capset-capacity-4a (2611.30110 certificate format unknown). |
@@ -540,6 +569,7 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 2 | square-packing-in-square-n11 |  |  | 3.87708359002281 (r… | 3.7888 = 2 + 4/sqrt… | Fetch the SVG, build a rational witness slightly above 3.87708359 (rational directions cl… |
 | 2 | strongly-regular-graph-existence-v99-k14-lam… | 2608.11211 |  |  |  | Open arXiv:2608.11211 full text for its 'verifiable bounds' (68.0% constraint satisfactio… |
 | 2 | sum-of-three-cubes-k114 | 2007.01209 |  |  |  | open the paper (or Sutherland's page) to confirm the list of open k below 1000 and the se… |
+| 2 | sunflower-free-seeidsunflower-quasi-additivi… | 2612.41326 |  |  |  | read the paper: do the bounds give finite-case upper bounds relevant to the board's sunfl… |
 | 2 | unit-distance-exponent-criterionsawin2026 | 2606.03419 | delta = 0.015262868… | 1.0316 (Tseng, Zeno… | u(n)=O(n^{4/3}) | read Sawin's criterion statement (2605.20579 body) and the Zenodo certificates; write an … |
 | 2 | unit-distance-thickness-complete-graph-seest… | 2612.00238 |  |  |  | read the body for the table of small n (upper bound vs L(n)) and pick the smallest n with… |
 | 1 | max-independent-set-instance-instance1zc.512 |  | 62 | 62 | 68 | download the graph file and a best-known independent set from a session whose network all… |
@@ -553,14 +583,16 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 |  | cvrp-instance-instancex-n1001-k43 |  |  | 72332 |  | (1) re-read the raw table: confirm 72,332 (from memory an older value for this instance w… |
 |  | graph-partition-instance-instanceauto |  |  | 10101 |  | (1) re-read the raw table to confirm 10101 and the exact balance rule (largest part weigh… |
 
-## Rejected (do not re-check) (119)
+## Rejected (do not re-check) (130)
 
 | Problem | arXiv | Reason |
 |---|---|---|
+| no-three-in-line-n75 | 2602.07751 | Closed: a 150-point (2n) solution for the 75 by 75 grid was found on 2026-12-24 (Flammenkamp's page, footer 2… |
 | other-girth5-exn-C3C4 | 2508.05562 | split into per-n records girth5-exn-n<N>-ge<edges> for n=74,100,110,126,175,176,198 (run2-leads-b). Other n i… |
 | other-grid-geometry-mcts-2606.26399 | 2606.26399 | Paper gives only empirical fits (~0.95n, ~1.8n, ~1.4n) and a few figures (69 on 39x39 no-4-concyclic; 92 comp… |
 | other-no5-cospherical-grid-n3 | 2511.02864 | split into no5-cospherical-grid-n<n>-ge<v> for n=7..12 (run2-leads-b) |
 | deletion-code-deletions1-n12..14-q2 | 2504.00613 | Superseded on 2026-12-20: split into one record per length (del1-binary-n12, del1-binary-n13, del1-binary-n14… |
+| generalized-schur-seeidgen-schur-s3-2-2-k-2612.27… | 2612.27463 | exact theorem for every k, nothing to beat: S(3;2,2,k) = 9k-4 (9k-5 when k = 1 mod 5), with all extremal colo… |
 | other-cage-misc-2511.07247 | 2511.07247 | split into per-cell records cage-n4-11, cage-n8-7, cage-n5-9, cage-n10-7, cage-n12-7, cage-n14-7, cage-n6-11 … |
 | other-dd-table-D2 |  | split into per-cell records dd-D2-d<d>-ge<n> for d=8..16 (run2-leads-b); 2026 improvements at d=11 (108), 15 … |
 | other-dd-table-D3-small-degree |  | split into per-cell records dd-D3-d<d>-ge<n> for d=4..8 (run2-leads-b); 2026 improvements at d=5 (76), 6 (126… |
@@ -568,8 +600,11 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | other-isosceles-free-grid-64-100 | 2511.02864 | split into isosceles-free-grid-n64-ge112 and isosceles-free-grid-n100-ge164 (run2-leads-b) |
 | other-sortnet-size-n17-32 | none for curr… | split into per-n records sortnet-size-n<N>-s<size> (N=17..32) in run2-leads-b; witnesses in hand for all 16 |
 | other-steiner-S2-6-v-open | 2511.05191 | Existence question (construct an S(2,6,v) for an undecided v), not a numeric bound; no partial-progress measu… |
+| sidon-set-f2-t11 | 2411.12911 | closed on 2026-12-21: arXiv 2612.35052 proves the maximum is exactly 48 (upper bound 58 -> 48, by Walsh-coeff… |
+| girth5-extremal-number-seeidgirth5-dense-2612.276… | 2612.27630 | asymptotic constant only: graphs of girth five with at least (rho - o(1)) (n/2)^(3/2) edges, rho > 1.00078 (a… |
 | matmul-rank | 2612.14593 | No new bound: the abstract (read 2026-12-20) describes a decision transformer trained on flip-graph walks tha… |
 | no-three-in-line | 2612.12629 | Asymptotic only: the abstract (read 2026-12-20) gives a computer-assisted proof that the n x n grid contains … |
+| orthogonal-array-existence-seeidoa-3-6-v-2612.205… | 2612.20554 | complete existence theorem by an explicit algebraic construction, no open cell and no search: Theorem 1.1, fo… |
 | other-dd-N12-5-N16-5 | 2606.15860 | paper value superseded in the standard table (several times since Sept 2026); the live target is the table va… |
 | other-e8-chromatic-2612.13430 | 2612.13430 | title says the spectral bound is sharp, i.e. exact value determined; no open gap (not read beyond listing) |
 | other-matroids-10-2612.14521 | 2612.14521 | enumeration result (counts), not an improvable bound with exact witness; title/listing only |
@@ -617,6 +652,8 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | other-zL-augmented-zarankiewicz | 2605.29658 | niche newly defined quantity (Qi-Cui-Xu 2026) with no independent table or community; data-availability state… |
 | other-cwc-dzoba-qubit | 2610.24025 | paper value meets codetables.de upper bound 4: closed, nothing to beat |
 | circle-packing-in-square-nany |  | Not a fit for an exact integer board without an arbitrary quantisation: record packings are tangency-tight wi… |
+| grassmannian-packing-seeidgrassmannian-packings-v… |  | not exact: the certificates are decimal frames re-orthonormalised in 80-digit decimal arithmetic and the mini… |
+| longest-paths-intersection-seeidsix-longest-paths… | 2612.39454 | verification infeasible for a generic exact verifier: the witness is a connected graph on 342 vertices with s… |
 | max-clique-instance-instancec2000.5c4000.5manna81… |  | proved optimal already: marked with a star (lower bound confirmed equal to the optimum by exact algorithms) o… |
 | other-boolean-nl-balanced-n10-exact |  | settled exactly (492) |
 | other-boolean-nl-balanced-n8-exact | 2610.17897 | settled exactly (116); nothing to beat |
@@ -676,4 +713,8 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | other-superperm-construction-2505.09628 | 2505.09628 | algorithmic (memory) result, no length record; records live on the Superpermutation Almanac (see superperm-n7… |
 | other-threshold-functions-10-2612.02719 | 2612.02719 | title only: exact enumeration (a count), not an improvable bound; same kind: 2612.07927 'The number of labele… |
 | qap-instance-instancetho40wil50tai50btai60b | 2612.09816 | proved optimal already: the abstract of arXiv:2612.09816 says it proves optimality for tho40 (240,516), wil50… |
+| ramsey-seeidramsey-r7-13-r10-12-2612.34717 | 2612.34717 | verification infeasible for a stdlib verifier: the registry's attestations report 3.3e11 branch-and-bound nod… |
+| sbox-reversible-gate-count-seeidascon-sbox-nct-15… | 2612.22173 | exact value, closed: a 15-gate NOT/CNOT/Toffoli circuit without ancillas (1 NOT, 6 CNOT, 8 Toffoli) and an ex… |
+| synchronizing-automata-seeidsynchronizing-asympto… | 2612.32328 | title only: asymptotic upper bound on reset thresholds (a proof), no finite witness; same kind: 2612.02285 'O… |
+| two-distance-set-seeidtwo-distance-set-d23-2612.3… | 2612.35306 | exact value, nothing to beat: every two-distance set in R^23 has at most 277 points and a known construction … |
 
