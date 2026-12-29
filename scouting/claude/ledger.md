@@ -247,12 +247,12 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 3 | peaceable-queens-n28 | max |  OEIS A250000 raw entry: Sloane's commen… | 114 | 114 (OEIS A250000 raw entry #391 of 2026-12-…) | 196 | 115 | in hand: witnesses/peaceable-queens-n28/kamenets… |
 | 3 | peaceable-queens-n29 | max |  OEIS A250000 raw entry: Sloane's commen… | 122 | 122 (OEIS A250000 raw entry #391 of 2026-12-…) | 210 | 123 | in hand: witnesses/peaceable-queens-n29/kamenets… |
 | 3 | peaceable-queens-n26 | max |  OEIS A250000 raw entry: Sloane's commen… | 98 | 98 (OEIS A250000 raw entry #391 of 2026-12-…) | 169 | 99 | in hand: witnesses/peaceable-queens-n26/kamenets… |
-| 3 | ramsey-s4-t13 | max | 2603.09172 results table (138 -> 139); witness on … | 139 | 139 (DS1 rev #18 lists it citing [NaRT]) | 256 | 140 | in hand: witnesses/ramsey-s4-t13/google-research… |
+| 3 | ramsey-s4-t13 | max | 2603.09172 results table (138 -> 139); witness on … | 139 | 148 (pj-mathematician/ramsey-lower-bounds (2…) | 256 | 149 | in hand: witnesses/ramsey-s4-t13/vachharajani_r4… |
 | 3 | covering-code-q10-n10-r6 | min | 2608.19872 Table 1 (Section 3), row K_10(10,6) | 802 | 802 (this paper (Keri tables not updated sin…) | 122 | 801 | in hand: covering-code-q10-n10-r6/K10_10_6_M802.… |
+| 3 | ramsey-s4-t15 | max | 2603.09172 results table (158 -> 159); witness on … | 159 | 190 (pj-mathematician/ramsey-lower-bounds (2…) | 364 | 191 | in hand: witnesses/ramsey-s4-t15/vachharajani_r4… |
 | 3 | kissing-number-dim18 | max | 2411.04916 table of improvements | 7654 | 8358 (Kravatskiy GitHub (MIT licence) verific…) | 16368 | 8359 | in hand: witnesses/kissing-number-dim18/D18-8358… |
 | 3 | constant-weight-code-n32-d8-w8-q2 | max | 2611.03682 Table 3 (A(n,8,8) sizes); Table 2 (kiss… | 1713 | 1713 (https://aeb.win.tue.nl/codes/Andw.html …) | 3540 | 1714 | in hand: witnesses/constant-weight-code-n32-d8-w… |
 | 3 | ramsey-s4-t14 | max | 2603.09172 results table (147 -> 148); witness on … | 148 | 148 (DS1 rev #18 lists it citing [NaRT]) | 307 | 149 | in hand: witnesses/ramsey-s4-t14/google-research… |
-| 3 | ramsey-s4-t15 | max | 2603.09172 results table (158 -> 159); witness on … | 159 | 164 (leaps-in-bounds registry, github.com/da…) | 364 | 165 | in hand: witnesses/ramsey-s4-t15/leaps_ramsey-4-… |
 | 3 | binary-code-n25-d10 | max | 2610.11609 Proposition 3.1 and Table 1 | 196 | 196 (https://aeb.win.tue.nl/codes/binary-1.h…) | 466 | 197 | not in hand: inline in paper Section 4 (decimal… |
 | 3 | constant-weight-code-n37-d8-w8-q2 | max | 2611.03682 Table 3 (A(n,8,8) sizes); Table 2 (kiss… | 2860 | 2860 (https://aeb.win.tue.nl/codes/Andw.html …) | 7492 | 2861 | in hand: witnesses/constant-weight-code-n37-d8-w… |
 | 3 | mols-n45 | max | 2611.16299 Table 1 / Theorem 2.1, row n=45; constr… | 7 | 7 (2611.16299 (no later improvement found …) | 44 | 8 | in hand: witnesses/mols-n45/mols_045_07.txt.gz |

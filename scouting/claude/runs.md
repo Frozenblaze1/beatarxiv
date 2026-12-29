@@ -137,7 +137,7 @@ Access limits: hosts refused to the shell by this session's network settings (ev
 
 Left undone (stopped for cost, nothing else started): a second pass on the 192 leads (Kobon n = 39..48, the 604-point kissing configuration in dimension 11 and Cohn's coordinate file for dimensions 9..17, superpermutation n = 10, four q-ary cells, 18 permutation-array cells, 24 R(3,k) leads that need hours of checking each); five December arXiv papers found but not read (2612.27521, 2612.27463, 2612.29241, 2612.20554, 2612.29020); matching the remaining board families to ledger ids; raw re-reads of facts that came through fetch summaries.
 
-## Run 6 — 2026-12-29 01:40–05:25 UTC (board match, one arXiv sweep, five benchmarks built and merged)
+## Run 6 — 2026-12-29 01:40–08:30 UTC (board match, one arXiv sweep, seven benchmarks built and merged)
 
 Asked for: on Dec 28 Alex asked for bounded problems for the board ("scour arxiv ... for bounded problems for onebetter.beatarxiv.org"). The main chat set the steps: match the ledger to today's board, sweep arXiv from Dec 20 on, vet to the usual bar, and turn the strongest picks into full benchmark PRs, one problem each, with a worker who did not write the verifier trying to cheat it first. At most two workers at a time. His Dec 20 words allow merging my own PRs once the tests pass.
 
@@ -162,8 +162,18 @@ Findings about board entries from the sweep (nothing posted or changed on the bo
 
 Ledger: 651 -> 692 problems. Vetted 326 -> 342, leads 192 -> 204, rejected 119 -> 130, checks on board problems 14 -> 16; 304 records have a witness in hand. Board after the five merges: 193 benchmarks, 91 families (commit 876cff7); 63 ledger records are now on the board; 294 vetted records are not, 248 of them with a witness in hand.
 
-What the board still lacks, with ledger material ready: qubit stabilizer codes, hypercube metric dimension, degree-diameter graphs (twelve vetted), Kobon triangles, kissing configurations, selection and median networks, Hadamard maximal determinants.
+Second batch (05:30–08:30 UTC), two more benchmarks from the waiting picks, same method (formalizer, then an auditor who did not write the verifier, then fixes, then PR and merge on green):
+- PR 206 hypercube-metric-dimension-n19 (new family, OEIS A303735): the least number of landmark strings that tell all 2^19 strings apart by Hamming distance; 11 known (old value, Hertz 2020 Table 2; pinned certificate from S. Cohen's MIT repository), lower bound 10 (Cohen, arXiv 2612.39091, Theorem 1.1; an exhaustive Rust search not checked in Lean, quoted). One step from closed. Audit: 187 hostile inputs, about 3,400 lists of ten or fewer landmarks all rejected, 12,616 lists compared with an independent checker; three wording fixes.
+- PR 207 ramsey-s4-t15: the record had moved twice past the ledger value of 164: 165 (J. A. Liu, 19 Dec) and 190 (P. Vachharajani, 27 Dec; a 189-vertex graph with no outside review). Baseline 159 with four literature records, all five graphs copied and replayed; upper bound 364. The verifier adds a symmetry step (block shifts of the labels, each checked to be an automorphism, then one vertex per orbit), because a plain search on the 189-vertex graph takes about 110 s. Audit: soundness proof of that step; all 234 symmetric edge-orbit deletions and 612 additions caught; 28,400 small graphs against a checker without symmetry; all five graphs confirmed by independent code. Known limit, stated in the witness format: a valid graph near 190 vertices whose labels show no block-shift automorphism is rejected by the work budget, so the next record may need a maintainer fix to the verifier first.
+
+Lesson for Ramsey cells: the Leaps in Bounds registry lags two other catalogues, ramseygraphs.org and J. A. Liu's ramsey_records, and a new repository of 27 Dec (pj-mathematician/ramsey-lower-bounds) holds many large graphs. Checked on the same day for the R(5,10) benchmark merged earlier: ramseygraphs.org shows 150 as the largest, and neither repository has an R(5,10), R(6,8), R(3,13) or R(5,5) entry.
+
+New finding about a board entry (nothing posted or changed): ramsey-s4-t13 shows 139, and a public 147-vertex graph (P. Vachharajani, 27 Dec, Apache-2.0) gives R(4,13) >= 148. The board's own verifier accepts it (20.8 s here, so CI time is a risk); a converted copy is in witnesses/ramsey-s4-t13/. A literature record would fix it.
+
+After the second batch: board 195 benchmarks, 92 families (commit 1ed703c). Ledger still 692 problems, 342 vetted; 65 records are on the board; 292 vetted records are not, 246 of them with a witness in hand.
+
+What the board still lacks, with ledger material ready: qubit stabilizer codes, degree-diameter graphs (twelve vetted), Kobon triangles, kissing configurations, selection and median networks, Hadamard maximal determinants.
 
 Access limits: the shell reaches GitHub hosts only, so the board's own scout_*.py tools (arXiv API, Zenodo, OpenAlex, aiXiv) could not run; prior-work checks were done by web search and page fetches. Not read: arXiv 2612.27521, 2612.29020, the appendices of 2612.19445, most of Ma and Zhao's paper, the 150-point no-three-in-line witness. Several sources were read only through fetch summaries; each record says which.
 
-Left undone: the 204 leads; benchmarks for the next picks (quantum code [[51,27]], hypercube n = 19, R(4,15), Kobon 16 lines, kissing d12); idea notes for four of these are in the ideas folder under beatarxiv/2026-12-29-*.
+Left undone: the 204 leads; benchmarks for the next picks (quantum code [[51,27]], Kobon 16 lines, kissing d12, hypercube n = 22); the R(4,13) literature record; idea notes are in the ideas folder under beatarxiv/2026-12-29-*.
