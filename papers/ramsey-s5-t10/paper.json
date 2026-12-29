@@ -1,0 +1,137 @@
+{
+  "id": "ramsey-s5-t10",
+  "problem": {
+    "family": "ramsey",
+    "params": {
+      "s": 5,
+      "t": 10
+    }
+  },
+  "arxiv_id": "1504.02403",
+  "arxiv_url": "https://arxiv.org/abs/1504.02403",
+  "primary_doi": "10.37236/5254",
+  "title": "New Lower Bounds for 28 Classical Ramsey Numbers",
+  "authors": [
+    "Geoffrey Exoo",
+    "Milos Tatarevic"
+  ],
+  "published_date": "2015-07-17",
+  "category": "math.CO",
+  "status": "beaten",
+  "difficulty": "frontier",
+  "summary": "Raise the lower bound on the Ramsey number R(5, 10). Exoo and Tatarevic's 149 (2015, a 148-vertex graph) stood for eleven years; on 8 December 2026 Alexander Russell posted a 149-vertex graph with no 5-clique and no independent set of size 10, so R(5, 10) >= 150. A witness is a simple graph on n >= 150 vertices with the same two properties. The upper bound is 381.",
+  "bound": {
+    "metric_name": "R(5, 10) lower bound",
+    "direction": "maximize",
+    "paper_baseline": 149,
+    "best_verified": 150,
+    "next_target": 151,
+    "baseline_label": "Exoo and Tatarevic (Electron. J. Combin. 22(3), 2015, #P3.11, Table 1): R(5, 10) >= 149 (148-vertex witness)",
+    "target_description": "Exhibit an explicit simple graph on n >= 150 vertices containing no K_5 and no independent set of size 10, certifying R(5, 10) >= n + 1 >= 151.",
+    "opposite_bound": 381,
+    "opposite_bound_label": "Radziszowski, Small Ramsey Numbers (DS1 rev. 18, 24 Apr 2026), Table Ib (Angeltveit and McKay): R(5, 10) <= 381"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"s\": 5, \"t\": 10, \"n\": <int>, \"edges\": [[u, v], ...]} with exactly these four keys: a simple graph on vertices 0..n-1 (n <= 380), each edge listed once, with no 5-clique and no independent set of size 10. metric_value is n + 1 (the certified lower bound on R(5, 10)).",
+    "witness_example": "data/example_n101.json"
+  },
+  "non_claims": [
+    "verify.py checks constructive lower-bound witnesses only. A verified finite graph is not journal peer review, and R(5, 10) is not known exactly: 150 <= R(5, 10) <= 381.",
+    "The 148-vertex graph of Exoo and Tatarevic states no licence at its sources and is not copied here; only a SHA-256 is pinned. data/example_n101.json is a far smaller circulant graph found by a random search written for this folder.",
+    "The pinned hash is that of the Leaps in Bounds copy of the 2015 graph (added there on 2026-11-14). The original file g510.148 was not downloaded; that the copy is the complement of its 1-entries rests on the registry's note.",
+    "The two searches share a budget of 30,000,000 work units; the 149-vertex record graph needs 2,352,207. The cap never accepts a graph, but a valid graph that needs more is rejected until a maintainer fix raises the cap.",
+    "Graphs on more than 380 vertices are rejected. Given the cited upper bound R(5, 10) <= 381 no such graph is a witness. The bound 381 (Angeltveit and McKay, DS1 rev. 18 Table Ib; Table Ia still prints 442) is quoted, not re-derived.",
+    "Russell's graph holds the record as the first public posting found (8 Dec 2026). Kanthan et al. (arXiv:2612.34717) give a different 149-vertex graph, by their account found on 4 Dec and posted on 9 Dec. Priority is not judged here.",
+    "Read on 2026-12-29 as git clones, with nothing run from them: the Leaps in Bounds registry (commit 79e10f6), Russell's repository (79595d5) and the repository of Kanthan et al. (aa515bb). Their own checkers were not rerun.",
+    "Read on 2026-12-29 through a web-fetch tool: DS1 rev. 18 (author's copy), the journal page of the 2015 paper, and its Table 1 in an ar5iv copy stored 2026-10-11. arXiv:2612.34717 was read only as LaTeX source in its authors' repository.",
+    "No claim that 150 is the best value anywhere: the registry (2026-12-29) and web searches on that day show nothing higher, but arXiv itself could not be opened and the repository's scout tools could not run in the formalizing session."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-29"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-29"
+  },
+  "tags": [
+    "ramsey-numbers",
+    "ramsey-theory",
+    "extremal-graph-theory",
+    "cliques",
+    "independent-sets",
+    "local-search"
+  ],
+  "source_attribution": {
+    "origin": "G. Exoo and M. Tatarevic, Electron. J. Combin. 22(3) (2015), #P3.11, Table 1; record graph by Alexander Russell from the Leaps in Bounds registry",
+    "license": "Baseline: hash-only pin; record witness MIT; verifier Apache-2.0",
+    "url": "https://doi.org/10.37236/5254"
+  },
+  "sources": [
+    {
+      "kind": "journal",
+      "label": "Exoo and Tatarevic, New Lower Bounds for 28 Classical Ramsey Numbers, Electron. J. Combin. 22(3) (2015), #P3.11; Table 1: R(5,10) from 144 to 149",
+      "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v22i3p11",
+      "doi": "10.37236/5254"
+    },
+    {
+      "kind": "arxiv",
+      "label": "arXiv version of the same paper; Section 3.3.1 describes the 148-vertex colouring",
+      "url": "https://arxiv.org/abs/1504.02403",
+      "arxiv_id": "1504.02403"
+    },
+    {
+      "kind": "journal",
+      "label": "S. Radziszowski, Small Ramsey Numbers, Electron. J. Combin. DS1, rev. 18 (24 Apr 2026): Table Ia R(5,10) >= 149 [ExT], Table Ib R(5,10) <= 381",
+      "url": "https://www.cs.rit.edu/~spr/ElJC/ejcram18.pdf",
+      "doi": "10.37236/21"
+    },
+    {
+      "kind": "other",
+      "label": "Leaps in Bounds registry (MIT), certificate ramsey-5-10-lower-150 by Alexander Russell, 8 Dec 2026, at the commit that added it",
+      "url": "https://github.com/daniel-munro/leaps-in-bounds/blob/8264f218e9945e2a70bffb4640cb5af5ff72e1d6/certificates/ramsey/ramsey-5-10-lower-150.yml"
+    },
+    {
+      "kind": "other",
+      "label": "A. Russell, ramsey-lower-bounds repository (MIT): the same graph as R5_10_K149.g6, with two checkers, commit of 8 Dec 2026",
+      "url": "https://github.com/AlexxRussell/ramsey-lower-bounds/tree/0290c21ef1e17b917bb46c6715511ab840a4472d"
+    },
+    {
+      "kind": "other",
+      "label": "Leaps in Bounds registry, certificate ramsey-5-10-lower-149: graph6 copy of the 148-vertex graph of Exoo and Tatarevic (hash-pinned here)",
+      "url": "https://github.com/daniel-munro/leaps-in-bounds/blob/79e10f6f9d2eb356a79338b6e89f5fc8ecd5bf03/certificates/ramsey/ramsey-5-10-lower-149.yml"
+    },
+    {
+      "kind": "arxiv",
+      "label": "Kanthan, Basios, Lavender, Ledbetter, Lower bounds for four classical Ramsey numbers (19 Dec 2026): an independent 149-vertex graph for R(5,10) >= 150",
+      "url": "https://arxiv.org/abs/2612.34717",
+      "arxiv_id": "2612.34717"
+    },
+    {
+      "kind": "other",
+      "label": "Repository of Kanthan et al. (graphs and papers CC BY 4.0, code Apache-2.0): graph/r5-10.g6, paper source, timestamps",
+      "url": "https://github.com/turintech/ramsey-r5-10/tree/aa515bb4535ba422eeb4827fa15e80598edb6ae5"
+    }
+  ],
+  "verified_improvements": [],
+  "literature_records": [
+    {
+      "author": "Alexander Russell",
+      "date": "2026-12-08",
+      "metric_value": 150,
+      "summary": "A 149-vertex graph (4,324 edges) with no 5-clique and no independent set of size 10, proving R(5, 10) >= 150. First public posting of this bound that we found. Converted from graph6 without changing the graph. Witness MIT.",
+      "source_url": "https://github.com/daniel-munro/leaps-in-bounds/blob/8264f218e9945e2a70bffb4640cb5af5ff72e1d6/certificates/ramsey/ramsey-5-10-lower-150.yml",
+      "artifact": "submissions/russell_150.json",
+      "reported_by": {
+        "contributor": "Alexander Richard Towell",
+        "handle": "queelius",
+        "date": "2026-12-29"
+      }
+    }
+  ]
+}

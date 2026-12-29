@@ -1,0 +1,28 @@
+{
+  "problem": "classical Ramsey number R(5, 10), lower bound from a graph with no K_5 and no independent 10-set",
+  "value": 149,
+  "vertices": 148,
+  "edges": 4224,
+  "source": "G. Exoo and M. Tatarevic, New Lower Bounds for 28 Classical Ramsey Numbers, Electron. J. Combin. 22(3) (2015), #P3.11, Table 1 (R(5,10): old bound 144, new bound 149) and Section 3.3.1",
+  "doi": "10.37236/5254",
+  "witness_sha256": "b3645bcbf849b428cdcd67ba75b03cb8b3de2e3855db9ae3a093104605023603",
+  "witness_sha256_definition": "SHA-256 of the ASCII text made of the line '5 10 148' followed by one line 'u v' per edge with u < v, the lines sorted as integer pairs and joined by newlines, with no final newline; vertices numbered as in the graph6 file below (verify.py canonical_sha256)",
+  "original": {
+    "file": "g510.148, a 0/1 matrix of a 2-colouring of K_148",
+    "locations": [
+      "data archive of the journal article, https://doi.org/10.37236/5254",
+      "http://cs.indstate.edu/ge/RAMSEY/ExTa"
+    ],
+    "license": "none stated at either location",
+    "read": "not downloaded for this folder"
+  },
+  "copy_replayed": {
+    "repository": "https://github.com/daniel-munro/leaps-in-bounds",
+    "commit": "79e10f6f9d2eb356a79338b6e89f5fc8ecd5bf03",
+    "path": "certificates/ramsey/ramsey-5-10-lower-149.g6",
+    "file_sha256": "cf8c91fde2836b2104f57981b00217f0a3b4cb2313719384835a4e1b725f4419",
+    "note": "graph6 file added to the registry on 2026-11-14; its certificate says it is the complement of the 1-entries of g510.148, downloaded through the Wayback Machine"
+  },
+  "pinned_as": "hash only: the graph is the work of Exoo and Tatarevic and neither of its original locations states a licence, so it is not copied here",
+  "replayed": "2026-12-29: the registry file was converted with the snippet in README.md, matched witness_sha256 and verified as a graph on 148 vertices with no K_5 and no independent 10-set"
+}

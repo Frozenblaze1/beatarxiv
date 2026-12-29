@@ -1,0 +1,7 @@
+{
+  "description": "SHA-256 pins for the R(5, 10) benchmark: the baseline record (value 149 and the hash of the 148-vertex graph of Exoo and Tatarevic, which carries no licence and is not copied) and a 101-vertex circulant example graph built for this folder.",
+  "files": {
+    "data/baseline.json": "bfdaadb4ab6e6b7365d773d439562550acdb8e2f63634a4192fd51433623d729",
+    "data/example_n101.json": "e8e6689083d0a27e5ef34e39b0dd2d5692674c825993dd431f09bbe40e3c3cdb"
+  }
+}
