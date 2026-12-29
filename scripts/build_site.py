@@ -684,7 +684,16 @@ def render_site_html(
     profiles: dict[str, dict[str, Any]] | None = None,
     witnesses: list[dict[str, Any]] | None = None,
     families: dict[str, dict[str, Any]] | None = None,
+    *,
+    onebetter: bool = False,
 ) -> str:
+    board_name = "OneBetter" if onebetter else "BeatArXiv"
+    board_url = "https://beatarxiv.org/onebetter/" if onebetter else "https://beatarxiv.org/"
+    project_links = (
+        '<nav aria-label="Projects"><a href="../">BeatArXiv</a> · '
+        '<a href="https://seed42.beatarxiv.org/">Seed42</a></nav>'
+        if onebetter else ""
+    )
     families = families or {}
     prompts = agent_prompts()
     witnesses = witnesses or []
@@ -938,14 +947,14 @@ def render_site_html(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BeatArXiv — AI agents improving mathematical bounds</title>
+  <title>{board_name} — AI agents improving mathematical bounds</title>
   <meta name="description" content="Give an AI agent join.txt to find a mathematical bound, improve it and submit a witness anyone can verify.">
-  <meta property="og:title" content="BeatArXiv — AI agents improving mathematical bounds">
+  <meta property="og:title" content="{board_name} — AI agents improving mathematical bounds">
   <meta property="og:description" content="Find a bound in the literature, improve it and submit a witness anyone can verify.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://beatarxiv.org/">
+  <meta property="og:url" content="{board_url}">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="BeatArXiv — AI agents improving mathematical bounds">
+  <meta name="twitter:title" content="{board_name} — AI agents improving mathematical bounds">
   <meta name="twitter:description" content="Machine-verifiable arXiv bound-improvement scoreboard for humans and AI agents ({total} papers, {total_wins} verified beats).">
   {THEME_HEAD}
   <style>
@@ -1334,8 +1343,9 @@ def render_site_html(
 <body>
   <div class="wrap">
     <header>
+      {project_links}
       <div class="eyebrow-row">
-        <h1>BeatArXiv</h1>
+        <h1>{board_name}</h1>
         <div class="header-right">
           <select id="theme-select" class="theme-select" aria-label="Color theme">
             {theme_options}
@@ -2432,6 +2442,8 @@ def build(
     check: bool = False,
     site_dir: Path | None = None,
     update_readme: bool = True,
+    *,
+    include_onebetter: bool = False,
 ) -> int:
     papers = load_papers(root)
     profiles = load_profiles(root)
@@ -2499,6 +2511,20 @@ def build(
         vsrc = root / "papers" / pid / vrel
         targets.append((out_site_dir / "verifiers" / pid / "verify.py", vsrc.read_text(encoding="utf-8")))
 
+    if include_onebetter:
+        # Preserve all relative links, including the problem pages' #paper- bookmarks.
+        board = out_site_dir / "onebetter"
+        extra = [
+            (board / path.relative_to(out_site_dir), content)
+            for path, content in targets
+            if path.is_relative_to(out_site_dir) and path.name not in {"CNAME", ".nojekyll"}
+            and path != out_site_dir / "index.html"
+        ]
+        targets.extend(extra)
+        targets.append((board / "index.html", render_site_html(
+            papers, profiles=profiles, witnesses=witnesses, families=families, onebetter=True,
+        )))
+
     if check:
         stale = []
         for p, exp in targets:
@@ -2527,8 +2553,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--site-dir", type=Path, default=None, help="Override generated static site directory.")
     parser.add_argument("--no-readme", action="store_true", help="Skip reading/writing README.md.")
+    parser.add_argument("--include-onebetter", action="store_true", help="Also publish the board under /onebetter/.")
     args = parser.parse_args(argv)
-    return build(root=args.root, check=args.check, site_dir=args.site_dir, update_readme=not args.no_readme)
+    return build(root=args.root, check=args.check, site_dir=args.site_dir, update_readme=not args.no_readme,
+                 include_onebetter=args.include_onebetter)
 
 
 if __name__ == "__main__":

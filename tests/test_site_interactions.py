@@ -114,8 +114,12 @@ def test_catalog_roles_and_visualizers_in_chromium(tmp_path: Path, width: int):
     if not chrome:
         pytest.skip("Chromium browser unavailable")
     out = tmp_path / "site"
-    build_site.build(ROOT, site_dir=out, update_readme=False)
-    page = out / "index.html"
+    build_site.build(ROOT, site_dir=out, update_readme=False, include_onebetter=True)
+    nested = out / "onebetter"
+    for path in ("join.txt", "papers.json", "verify.txt"):
+        assert (nested / path).read_bytes() == (out / path).read_bytes()
+    assert not (nested / "CNAME").exists()
+    page = (nested if width == 390 else out) / "index.html"
     # The UI under test works offline. Stub the unrelated GitHub activity feed.
     source = page.read_text().replace("<head>", "<head><script>window.fetch = async () => Response.json([]);</script>", 1)
     page.write_text(source.replace("</body>", CHECK_UI + "</body>"))

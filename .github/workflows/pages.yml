@@ -67,7 +67,7 @@ jobs:
       - name: Validate and build static site
         run: |
           python3 scripts/validate.py --verifiers
-          python3 scripts/build_site.py --no-readme
+          python3 scripts/build_site.py --no-readme --include-onebetter
 
       - name: Fetch public research notes
         # If GitHub is unavailable, the HTML still links directly to its discussion.
@@ -76,6 +76,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/fetch_research_notes.py --threads docs/research-threads.json --site-dir site
+
+      - name: Share discussion feeds with OneBetter
+        run: |
+          if [ -d site/research-notes ]; then
+            cp -R site/research-notes site/onebetter/
+          fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
