@@ -1,0 +1,8 @@
+{
+  "description": "SHA-256 pins for the 7-symbol superpermutation benchmark: the 5913-letter baseline word (recursive construction, rebuilt for this folder), the published 5905-letter word (a tie from jhalfar/superpermutations, Apache-2.0, symbols renamed to 0..6) and the provenance record.",
+  "files": {
+    "data/baseline.json": "e13458f74b3c823132be86900e625454757297d8ce50ed7f4aa55bf765197ab7",
+    "data/provenance.json": "80e780622cbff5d83a7cd21bc7ff1c3124dc87bf984847ec9b83c5857a9993ca",
+    "submissions/halfar_tie_5905.json": "d5a010759bc545219ea1224f9802fcba3dca05852ee136e64495314d0fa47132"
+  }
+}

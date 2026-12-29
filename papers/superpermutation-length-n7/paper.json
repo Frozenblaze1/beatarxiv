@@ -1,0 +1,128 @@
+{
+  "id": "superpermutation-length-n7",
+  "problem": {
+    "family": "superpermutation-length",
+    "params": {
+      "n": 7
+    }
+  },
+  "arxiv_id": "1810.08252v4",
+  "arxiv_url": "https://arxiv.org/abs/1810.08252v4",
+  "title": "A seven-symbol superpermutation shorter than 5,905",
+  "authors": [
+    "Michael Engen",
+    "Vincent Vatter"
+  ],
+  "published_date": "2020-03-28",
+  "category": "math.CO",
+  "status": "beaten",
+  "difficulty": "stretch",
+  "summary": "Find a word of at most 5,904 letters that contains all 5,040 permutations of 7 symbols as blocks of consecutive letters. The shortest known words have 5,905 letters (Andrei Teodorescu, 2026; 5,906 had stood since 2019). At least 5,900 letters are needed (Jakub Halfar, 2026).",
+  "bound": {
+    "metric_name": "Word length",
+    "direction": "minimize",
+    "paper_baseline": 5913,
+    "best_verified": 5905,
+    "next_target": 5904,
+    "baseline_label": "5,913 = 1! + 2! + ... + 7!, the Ashlock–Tillotson recursive construction in Engen–Vatter Proposition 2.2",
+    "target_description": "Find a word of at most 5,904 letters over 7 symbols containing all 5,040 permutations as blocks of 7 consecutive letters.",
+    "opposite_bound": 5900,
+    "opposite_bound_label": "5,900, Jakub Halfar (2026), Almanac b/63: Lean proof using native_decide, rebuilt by the Almanac; not kernel-checked (kernel-checked: 5,898, b/43)",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"word\": \"...\"} with one key: a string of the digits 0 through 6, at most 35,280 letters. Every permutation of 0123456 must occur as 7 consecutive letters; blocks do not wrap around. metric_value is the number of letters.",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "permutations",
+    "strings",
+    "combinatorics",
+    "superpermutations"
+  ],
+  "source_attribution": {
+    "origin": "Ashlock–Tillotson recursive word, rebuilt here; 5,905 first by Andrei Teodorescu (17 Aug 2026); replayed word: a tie by Jakub Halfar, jhalfar/superpermutations",
+    "license": "Apache-2.0 upstream 5,905 word; Apache-2.0 verifier",
+    "url": "https://superpermutations.com/n/7"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "1810.08252v4",
+      "label": "Engen and Vatter, Containing all permutations, §2: Proposition 2.2 (5,913); also reports 5,908, 5,907 and 5,906 for n = 7",
+      "url": "https://arxiv.org/abs/1810.08252v4"
+    },
+    {
+      "kind": "other",
+      "label": "Superpermutation Almanac, n = 7: shortest known 5,905, lower bound 5,900, history of both",
+      "url": "https://superpermutations.com/n/7"
+    },
+    {
+      "kind": "other",
+      "label": "Almanac W-0021: Andrei Teodorescu, 5,905 letters, announced 17 Aug 2026",
+      "url": "https://superpermutations.com/w/W-0021"
+    },
+    {
+      "kind": "other",
+      "label": "Teodorescu's announcement in the Superpermutators group, with independent checks in the replies",
+      "url": "https://groups.google.com/g/superpermutators/c/D5sKkV2jBuc"
+    },
+    {
+      "kind": "other",
+      "label": "Jakub Halfar, jhalfar/superpermutations (Apache-2.0), ties/7/7-5905-014.txt at commit 507371d: the replayed 5,905-letter word",
+      "url": "https://github.com/jhalfar/superpermutations/blob/507371d10375cd0906c3b0c0033f22a81136dd7b/ties/7/7-5905-014.txt"
+    },
+    {
+      "kind": "other",
+      "label": "Almanac bound b/63: S(7) ≥ 5,900, Jakub Halfar, announced 19 Nov 2026 (Lean, native_decide)",
+      "url": "https://superpermutations.com/b/63"
+    },
+    {
+      "kind": "other",
+      "label": "Almanac word list for n = 7 with SHA-256 hashes (W-0006 has the hash of data/baseline.json's word)",
+      "url": "https://superpermutations.com/api/words?n=7"
+    },
+    {
+      "kind": "other",
+      "label": "License for Almanac data",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-29"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-29"
+  },
+  "non_claims": [
+    "The paper baseline 5,913 is the classical recursive construction, rebuilt for this folder. The cited paper also reports 5,908, 5,907 and 5,906 for n = 7; those words are not in this folder.",
+    "The 5,905 artifact is not Teodorescu's own word: the Almanac's text download refused automated access. It is a tie of the same length from Halfar's Apache-2.0 repository, symbols renamed to 0-6.",
+    "A verified word certifies an upper bound on the shortest length only. It is not an optimality proof and it is not peer review.",
+    "The lower bound 5,900 is quoted from the Almanac. Its Lean proof relies on native_decide and was not rerun or checked here.",
+    "Holders, dates and Almanac hashes were read on 2026-12-29 through a web-fetch tool, not byte for byte. The Almanac keeps accepting words, so check it before claiming 5,904 as new.",
+    "W-0021 itself is not replayed here. That it is a valid word rests on the Almanac's listing and on the checks reported in the announcement thread; this folder only replays a different word of the same length."
+  ],
+  "verified_improvements": [],
+  "literature_records": [
+    {
+      "author": "Andrei Teodorescu",
+      "date": "2026-08-17",
+      "metric_value": 5905,
+      "summary": "Value first reached by Andrei Teodorescu (Almanac W-0021, announced 17 Aug 2026). The replayed file is not his word: it is a later tie by Jakub Halfar (class 7-5905-014, jhalfar/superpermutations, Apache-2.0, 9 Oct 2026), symbols renamed to 0-6.",
+      "source_url": "https://superpermutations.com/w/W-0021",
+      "artifact": "submissions/halfar_tie_5905.json",
+      "reported_by": {
+        "contributor": "Alexander Richard Towell",
+        "handle": "queelius",
+        "date": "2026-12-29"
+      }
+    }
+  ]
+}
