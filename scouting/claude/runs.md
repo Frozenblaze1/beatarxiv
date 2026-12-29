@@ -137,7 +137,7 @@ Access limits: hosts refused to the shell by this session's network settings (ev
 
 Left undone (stopped for cost, nothing else started): a second pass on the 192 leads (Kobon n = 39..48, the 604-point kissing configuration in dimension 11 and Cohn's coordinate file for dimensions 9..17, superpermutation n = 10, four q-ary cells, 18 permutation-array cells, 24 R(3,k) leads that need hours of checking each); five December arXiv papers found but not read (2612.27521, 2612.27463, 2612.29241, 2612.20554, 2612.29020); matching the remaining board families to ledger ids; raw re-reads of facts that came through fetch summaries.
 
-## Run 6 — 2026-12-29 01:40–05:40 UTC (board match, one arXiv sweep, five benchmarks built and merged)
+## Run 6 — 2026-12-29 01:40–05:25 UTC (board match, one arXiv sweep, five benchmarks built and merged)
 
 Asked for: on Dec 28 Alex asked for bounded problems for the board ("scour arxiv ... for bounded problems for onebetter.beatarxiv.org"). The main chat set the steps: match the ledger to today's board, sweep arXiv from Dec 20 on, vet to the usual bar, and turn the strongest picks into full benchmark PRs, one problem each, with a worker who did not write the verifier trying to cheat it first. At most two workers at a time. His Dec 20 words allow merging my own PRs once the tests pass.
 
@@ -154,7 +154,7 @@ Benchmarks built this run, each in its own branch, each audited by a second work
 
 Built or started but not opened:
 - no-three-in-line on the 75 by 75 grid: the formalizer found that a 150-point solution (the ceiling) was reported on Dec 24, so the problem is closed. Ledger record set to rejected. n = 81 and 83 are the open sizes below 85.
-- Taxicab(7): folder built on a local branch only. Two December reports (one self-described as unreviewed, one not read) may show that nothing below the known value exists, which would make the benchmark unbeatable; and the site's charts would show a 29-digit metric rounded. Ledger record set back to lead with both points in todo.
+- Taxicab(7): folder built on a local branch only (saved as held/taxicab-number-n7.patch, to apply on main with git am). Two December reports (one self-described as unreviewed, one not read) may show that nothing below the known value exists, which would make the benchmark unbeatable; and the site's charts would show a 29-digit metric rounded. Ledger record set back to lead with both points in todo.
 
 Main-session checks: separate code for both 26-label Turán patterns (all 142,506 five-multisets, exact P); separate code for the 11-landmark witness of the 19-dimensional hypercube (all 524,288 distance vectors distinct); the saved checkers re-run on the [[51,27,7]] quantum code and the R(4,15) >= 164 graph. The other sweep records rest on the worker's replays.
 
