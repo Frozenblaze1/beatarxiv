@@ -1,0 +1,31 @@
+{
+  "family": "topswops",
+  "title": "Topswops: longest game with n cards",
+  "definition": "A deck holds the cards 1, 2, ..., n in some order. One move: if the top card is k > 1, reverse the order of the top k cards. The game stops when card 1 is on top. Maximize the number of moves over all starting orders. The maximum is a(n) of OEIS A000375. A witness is a starting order, top card first; its value is the number of moves made before card 1 is on top.",
+  "params": [
+    {
+      "name": "n",
+      "description": "number of cards in the deck",
+      "minimum": 1
+    }
+  ],
+  "msc": [
+    "05A05",
+    "00A08",
+    "68R05"
+  ],
+  "xrefs": {
+    "oeis": "A000375"
+  },
+  "first_stated_in": {
+    "citation": "Martin Gardner, Mathematical Games, Scientific American, November 1974; reprinted as Chapter 6, \"Combinatorial Card Problems\", of Time Travel and Other Mathematical Bewilderments (Freeman, 1988).",
+    "year": 1974,
+    "url": "https://oeis.org/A000375",
+    "note": "As cited in OEIS A000375; Gardner's text was not opened. The contest page of Al Zimmermann's Programming Contests credits the game to John Conway in 1973.",
+    "reported_by": {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "date": "2026-12-29"
+    }
+  }
+}

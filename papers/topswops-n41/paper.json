@@ -1,0 +1,98 @@
+{
+  "id": "topswops-n41",
+  "problem": {
+    "family": "topswops",
+    "params": {
+      "n": 41
+    }
+  },
+  "title": "Topswops with 41 cards: a game longer than 1694 moves",
+  "authors": [
+    "Taiga Kubota",
+    "Al Zimmermann"
+  ],
+  "published_date": "2026-12-20",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Conway's card game topswops: if the top card is k, reverse the order of the top k cards; stop when card 1 is on top. With 41 cards the longest known game lasts 1694 moves (Taiga Kubota, Dec 2026; the 2011 contest ended at 1677). Find a starting order that lasts 1695 moves or more.",
+  "bound": {
+    "metric_name": "moves before card 1 is on top, 41 cards (lower bound on a(41))",
+    "direction": "maximize",
+    "paper_baseline": 1694,
+    "best_verified": 1694,
+    "next_target": 1695,
+    "baseline_label": "AZsPCs Topswops Final Report, improvements after the contest, n = 41: 1694, Taiga Kubota, 20 Dec 2026",
+    "target_description": "Give a starting order of the cards 1..41, top card first, whose game lasts at least 1695 moves, accepted by verify.py.",
+    "opposite_bound": 267914295,
+    "opposite_bound_label": "a(n) <= F(n+1) - 1 (Knuth, TAOCP 4 fasc. 2, problems 107-109), as quoted in arXiv:2103.08346; F(42) - 1 = 267,914,295",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"n\": 41, \"deck\": [c1, ..., c41]}: the cards from top to bottom, each of the integers 1..41 exactly once. metric_value is the number of reversals made before card 1 is on top. Resource cap: a deck whose game is not over after 1,000,000 reversals is rejected.",
+    "witness_example": "data/example_737.json"
+  },
+  "non_claims": [
+    "The 1694-move deck in the contest report carries no licence and is not copied here; only a SHA-256 of it is pinned. data/example_737.json is a much weaker deck (737 moves) found by a search written for this folder.",
+    "The record deck was read from the report through a web-fetch tool, not downloaded byte for byte. The reading replays to 1694 moves. Holder and date are as printed on 2026-12-29.",
+    "A verified deck certifies a lower bound on a(41) only. It is not an optimality proof or peer review. OEIS A000375 gives exact values only for n <= 21.",
+    "The upper bound 267,914,295 is Knuth's Fibonacci bound as quoted in arXiv:2103.08346, read through a fetch summary. Knuth's text was not opened and the bound was not re-derived.",
+    "The report keeps accepting improvements (another deck size moved on 28 Dec 2026), so read it again before claiming 1695 as new.",
+    "The verifier rejects a deck whose game is not over after 1,000,000 moves. Every game ends and the cap is about 590 times the record, but it is a resource cap and not a theorem."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-29"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-29"
+  },
+  "tags": [
+    "topswops",
+    "permutations",
+    "card-games",
+    "integer-sequences",
+    "recreational-mathematics"
+  ],
+  "source_attribution": {
+    "origin": "Al Zimmermann's Programming Contests, Topswops Final Report: n = 41 improvement after the contest by Taiga Kubota, 20 Dec 2026",
+    "license": "No upstream licence (hash-only pin); Apache-2.0 verifier",
+    "url": "https://azspcs.com/Contest/Cards/FinalReport"
+  },
+  "sources": [
+    {
+      "kind": "other",
+      "label": "Al Zimmermann's Programming Contests, Topswops Final Report: contest best 1677 (Rokicki), later 1694 (Kubota), decks printed",
+      "url": "https://azspcs.com/Contest/Cards/FinalReport"
+    },
+    {
+      "kind": "other",
+      "label": "Contest page: rules of the game, score = number of reversals, format of a solution",
+      "url": "https://azspcs.com/Contest/Cards"
+    },
+    {
+      "kind": "oeis",
+      "label": "OEIS A000375: definition and the exact values a(1..21), last a(21) = 282 (revision #98, 2026-11-29)",
+      "url": "https://oeis.org/A000375"
+    },
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2103.08346",
+      "label": "Kimura, Takahashi, Araki, Amano, Maximum Number of Steps of Topswops on 18 and 19 Cards: quotes the bounds F(n+1) - 1 and Omega(n^2)",
+      "url": "https://arxiv.org/abs/2103.08346"
+    },
+    {
+      "kind": "doi",
+      "doi": "10.1016/j.tcs.2010.08.011",
+      "label": "Morales and Sudborough, A quadratic lower bound for Topswops, Theor. Comput. Sci. 411 (2010) 3965-3970 (listed in OEIS; not opened)",
+      "url": "https://doi.org/10.1016/j.tcs.2010.08.011"
+    }
+  ],
+  "verified_improvements": []
+}

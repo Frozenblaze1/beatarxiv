@@ -1,0 +1,7 @@
+{
+  "description": "SHA-256 pins for the topswops benchmark with 41 cards: the baseline record (value 1694 and the hash of the deck printed in the AZsPCs final report, which carries no licence and is not copied) and a format-example deck of 737 moves built for this folder.",
+  "files": {
+    "data/baseline.json": "76681e55367a4f69e8a5ff746e85138a4bf0205927ab6b83990333ce940b7db7",
+    "data/example_737.json": "6d698f24c20f6995ad19caeb94285b5f4b2d90bd93a95ebb276d41991d5fd35c"
+  }
+}

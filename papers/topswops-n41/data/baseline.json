@@ -1,0 +1,36 @@
+{
+  "problem": "topswops with 41 cards (OEIS A000375, a(41)): the largest number of moves before card 1 is on top",
+  "value": 1694,
+  "holder": "Taiga Kubota",
+  "date": "2026-12-20",
+  "date_as_printed": "20 Dec 2026 09:28",
+  "witness_sha256": "7ed1c0b0ea09be4534769a7568c872ccb6348d655b067da7573c7fc14d254fe6",
+  "witness_sha256_definition": "verify.py canonical_sha256: SHA-256 of the ASCII text made of the 41 card numbers in decimal, top card first, separated by single commas, with no spaces and no line end",
+  "source": {
+    "name": "Al Zimmermann's Programming Contests, Topswops, Final Report",
+    "url": "https://azspcs.com/Contest/Cards/FinalReport",
+    "location": "row n = 41 of the best improvements received after the contest ended; the deck is printed with that row",
+    "raw_format": "comma-separated card values, top card first",
+    "license": "none stated"
+  },
+  "contest_best_quoted_by_report": {
+    "value": 1677,
+    "holder": "Tomas Rokicki",
+    "date_as_printed": "12 Feb 2011 06:42"
+  },
+  "oeis": {
+    "entry": "A000375",
+    "revision": "#98 of 2026-11-29",
+    "note": "exact values are listed for n <= 21 only (a(21) = 282); the entry gives no value or bound for n = 41"
+  },
+  "upper_bound_quoted": {
+    "value": 267914295,
+    "statement": "a(n) <= F(n+1) - 1, with Fibonacci numbers F(1) = F(2) = 1, so a(41) <= F(42) - 1",
+    "attributed_to": "D. E. Knuth, The Art of Computer Programming, Volume 4, Fascicle 2 (2005), problems 107-109",
+    "read_in": "Kimura, Takahashi, Araki and Amano, arXiv:2103.08346, introduction",
+    "url": "https://arxiv.org/abs/2103.08346",
+    "note": "quoted, not re-derived; Knuth's text was not opened. The indexing F(1) = F(2) = 1 is the one for which the bound equals the proved values 0, 1, 2, 4, 7 for n = 1..5."
+  },
+  "pinned_as": "hash only: the report shows no licence for contest submissions, so the 1694-move deck is not copied into this repository",
+  "replayed": "2026-12-20: the deck was transcribed from the report through a web-fetch tool (a reading of the page, not a byte-exact download) and replayed to 1694 moves by a separate checker. 2026-12-29: the report was read again; it still listed 1694 by Taiga Kubota for n = 41, and all 41 cards of the printed deck agreed with the transcription. The deck was then accepted by verify.py --check-baseline: 1694 moves, hash as pinned."
+}
