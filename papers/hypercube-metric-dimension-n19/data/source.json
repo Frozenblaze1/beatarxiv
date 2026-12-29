@@ -1,0 +1,50 @@
+{
+  "problem": "metric dimension beta(Q_19) of the 19-dimensional hypercube (OEIS A303735, n = 19): the least number of landmarks that resolve Q_19",
+  "value": 11,
+  "witness": "data/baseline.json",
+  "certificate": {
+    "author": "Shmulik Cohen",
+    "repository": "https://github.com/shmulc8/crack-the-test",
+    "commit": "b4622a4c09ff7ab39f72455aa05e9593c1e240a6",
+    "commit_date": "2026-12-22",
+    "path": "experiments/paired-rows/seeds/beta_Q19_le_11.txt",
+    "first_committed": "2026-12-13, commit 5f970dd5896197afcd83887b617d74839837d5fb",
+    "file_sha256": "eb461e88aa7d6d5aa973b939bce549b27e2d7c3d4278a44a6967acb1af1f8adb",
+    "file_format": "11 lines of 19 characters + and -, each line ended by one line feed (220 bytes)",
+    "conversion": "+ became 0 and - became 1, as the repository's matrices/README.md reads the signs ('A landmark with bit 0 for + and bit 1 for -'); the order of the lines and of the characters is unchanged. verify.py --self-test converts data/baseline.json back and compares the SHA-256.",
+    "license": "MIT, Copyright (c) 2026 Shmulik Cohen; the notice is reproduced in README.md"
+  },
+  "paper": {
+    "title": "Entropy Bounds and Exact Values for the Metric Dimension of Hypercubes",
+    "author": "Shmulik Cohen",
+    "arxiv_id": "2612.39091",
+    "listed": "2026-12-22",
+    "statement": "Section 7, 'Conclusions and open problems', paragraph 'Can ten landmarks resolve Q_19?': column deletion gives beta(Q_19) >= beta(Q_18) = 10, and beta(Q_19) <= 11 'as in Hertz', with a citation of Table 2 of Hertz 2020. The repository's README says that dimension 19 remains open, with 10 <= beta(Q_19) <= 11.",
+    "read": "2026-12-29, as LaTeX source: paper/main.tex in the repository at the commit above, which is byte-identical to main.tex inside paper/arxiv.tar.gz there. Nothing from the repository was run.",
+    "not_opened": "the arXiv pages of 2612.39091 (the fetch service was rate-limited on 2026-12-29). The identifier is as linked from OEIS A303735; the listing date is as shown by a third-party index of arXiv.",
+    "ai_tools": "The paper declares the use of AI tools for search programs, computational experiments, checking arguments, revising the manuscript, derivations and literature searches; its author takes responsibility for the arguments, computations and references."
+  },
+  "credit_for_the_value_11": {
+    "summary": "The upper bound 11 for n = 19 is older than the paper above, which credits Table 2 of Hertz.",
+    "hertz": "A. Hertz, An IP-based swapping algorithm for the metric dimension and minimal doubly resolving set problems in hypercubes, Optimization Letters 14 (2020), 355-367, doi:10.1007/s11590-017-1184-z; preprint Les Cahiers du GERAD G-2017-17 (March 2017)",
+    "table": "Table 2, 'Upper bounds on beta_n for hypercubes of dimension n = 18, ..., 28', row n = 19: 11 in the column 'greedy [11]' and 11 in the column 'our algorithm'",
+    "reference_11_of_hertz": "N. Nikolić, M. Čangalović and I. Grujičić, Symmetry properties of resolving sets and metric bases in hypercubes, Optimization Letters 11 (2017), 1057-1067, doi:10.1007/s11590-014-0790-2 (Hertz lists it with the year 2014)",
+    "read": "2026-12-29: Hertz's tables in the author's copy of the preprint (https://www.gerad.ca/~alainh/Hypercubes.pdf, dated 13 March 2017) through a web-fetch tool, which is a reading of the document and not a byte-exact download. The journal page showed only the abstract.",
+    "not_opened": "the paper of Nikolić, Čangalović and Grujičić. None of the sources opened gives the landmark sets of Hertz or of Nikolić et al. for n = 19, so neither is pinned here."
+  },
+  "lower_bound_quoted": {
+    "value": 10,
+    "statement": "beta(Q_19) >= beta(Q_18) = 10",
+    "monotonicity": "deleting one coordinate from every landmark of a resolving set of Q_n leaves a resolving set of Q_(n-1), so beta(Q_(n-1)) <= beta(Q_n)",
+    "beta_q18": "Theorem 1.1 of arXiv:2612.39091: beta(Q_16) = beta(Q_17) = beta(Q_18) = 10. The lower bound is the exclusion of nine landmarks in Q_16 by exhaustive computer searches in Rust. By the paper's Appendix E, 'Scope of verification', Lean checks reductions and explicit witnesses, and the enumeration and the exhaustive searches 'remain external to Lean'.",
+    "status": "quoted, not replayed here; an arXiv preprint, not peer reviewed"
+  },
+  "oeis": {
+    "entry": "A303735",
+    "revision": "#94 of 2026-12-26",
+    "data": "1, 2, 3, 4, 4, 5, 6, 6, 7, 7, 8, 8, 8, 9, 9, 10, 10, 10 for n = 1, ..., 18",
+    "note": "a(16)-a(18) from Shmulik Cohen, Dec 22 2026; keywords hard, more; no term for n = 19",
+    "read": "2026-12-29, raw from the OEIS data repository"
+  },
+  "replayed": "2026-12-29: the published file was cloned at the commit above, its SHA-256 matched, and the converted list was accepted by verify.py (11 landmarks, 524,288 different lists of distances). Separate scratch code agreed: a direct enumeration with bit counts, and the test that no non-zero vector with entries -1, 0, 1 lies in the kernel of the 11 x 19 sign matrix."
+}

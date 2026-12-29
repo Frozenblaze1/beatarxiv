@@ -1,0 +1,30 @@
+{
+  "family": "hypercube-metric-dimension",
+  "title": "Metric dimension of the n-dimensional hypercube beta(Q_n)",
+  "definition": "The vertices of the hypercube Q_n are the strings of n bits, and the distance between two strings is the number of positions in which they differ (Hamming distance). A set of vertices, called landmarks, resolves Q_n when no two different vertices have the same distances to all the landmarks. The metric dimension beta(Q_n) is the least number of landmarks in a resolving set; it is a(n) of OEIS A303735. It is also the least number of guesses, all fixed in advance, that identify a hidden string of n bits when each guess is answered by its number of mismatches. A witness is a resolving set; its value is the number of landmarks, and smaller is better.",
+  "params": [
+    {
+      "name": "n",
+      "description": "dimension of the hypercube Q_n (length of the bit strings)",
+      "minimum": 1
+    }
+  ],
+  "msc": [
+    "05C12",
+    "05C69"
+  ],
+  "xrefs": {
+    "oeis": "A303735"
+  },
+  "first_stated_in": {
+    "citation": "P. J. Slater, Leaves of trees, Congressus Numerantium 14 (1975), 549-559; F. Harary and R. A. Melter, On the metric dimension of a graph, Ars Combinatoria 2 (1976), 191-195.",
+    "year": 1975,
+    "url": "https://oeis.org/A303735",
+    "note": "Resolving sets of general graphs, as credited in arXiv:2612.39091 and by Cáceres et al. (SIAM J. Discrete Math. 21, 2007); OEIS A303735 lists Harary and Melter. Neither paper was opened. Per Cáceres et al., hypercubes were studied earlier as a coin weighing problem (1963).",
+    "reported_by": {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "date": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "description": "SHA-256 pins for the metric dimension of Q_19: the 11-landmark baseline (Shmulik Cohen's certificate from github.com/shmulc8/crack-the-test, MIT, written with 0 for + and 1 for -) and the record of its sources.",
+  "files": {
+    "data/baseline.json": "cfd5bcfde4b509f9141002924b8758b07bc0c253fba1238c56bbb6e597ebe51d",
+    "data/source.json": "3669d42fea227700c91e8afd6986277722562f4503ab3095a8913172966d1c7c"
+  }
+}

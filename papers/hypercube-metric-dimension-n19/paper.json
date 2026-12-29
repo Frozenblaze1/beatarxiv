@@ -1,0 +1,115 @@
+{
+  "id": "hypercube-metric-dimension-n19",
+  "problem": {
+    "family": "hypercube-metric-dimension",
+    "params": {
+      "n": 19
+    }
+  },
+  "arxiv_id": "2612.39091",
+  "arxiv_url": "https://arxiv.org/abs/2612.39091",
+  "title": "Entropy Bounds and Exact Values for the Metric Dimension of Hypercubes",
+  "authors": [
+    "Shmulik Cohen"
+  ],
+  "published_date": "2026-12-22",
+  "category": "cs.IT",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "How few guesses, all fixed in advance, identify a hidden 19-bit string from the number of mismatches of each guess? This is the metric dimension of the hypercube Q_19, the first open term of OEIS A303735. 11 landmarks are an old result (Hertz 2020, Table 2); at least 10 are needed (Cohen, Dec 2026, computer search). The gap is one step: 10 landmarks that tell all 524,288 strings apart would settle the value at 10 and close the benchmark. It may also be 11.",
+  "bound": {
+    "metric_name": "number of landmarks resolving Q_19 (upper bound on beta(Q_19))",
+    "direction": "minimize",
+    "paper_baseline": 11,
+    "best_verified": 11,
+    "next_target": 10,
+    "baseline_label": "arXiv:2612.39091, Section 7: 10 <= beta(Q_19) <= 11, the upper bound 11 as in Hertz 2020, Table 2; certificate from Cohen's repository",
+    "target_description": "Give at most 10 different strings of 19 bits such that all 2^19 strings have different lists of Hamming distances to them, accepted by verify.py.",
+    "opposite_bound": 10,
+    "opposite_bound_label": "beta(Q_19) >= beta(Q_18) = 10 by deleting a coordinate; arXiv:2612.39091 Thm 1.1, whose lower bound is an exhaustive Rust search in Q_16 not checked in Lean",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"n\": 19, \"landmarks\": [s1, ..., sq]}: 1 to 19 different strings of exactly 19 characters, each 0 or 1. All 2^19 strings of 19 bits must have different lists of Hamming distances to s1, ..., sq. metric_value is q, the number of landmarks.",
+    "witness_example": "data/baseline.json"
+  },
+  "non_claims": [
+    "A verified list proves an upper bound on beta(Q_19) only. It is not an optimality proof and not peer review. The source is an arXiv preprint whose author declares the use of AI tools.",
+    "The lower bound 10 is quoted, not replayed: beta(Q_19) >= beta(Q_18) = 10, and beta(Q_18) >= 10 rests on the paper's exhaustive Rust search excluding nine landmarks in Q_16. Lean checks the reductions, not that search.",
+    "If the true value is 11, the target 10 cannot be met. Ten accepted landmarks would settle beta(Q_19) = 10 only together with the quoted lower bound.",
+    "The value 11 is older than the cited paper, which credits Hertz 2020, Table 2. That table lists 11 for a greedy method of Nikolić, Čangalović and Grujičić and for Hertz's own algorithm.",
+    "Hertz's tables were read in the author's 2017 preprint through a web-fetch tool, not byte for byte. The paper of Nikolić et al. was not opened. Their landmark sets are not in this folder.",
+    "The pinned certificate is Cohen's file (MIT), with + written as 0 and - as 1. It was cloned on 2026-12-29 at commit b4622a4; nothing from the repository was run.",
+    "The paper was read as LaTeX source in that repository. The arXiv pages could not be opened on 2026-12-29; the identifier is as linked from OEIS A303735, the date as shown by a third-party index.",
+    "Lists of more than 19 landmarks are rejected by a format cap although such a list can resolve Q_19 (19 landmarks always suffice). A list with two equal landmarks is rejected.",
+    "No claim that 11 is still the best public value after 2026-12-29: OEIS A303735 (revision #94) has no term for n = 19 and web searches that day showed nothing smaller. The repo's scout tools were not run."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-29"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-29"
+  },
+  "tags": [
+    "metric-dimension",
+    "hypercube",
+    "resolving-sets",
+    "coin-weighing",
+    "mastermind",
+    "integer-sequences"
+  ],
+  "source_attribution": {
+    "origin": "Shmulik Cohen, arXiv:2612.39091 and repository shmulc8/crack-the-test (certificate beta_Q19_le_11.txt); the value 11 is credited there to Hertz 2020",
+    "license": "MIT (upstream certificate); Apache-2.0 verifier",
+    "url": "https://github.com/shmulc8/crack-the-test"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2612.39091",
+      "label": "Cohen, Entropy Bounds and Exact Values for the Metric Dimension of Hypercubes: Theorem 1.1 and Section 7 (10 <= beta(Q_19) <= 11)",
+      "url": "https://arxiv.org/abs/2612.39091"
+    },
+    {
+      "kind": "other",
+      "label": "Cohen's repository (MIT) at commit b4622a4: the 11-landmark certificate beta_Q19_le_11.txt",
+      "url": "https://github.com/shmulc8/crack-the-test/blob/b4622a4c09ff7ab39f72455aa05e9593c1e240a6/experiments/paired-rows/seeds/beta_Q19_le_11.txt"
+    },
+    {
+      "kind": "oeis",
+      "label": "OEIS A303735: beta(Q_n) for n = 1..18, last term a(18) = 10 (revision #94, 2026-12-26); no term for n = 19",
+      "url": "https://oeis.org/A303735"
+    },
+    {
+      "kind": "doi",
+      "doi": "10.1007/s11590-017-1184-z",
+      "label": "Hertz, An IP-based swapping algorithm for the metric dimension ... in hypercubes, Optim. Lett. 14 (2020) 355-367: Table 2, n = 19: 11",
+      "url": "https://doi.org/10.1007/s11590-017-1184-z"
+    },
+    {
+      "kind": "preprint",
+      "label": "Hertz, author's copy of the preprint (13 March 2017; issued as Les Cahiers du GERAD G-2017-17): Tables 1 and 2 were read here",
+      "url": "https://www.gerad.ca/~alainh/Hypercubes.pdf"
+    },
+    {
+      "kind": "doi",
+      "doi": "10.1007/s11590-014-0790-2",
+      "label": "Nikolić, Čangalović, Grujičić, Symmetry properties of resolving sets and metric bases in hypercubes, Optim. Lett. 11 (2017) (not opened)",
+      "url": "https://doi.org/10.1007/s11590-014-0790-2"
+    },
+    {
+      "kind": "doi",
+      "doi": "10.1137/050641867",
+      "label": "Cáceres et al., On the metric dimension of Cartesian products of graphs, SIAM J. Discrete Math. 21 (2007) 423-441: history, coin weighing",
+      "url": "https://doi.org/10.1137/050641867"
+    }
+  ],
+  "verified_improvements": []
+}
