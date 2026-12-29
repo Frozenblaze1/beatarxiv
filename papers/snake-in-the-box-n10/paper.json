@@ -25,7 +25,7 @@
   "category": "cs.DM",
   "status": "open",
   "difficulty": "stretch",
-  "summary": "Find a snake (induced path) with more than 379 edges in the 10-dimensional hypercube. arXiv:2607.15270 (Table 1) reports 379, up from 376 (Ace, 2025); the maximum is known only up to dimension 8. A witness lists the bit flipped at each step, and the verifier checks exactly that no corner repeats and that no two non-consecutive corners are adjacent.",
+  "summary": "Find a snake (induced path) with more than 379 edges in the 10-dimensional hypercube. arXiv:2607.15270 (Table 1) reports 379, up from 376 (Ace, 2025); the maximum is known only up to dimension 8, and a Lean proof in a public registry (December 2026) caps it at 488 for dimension 10. A witness lists the bit flipped at each step, and the verifier checks exactly that no corner repeats and that no two non-consecutive corners are adjacent.",
   "bound": {
     "metric_name": "length (edges) of a snake in the 10-dimensional hypercube",
     "direction": "maximize",
@@ -34,8 +34,8 @@
     "next_target": 380,
     "baseline_label": "arXiv:2607.15270v3 Table 1, row n = 10: snake of length 379 (previous record 376, Ace 2025)",
     "target_description": "Exhibit a snake (induced path) with at least 380 edges in the 10-dimensional hypercube, as a list of bit flips accepted by verify.py.",
-    "opposite_bound": 511,
-    "opposite_bound_label": "arXiv:2607.15270v3 Eq. (7) with one component: at most 2^9 = 512 corners, so at most 511 edges"
+    "opposite_bound": 488,
+    "opposite_bound_label": "s(10) <= 488: Lean proof by Wenlan Wei (weiwenlan), Leaps in Bounds registry, 25 Dec 2026, checked by the registry's CI; read, not replayed here. Was 511"
   },
   "verification": {
     "kind": "executable-verifier",
@@ -47,9 +47,12 @@
   "non_claims": [
     "The published length-379 snake is not copied here: the authors' record_snakes.csv has no licence, so one of its n = 10 rows is pinned by SHA-256 only. The example witness is a shorter snake made for this folder and is not a record.",
     "The value 379 was read from a stored copy of the arXiv HTML of v3 (Table 1) on 2026-12-17; whether a later arXiv version exists could not be checked that day. minortriad.com/snake also showed 379 for dimension 10 that day.",
-    "379 is the best published length found, not a proven maximum: the optimum is known only up to dimension 8. The bound 511 follows from Huang's sensitivity theorem (the paper's Eq. (7)); sharper published upper bounds were not looked up.",
+    "379 is the best published length found, not a proven maximum: the optimum is known only up to dimension 8. The paper's Eq. (7), from Huang's sensitivity theorem, gives only the upper bound 511.",
     "Only open paths count. An induced cycle (a coil) is a different problem with its own records and is rejected here, because its last step returns to the start.",
-    "A verified witness certifies a lower bound only and is not peer review. Starting at corner 0 loses nothing: flipping a fixed set of bits moves any corner to corner 0 and keeps snakes snakes."
+    "A verified witness certifies a lower bound only and is not peer review. Starting at corner 0 loses nothing: flipping a fixed set of bits moves any corner to corner 0 and keeps snakes snakes.",
+    "The upper bound 488 is not from the paper. It is a Lean proof submitted by Wenlan Wei (GitHub weiwenlan) to the Leaps in Bounds registry on 25 Dec 2026, found and written by an AI agent by its own note. It is not peer reviewed.",
+    "That proof was not run (no Lean at hand). Read on 2026-12-29: the registry's statement file (every induced path in Q_10 has at most 488 edges) and the 7 proof modules, which hold no sorry, native_decide or new axiom.",
+    "The registry's verified.yml records its own kernel check of that certificate on 2026-12-25; the page of that run could not be opened. The registry also holds a Lean proof of 495, after K. Hashimoto's Zenodo preprint (not opened)."
   ],
   "scouted_by": {
     "contributor": "Alexander Richard Towell",
@@ -94,6 +97,11 @@
       "kind": "oeis",
       "label": "OEIS A099155: maximum length of a snake in the n-cube, listed through n = 8 (98)",
       "url": "https://oeis.org/A099155"
+    },
+    {
+      "kind": "other",
+      "label": "Leaps in Bounds registry (MIT), certificate snake-in-the-box-10-upper-488 by Wenlan Wei (25 Dec 2026): Lean theorem SnakeEdgeLP.snake_10_upper. Read at fbe2d4d",
+      "url": "https://github.com/daniel-munro/leaps-in-bounds/blob/e11df8f2ee958b3b76b7932c5abaf5956f7d8a1d/certificates/snake-in-the-box/snake-in-the-box-10-upper-488.yml"
     }
   ],
   "verified_improvements": []
