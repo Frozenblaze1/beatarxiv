@@ -1,0 +1,201 @@
+{
+  "id": "ramsey-s4-t15",
+  "problem": {
+    "family": "ramsey",
+    "params": {
+      "s": 4,
+      "t": 15
+    }
+  },
+  "arxiv_id": "2603.09172",
+  "arxiv_url": "https://arxiv.org/abs/2603.09172",
+  "title": "Reinforced Generation of Combinatorial Structures: Ramsey Numbers",
+  "authors": [
+    "Ansh Nagda",
+    "Prabhakar Raghavan",
+    "Abhradeep Thakurta"
+  ],
+  "published_date": "2026-03-10",
+  "category": "math.CO",
+  "status": "beaten",
+  "difficulty": "frontier",
+  "summary": "Raise the lower bound on the Ramsey number R(4, 15). Nagda, Raghavan and Thakurta gave 159 in March 2026. Public graphs since then give 163 (Google Research, October 2026), 164 (Kanthan, Basios, Lavender and Ledbetter, 13 December), 165 (J. A. Liu, 19 December) and 190 (P. Vachharajani, 27 December 2026: 189 vertices, replayed here, no outside review yet). A witness is a simple graph on n >= 190 vertices with no 4-clique and no independent set of size 15. The upper bound is 364.",
+  "bound": {
+    "metric_name": "R(4, 15) lower bound",
+    "direction": "maximize",
+    "paper_baseline": 159,
+    "best_verified": 190,
+    "next_target": 191,
+    "baseline_label": "Nagda, Raghavan, Thakurta (arXiv:2603.09172v5, Table 1, row r = 4, column s = 15): R(4, 15) >= 159 (158-vertex witness)",
+    "target_description": "Exhibit an explicit simple graph on n >= 190 vertices containing no K_4 and no independent set of size 15, certifying R(4, 15) >= n + 1 >= 191.",
+    "opposite_bound": 364,
+    "opposite_bound_label": "Radziszowski, Small Ramsey Numbers (DS1 rev. 18, 24 Apr 2026), Table Ib (Angeltveit and McKay): R(4, 15) <= 364"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"s\": 4, \"t\": 15, \"n\": <int>, \"edges\": [[u, v], ...]} with exactly these four keys: a simple graph on vertices 0..n-1 (n <= 363), each edge listed once, no 4-clique, no independent 15-set. metric_value is n + 1. Work budget: a check needing over 50,000,000 search units is REJECTED even if valid; near 190 vertices only labels showing a block-shift automorphism pass (README.md).",
+    "witness_example": "data/nagda_raghavan_thakurta_r415_n158.json"
+  },
+  "non_claims": [
+    "verify.py checks constructive lower-bound witnesses only. A verified finite graph is not journal peer review, and R(4, 15) is not known exactly: 190 <= R(4, 15) <= 364.",
+    "The 189-vertex record graph was published on 27 Dec 2026 and, by its repository's README, has had no outside review. It was checked here on 2026-12-29 by verify.py and by the same search with no shift kept (382,542,117 units, about 110 s).",
+    "The searches share a budget of 50,000,000 work units. The 189-vertex record graph needs 26,755,839 with its block symmetry; the 162-, 163- and 164-vertex graphs need about 16 million each. The cap never accepts a graph.",
+    "The cap rejects some valid graphs: a graph on about 190 vertices whose labels show no block-shift automorphism needs hundreds of millions of units. Such a witness needs a maintainer fix to the verifier, not a weaker check.",
+    "Symmetry is never taken from the witness on trust. verify.py tests the block shifts of the given labels itself and uses only those it has checked to be automorphisms of the graph.",
+    "Graphs on more than 363 vertices are rejected. Given the cited upper bound R(4, 15) <= 364 no such graph is a witness. The bound 364 (Angeltveit and McKay, DS1 rev. 18 Table Ib; Table Ia still prints 417) is quoted, not re-derived.",
+    "The 158-vertex baseline is the file 'R(4, 15) >= 159.txt' that the google-research repository held from 12 Feb to 22 Oct 2026 (UTC; git blob c77edb5), read from the repository history. The paper's Table 1 gives only the bound 159.",
+    "The google-research README releases datasets under CC BY 4.0 and source files under Apache-2.0; its LICENSE file is Apache-2.0. It does not say which covers the matrix files. Both allow copying with credit.",
+    "The 163 record is credited to Google Research: no paper or file says who found the graph (the commit's author field reads Chirag Pabbaraju). The 163, 165 and 190 records carry the UTC date of the commit that first shows the graph.",
+    "Priority is not judged. By their own accounts the 164 graph was found on 11 Dec and posted on 13 Dec 2026 (the date of its registry certificate), and the 165 graph was found on 13 Dec; its first commit is dated 19 Dec.",
+    "Read on 2026-12-29 as git clones, with nothing run from them: google-research (b58316b), Leaps in Bounds (ef7439a), and the repositories of Kanthan et al. (aa515bb), J. A. Liu (0e5eb44) and P. Vachharajani (d1e2456).",
+    "Read on 2026-12-29 through a web-fetch tool: DS1 rev. 18 (author's copy), the ramseygraphs.org page for R(4, 15), and stored copies of the arXiv abstract (2026-10-08) and HTML (2026-11-26) pages of arXiv:2603.09172.",
+    "arXiv:2612.34717 could not be opened; it was read as LaTeX source in its authors' repository and in a third-party index. The Zenodo records named by two of the repositories were not opened.",
+    "No claim that 190 is the best value anywhere: the five repositories, ramseygraphs.org and web searches on 2026-12-29 show nothing higher, but recent arXiv listings could not be opened and the repository's scout tools could not run."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-29"
+  },
+  "tags": [
+    "ramsey-numbers",
+    "ramsey-theory",
+    "extremal-graph-theory",
+    "cliques",
+    "independent-sets",
+    "llm-guided-search"
+  ],
+  "source_attribution": {
+    "origin": "A. Nagda, P. Raghavan, A. Thakurta (arXiv:2603.09172v5, Apr 2026), Table 1; 158-vertex witness from the google-research repository (commit 62d471c)",
+    "license": "Witnesses CC-BY-4.0 or Apache-2.0 (README); verifier Apache-2.0",
+    "url": "https://arxiv.org/abs/2603.09172"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "label": "Nagda, Raghavan, Thakurta, Reinforced Generation of Combinatorial Structures: Ramsey Numbers (arXiv:2603.09172v5; Table 1: R(4,15) >= 159)",
+      "url": "https://arxiv.org/abs/2603.09172",
+      "arxiv_id": "2603.09172"
+    },
+    {
+      "kind": "other",
+      "label": "google-research repository, ramsey_number_bounds/improved_bounds: file 'R(4, 15) >= 159.txt' as first added (commit 62d471c, 12 Feb 2026)",
+      "url": "https://github.com/google-research/google-research/tree/62d471c0e73cbb808f5bd0341e1d5aa3a5a41ea0/ramsey_number_bounds/improved_bounds"
+    },
+    {
+      "kind": "other",
+      "label": "Same repository at commit 0d94f8c (22 Oct 2026 UTC): file 'R(4, 15) >= 163.txt' replaces the 159 file; no paper describes it",
+      "url": "https://github.com/google-research/google-research/tree/0d94f8c4d92678ce5f7a0eacae725f79174cfb03/ramsey_number_bounds/improved_bounds"
+    },
+    {
+      "kind": "journal",
+      "label": "S. Radziszowski, Small Ramsey Numbers, Electron. J. Combin. DS1, rev. 18 (24 Apr 2026): Table Ia R(4,15) >= 159 [NaRT], <= 417 [Spe4]; Table Ib R(4,15) <= 364",
+      "url": "https://www.cs.rit.edu/~spr/ElJC/ejcram18.pdf",
+      "doi": "10.37236/21"
+    },
+    {
+      "kind": "other",
+      "label": "Leaps in Bounds registry (MIT), certificate ramsey-4-15-lower-164 (submitted by mike-turintech, 13 Dec 2026), at the commit that added it",
+      "url": "https://github.com/daniel-munro/leaps-in-bounds/blob/dd537daa19da80a94a0e3ee7e8b9321bdba5519f/certificates/ramsey/ramsey-4-15-lower-164.yml"
+    },
+    {
+      "kind": "other",
+      "label": "Leaps in Bounds literature table at ef7439a: ramsey-4-15 upper bound 364 (Angeltveit and McKay, via DS1), lower bounds 158, 159, 163",
+      "url": "https://github.com/daniel-munro/leaps-in-bounds/blob/ef7439afce8cf73d070e6bfe2a234f56e1e12de5/literature/bounds/ramsey.csv"
+    },
+    {
+      "kind": "arxiv",
+      "label": "Kanthan, Basios, Lavender, Ledbetter, Lower bounds for four classical Ramsey numbers (manuscript dated 19 Dec 2026): R(4,15) >= 164",
+      "url": "https://arxiv.org/abs/2612.34717",
+      "arxiv_id": "2612.34717"
+    },
+    {
+      "kind": "other",
+      "label": "Repository of Kanthan et al. (graphs and papers CC BY 4.0, code Apache-2.0): graph/r4-15.g6, identical to the registry file; paper source",
+      "url": "https://github.com/turintech/ramsey-r5-10/tree/aa515bb4535ba422eeb4827fa15e80598edb6ae5"
+    },
+    {
+      "kind": "other",
+      "label": "J. A. Liu, ramsey_records (Apache-2.0): graphs/K4_K15_n164.g6 and its record page, at the commit that added them (19 Dec 2026)",
+      "url": "https://github.com/jamesal1/ramsey_records/blob/5b1f75f7a19d85b54b50cf29472123e931fbcd10/records/K4_K15_n164.md"
+    },
+    {
+      "kind": "other",
+      "label": "P. Vachharajani, ramsey-lower-bounds (Apache-2.0): graphs/R4_15_n189.g6 at its first commit (27 Dec 2026); README and note read at d1e2456",
+      "url": "https://github.com/pj-mathematician/ramsey-lower-bounds/tree/37029d79cd80672cf50f9b038f9a8815e2df1dbc"
+    },
+    {
+      "kind": "zenodo",
+      "label": "Zenodo DOI given in that repository's README for the same dataset (version 1.0.1); the record itself was not opened",
+      "url": "https://doi.org/10.5281/zenodo.25695017",
+      "doi": "10.5281/zenodo.25695017"
+    },
+    {
+      "kind": "other",
+      "label": "Ramsey Graph Repository, cell R(4,15): lists the 162-, 163- and 189-vertex graphs; on 2026-12-29 the 189-vertex one was marked not checked",
+      "url": "https://www.ramseygraphs.org/cell/4/15"
+    }
+  ],
+  "verified_improvements": [],
+  "literature_records": [
+    {
+      "author": "Google Research (ramsey_number_bounds repository)",
+      "date": "2026-10-22",
+      "metric_value": 163,
+      "summary": "A 162-vertex graph (3,809 edges) with no 4-clique and no independent 15-set: R(4, 15) >= 163. File 'R(4, 15) >= 163.txt', commit 0d94f8c (commit author Chirag Pabbaraju); no paper describes it. Witness CC BY 4.0 or Apache-2.0, converted from the 0/1 matrix.",
+      "source_url": "https://github.com/google-research/google-research/tree/0d94f8c4d92678ce5f7a0eacae725f79174cfb03/ramsey_number_bounds/improved_bounds",
+      "artifact": "submissions/google_research_163.json",
+      "reported_by": {
+        "contributor": "Alexander Richard Towell",
+        "handle": "queelius",
+        "date": "2026-12-29"
+      }
+    },
+    {
+      "author": "Leslie Kanthan, Mike Basios, Greg Lavender, Carl Ledbetter",
+      "date": "2026-12-13",
+      "metric_value": 164,
+      "summary": "A 163-vertex graph (3,856 edges) with no 4-clique and no independent 15-set, proving R(4, 15) >= 164. Found 11 Dec 2026 by the authors' account, posted to Leaps in Bounds on 13 Dec; also in arXiv:2612.34717. Witness CC BY 4.0, converted from graph6.",
+      "source_url": "https://github.com/daniel-munro/leaps-in-bounds/blob/dd537daa19da80a94a0e3ee7e8b9321bdba5519f/certificates/ramsey/ramsey-4-15-lower-164.yml",
+      "artifact": "submissions/kanthan_et_al_164.json",
+      "reported_by": {
+        "contributor": "Alexander Richard Towell",
+        "handle": "queelius",
+        "date": "2026-12-29"
+      }
+    },
+    {
+      "author": "James A. Liu",
+      "date": "2026-12-19",
+      "metric_value": 165,
+      "summary": "A 164-vertex graph (3,899 edges) with no 4-clique and no independent 15-set, proving R(4, 15) >= 165. Found 13 Dec 2026 by tabu search, by the repository's account; first commit 19 Dec. Witness Apache-2.0, converted from graph6.",
+      "source_url": "https://github.com/jamesal1/ramsey_records/blob/5b1f75f7a19d85b54b50cf29472123e931fbcd10/records/K4_K15_n164.md",
+      "artifact": "submissions/liu_165.json",
+      "reported_by": {
+        "contributor": "Alexander Richard Towell",
+        "handle": "queelius",
+        "date": "2026-12-29"
+      }
+    },
+    {
+      "author": "Poojan Vachharajani",
+      "date": "2026-12-27",
+      "metric_value": 190,
+      "summary": "A 189-vertex, 52-regular graph (4,914 edges; nine ordered blocks of 21 labels) with no 4-clique and no independent 15-set, proving R(4, 15) >= 190. No outside review yet, by its README. Witness Apache-2.0, converted from graph6.",
+      "source_url": "https://github.com/pj-mathematician/ramsey-lower-bounds/blob/37029d79cd80672cf50f9b038f9a8815e2df1dbc/graphs/R4_15_n189.g6",
+      "artifact": "submissions/vachharajani_190.json",
+      "reported_by": {
+        "contributor": "Alexander Richard Towell",
+        "handle": "queelius",
+        "date": "2026-12-29"
+      }
+    }
+  ]
+}
