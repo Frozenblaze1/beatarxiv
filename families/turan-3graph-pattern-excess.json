@@ -20,10 +20,10 @@
     "05D05"
   ],
   "first_stated_in": {
-    "citation": "Matthew Teschke, A 26-label counterexample and improved lower bounds for the Turán densities of 3-graph cliques, preprint, December 2026, paragraph Finite patterns, Theorem 2 and Open questions.",
+    "citation": "Matthew Teschke, A 26-label counterexample and improved lower bounds for the Turán densities of 3-graph cliques, preprint hexagon:2612.09762v1, 28 December 2026, paragraph Finite patterns, Theorem 2 and Open questions.",
     "year": 2026,
     "url": "https://github.com/Tchotchke/math-companions/tree/dbeb628d3c8979df5bb7ccdcd9040b05e7b874b0a9156194eca598a996ee19b1/turan-3graph-cliques",
-    "note": "Defines these patterns and asks whether a weighted counterexample needs 26 labels. The conjecture is Turán's. Ma and Zhao (arXiv:2612.29241) disproved it for every k ≥ 5.",
+    "note": "Defines these patterns and asks whether a weighted counterexample needs 26 labels. Blow-ups of finite patterns are older (see Pikhurko, arXiv:1204.4423). The conjecture is Turán's. Ma and Zhao (arXiv:2612.29241) disproved it for every k ≥ 5.",
     "reported_by": {
       "contributor": "Alexander Richard Towell",
       "handle": "queelius",

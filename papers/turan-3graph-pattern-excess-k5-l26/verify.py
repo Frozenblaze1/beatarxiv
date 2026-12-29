@@ -267,7 +267,7 @@ def self_test() -> int:
         if beats_baseline(value):
             print(f"SELF-TEST FAILED: {name} counted as an improvement", file=sys.stderr)
             return 1
-    # the missing mass of the first pattern as printed in Teschke's Section 8
+    # the missing mass of the first pattern as printed in Teschke's Section 7
     if verify_candidate(small)[3]["missing_mass"] != "4441268793433942":
         print("SELF-TEST FAILED: missing mass of the first pattern", file=sys.stderr)
         return 1

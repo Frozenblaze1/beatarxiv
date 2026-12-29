@@ -11,11 +11,11 @@
   "authors": [
     "Matthew Teschke"
   ],
-  "published_date": "2026-12-27",
+  "published_date": "2026-12-28",
   "category": "math.CO",
   "status": "open",
   "difficulty": "frontier",
-  "summary": "Turán's conjectured density 3/4 for 3-graphs with no complete 3-graph on five vertices is false. Beat 3/4 by more with a weighted pattern on at most 26 labels. Teschke's best 26-label pattern gives an excess of 7.7835 × 10⁻¹³, a score of 77835. Submit masses, arrows and missing triples.",
+  "summary": "Turán's conjectured density 3/4 for 3-graphs with no complete 3-graph on five vertices is false (Ma and Zhao, December 2026). Beat 3/4 by more with a weighted pattern on at most 26 labels. Teschke's better 26-label pattern gives an excess of 7.7835 × 10⁻¹³, a score of 77835. Larger patterns do better (552 labels: 3.859 × 10⁻¹², score 385898) and are outside this benchmark. Submit masses, arrows and missing triples.",
   "bound": {
     "metric_name": "Excess over 3/4 in units of 10⁻¹⁷, rounded down",
     "direction": "maximize",
@@ -39,7 +39,8 @@
     "The verifier certifies one explicit pattern: no five labels, repeats allowed, span a complete 3-graph, and N and P are exact. This proves π(K₅⁽³⁾) ≥ 1 − P/N³ and nothing about optimality. It is not peer review.",
     "Larger public patterns beat this board. Teschke's 552-label pattern has excess about 3.859 × 10⁻¹² (score 385898) and his analytic limit is slightly higher. Both lie outside the 26-label cap of this benchmark.",
     "The disproof of Turán's conjecture is due to Ma and Zhao (arXiv:2612.29241). Their construction colours some pairs at random, and the sections read fix no numerical excess. It is not given as a pattern in this sense.",
-    "The baseline file was rebuilt here from the table and rule in Teschke's Section 2. It reproduces his N and N³ − 4P. Upstream, Lean checks only his first pattern. His paper is a preprint; no arXiv posting was found.",
+    "The baseline file was rebuilt here from the table and rule in Teschke's Section 2. It reproduces his N and N³ − 4P. Upstream, Lean checks only his first pattern.",
+    "Teschke's paper is a preprint (hexagon:2612.09762v1, 28 December 2026), not on arXiv and not peer reviewed. Its record labels the text primarily AI-generated and not checked by a human. Nothing here relies on its proofs.",
     "The opposite bound 0.769533 is quoted, not re-derived. Newer reports (0.757017, Lidický and Volec, and 0.755308486127, a public note) were not replayed either. All were read through fetch summaries.",
     "Scores are rounded down to units of 10⁻¹⁷. An improvement of the excess below 10⁻¹⁷ may leave the score unchanged.",
     "Teschke's paper was read from its TeX source in his MIT repository, and nothing from that repository was run. Of Ma and Zhao's paper only the abstract and Sections 1 and 2 were read, through fetch summaries."
@@ -60,6 +61,11 @@
       "kind": "preprint",
       "label": "Teschke (December 2026), Theorem 2, paragraphs Finite patterns and Compression; TeX source and Lean data in the companion repository (MIT)",
       "url": "https://github.com/Tchotchke/math-companions/tree/dbeb628d3c8979df5bb7ccdcd9040b05e7b874b0a9156194eca598a996ee19b1/turan-3graph-cliques"
+    },
+    {
+      "kind": "preprint",
+      "label": "Teschke, hexagon:2612.09762v1 (28 December 2026, CC BY 4.0): the preprint record. Labelled primarily AI-generated; not peer reviewed.",
+      "url": "https://hexagonmath.org/abs/2612.09762"
     },
     {
       "kind": "arxiv",

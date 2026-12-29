@@ -18,6 +18,9 @@ The score is the excess over 3/4 in units of 10⁻¹⁷, rounded down.
 The baseline is **77835**, from an excess of 84097/108045032598220500,
 about 7.7835 × 10⁻¹³. The next target is **77836**.
 
+This is not the best known lower bound on π(K₅⁽³⁾): a 552-label pattern
+reaches about 3.86 × 10⁻¹² (score 385898); see "Why the cap is 26 labels".
+
 ## The pattern model
 
 Use labels 0, …, L−1 with L ≤ 26. A pattern has three parts.
@@ -131,8 +134,8 @@ self-test rejects both.
   [arXiv:2612.29241v1](https://arxiv.org/abs/2612.29241v1), Theorem 1.1:
   π(K_k⁽³⁾) > 1 − 4/(k−1)² for every k ≥ 5. Their construction for k = 5 has
   thirteen vertex classes and colours the pairs between some classes at
-  random. The sections read here (1 and 2) fix no parameter and state no
-  numerical excess.
+  random. Their argument fixes no parameter value. Teschke's comparison table puts
+  the best excess of their displayed family near 5.04 × 10⁻²².
 * **A first explicit number** is in Keven Crick's
   [Lean 4 verification](https://doi.org/10.5281/zenodo.25386074) of their
   argument, dated 18 December 2026. It proves an excess of at least
@@ -160,9 +163,12 @@ Upstream, Lean verifies the first pattern only. In both patterns every
 listed arrow and triple is needed: dropping any one of them creates a
 five-clique. That was checked once outside the self-test.
 
-The paper is a preprint. It states that AI systems assisted with discovery,
-search, review and revision. No arXiv posting of it was found. The checks
-here do not rely on its proofs.
+The paper is a preprint, posted as [hexagon:2612.09762v1](https://hexagonmath.org/abs/2612.09762)
+on 28 December 2026 (CC BY 4.0). It is not on arXiv and has not been peer
+reviewed. It states that AI systems assisted with discovery, search, review
+and revision, and its Hexagon record labels the text as primarily
+AI-generated and not checked by a human. The checks here do not rely on its
+proofs.
 
 On 29 December 2026 the Turán folder of the repository was unchanged since
 its first commit. Web searches, a search of public repositories and the
@@ -180,8 +186,8 @@ also has patterns with all masses equal to one on 143,693 labels.
 The cap is 26 for three reasons.
 
 * **A sourced baseline.** Both published small patterns have exactly 26
-  labels. Teschke's Theorem 3 shows that 26 is the minimum inside one
-  restricted model, and his open questions ask whether any weighted
+  labels. Teschke's Theorem 3 states that 26 is the minimum inside one
+  restricted model (not checked here), and his open questions ask whether any weighted
   counterexample uses fewer. So the baseline is a published value for
   exactly this scope.
 * **An exhaustive check.** The verifier must prove the condition on five
@@ -216,7 +222,8 @@ unchanged. Near the baseline that is a relative change of about 1.3 × 10⁻⁵.
 ## Opposite bound
 
 [Falgas-Ravry and Vaughan, §4.1](https://arxiv.org/abs/1110.1623v2) state
-3/4 ≤ π(K₅) < 0.769533, computed with Flagmatic. The excess is therefore
+3/4 ≤ π(K₅) < 0.769533, computed with Flagmatic. Their summary table (§4.3)
+credits the value to Baber's thesis (UCL, 2011). The excess is therefore
 below 0.019533 and the score below **1,953,300,000,000,000**.
 
 Two smaller upper bounds have been reported.
@@ -236,9 +243,9 @@ bounds allow more than 5 × 10⁻³.
 * **Structure.** Teschke's patterns start from a red and blue colouring of
   the pairs of labels, loops included, and keep the triples that see both
   colours. They then change the triples through one exceptional label.
-  His Section 2 has a formula for the gain. His Theorem 3 bounds the excess
-  of that model by 4.029026549 × 10⁻¹² under stated hypotheses, for any
-  number of labels. Other cores, several exceptional labels and patterns not
+  His Section 2 has a formula for the gain. His Theorem 3 states a bound on the excess
+  of that model of 4.029026549 × 10⁻¹² under stated hypotheses, for any
+  number of labels (not checked here). Other cores, several exceptional labels and patterns not
   built from a pair colouring are open.
 * **Fewer labels.** A pattern on fewer than 26 labels with positive excess
   would answer one of Teschke's open questions. It is a valid witness here
