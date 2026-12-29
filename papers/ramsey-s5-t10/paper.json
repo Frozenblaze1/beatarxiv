@@ -108,7 +108,7 @@
     },
     {
       "kind": "arxiv",
-      "label": "Kanthan, Basios, Lavender, Ledbetter, Lower bounds for four classical Ramsey numbers (19 Dec 2026): an independent 149-vertex graph for R(5,10) >= 150",
+      "label": "Kanthan et al., Lower bounds for four classical Ramsey numbers (manuscript dated 19 Dec 2026): an independent 149-vertex graph for R(5,10) >= 150",
       "url": "https://arxiv.org/abs/2612.34717",
       "arxiv_id": "2612.34717"
     },
@@ -124,7 +124,7 @@
       "author": "Alexander Russell",
       "date": "2026-12-08",
       "metric_value": 150,
-      "summary": "A 149-vertex graph (4,324 edges) with no 5-clique and no independent set of size 10, proving R(5, 10) >= 150. First public posting of this bound that we found. Converted from graph6 without changing the graph. Witness MIT.",
+      "summary": "A 149-vertex graph (4,324 edges) with no 5-clique and no independent 10-set, proving R(5, 10) >= 150. First public posting of this bound that we found. Witness MIT, converted from graph6. Independent 149-vertex graph: Kanthan et al., arXiv:2612.34717.",
       "source_url": "https://github.com/daniel-munro/leaps-in-bounds/blob/8264f218e9945e2a70bffb4640cb5af5ff72e1d6/certificates/ramsey/ramsey-5-10-lower-150.yml",
       "artifact": "submissions/russell_150.json",
       "reported_by": {
