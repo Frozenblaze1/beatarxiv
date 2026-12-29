@@ -1,0 +1,30 @@
+{
+  "family": "stepping-stones",
+  "title": "Stepping stones puzzle: largest stone placed from n ones",
+  "definition": "On the infinite square grid, where each cell has eight neighbours (the cells sharing a side or a corner with it), put stones marked 1 on n distinct cells. Then place stones marked 2, 3, ..., m in this order, each on an empty cell whose neighbours hold, at the moment of placing, stones summing to exactly its number. Maximize m, the largest number placed. The maximum is a(n) of OEIS A337663. A witness lists the cells of the ones and the cells of stones 2, ..., m in order of play.",
+  "params": [
+    {
+      "name": "n",
+      "description": "number of stones marked 1 placed before play starts",
+      "minimum": 1
+    }
+  ],
+  "msc": [
+    "05D99",
+    "00A08"
+  ],
+  "xrefs": {
+    "oeis": "A337663"
+  },
+  "first_stated_in": {
+    "citation": "N. J. A. Sloane, OEIS sequence A337663, 7 October 2020, based on an email from Thomas Ladouceur and Jeremy Rebenstock of 6 October 2020.",
+    "year": 2020,
+    "url": "https://oeis.org/A337663",
+    "note": "The contest page of Al Zimmermann's Programming Contests names Ladouceur and Rebenstock as the inventors of the puzzle.",
+    "reported_by": {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "date": "2026-12-29"
+    }
+  }
+}
