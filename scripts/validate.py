@@ -932,6 +932,50 @@ def validate_profile_data(data: Any, expected_handle: str) -> list[str]:
     return errors
 
 
+def recorded_handles(records: Any) -> set[str]:
+    """Every handle credited anywhere in the given records, lowercased."""
+    found: set[str] = set()
+    stack = [records]
+    while stack:
+        item = stack.pop()
+        if isinstance(item, dict):
+            handle = item.get("handle")
+            if isinstance(handle, str):
+                found.add(handle.casefold())
+            stack.extend(item.values())
+        elif isinstance(item, list):
+            stack.extend(item)
+    return found
+
+
+def check_profile_identities(profiles: dict[str, dict[str, Any]], credited: set[str]) -> list[str]:
+    """No profile may name itself after another handle or reuse another profile's ORCID or links.
+
+    profiles maps the file stem to its record. Two people can share a display name, so equal
+    display names are allowed; an ORCID, a website or an account belongs to one profile.
+    """
+    errors: list[str] = []
+    handles = credited | {stem.casefold() for stem in profiles}
+    owner: dict[tuple[str, str], str] = {}
+    for stem, data in sorted(profiles.items()):
+        own = stem.casefold()
+        aliases = data.get("aliases")
+        for name in [data.get("display_name"), *(aliases if isinstance(aliases, list) else [])]:
+            if not isinstance(name, str):
+                continue
+            key = " ".join(name.split()).removeprefix("@").casefold()
+            if key != own and key in handles:
+                errors.append(f"profiles/{stem}.json: {name!r} is another contributor's handle")
+        links = data.get("links")
+        for kind, value in (links.items() if isinstance(links, dict) else ()):
+            if not isinstance(value, str):
+                continue
+            first = owner.setdefault((kind, value.rstrip("/").casefold()), stem)
+            if first != stem:
+                errors.append(f"profiles/{first}.json and profiles/{stem}.json both use the same links.{kind}")
+    return errors
+
+
 def check_privacy_and_secrets(root: Path) -> list[str]:
     errors: list[str] = []
     skip_dirs = {".git", ".pytest_cache", "__pycache__", ".venv", "venv"}
@@ -1076,6 +1120,7 @@ def validate_repo(root: Path = REPO_ROOT, run_verifiers: bool = False) -> list[s
     errors.extend(check_identity(loaded, families))
 
     profiles_dir = root / "profiles"
+    profiles: dict[str, dict[str, Any]] = {}
     if profiles_dir.is_dir():
         for prof_file in sorted(profiles_dir.glob("*.json")):
             try:
@@ -1085,6 +1130,9 @@ def validate_repo(root: Path = REPO_ROOT, run_verifiers: bool = False) -> list[s
                 continue
             for err in validate_profile_data(pdata, prof_file.stem):
                 errors.append(f"{prof_file.relative_to(root)}: {err}")
+            if isinstance(pdata, dict):
+                profiles[prof_file.stem] = pdata
+    errors.extend(check_profile_identities(profiles, recorded_handles([*loaded.values(), *families.values()])))
 
     credits_schema_file = root / "schemas" / "credits.schema.json"
     if credits_schema_file.is_file():

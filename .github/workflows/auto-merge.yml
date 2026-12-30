@@ -33,6 +33,7 @@ jobs:
           RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
           python3 - <<'PY'
+          import datetime
           import json
           import os
           import pathlib
@@ -91,6 +92,74 @@ jobs:
           def skip(reason: str) -> None:
               print(f"Skipping Tier 1 auto-merge: {reason}")
               sys.exit(0)
+
+          # BEGIN tier1_paper_review_reason (unit-tested by tests/test_auto_merge_rules.py)
+          def tier1_paper_review_reason(base: dict, head: dict, author: str, opened: str) -> str | None:
+              """Say why this paper.json change needs a maintainer, or None if Tier 1 may merge it.
+
+              `opened` is the PR's creation date (YYYY-MM-DD) as GitHub recorded it.
+              """
+              def own_reporter(rec: object) -> bool:
+                  rb = rec.get("reported_by") if isinstance(rec, dict) else None
+                  handle = rb.get("handle") if isinstance(rb, dict) else None
+                  return isinstance(handle, str) and handle.casefold() == author.casefold()
+
+              def appended(field: str) -> list | None:
+                  old, new = base.get(field) or [], head.get(field) or []
+                  if not (isinstance(old, list) and isinstance(new, list) and new[:len(old)] == old):
+                      return None
+                  return new[len(old):]
+
+              def fresh(value: object) -> bool:
+                  try:
+                      day = datetime.date.fromisoformat(value)
+                  except (TypeError, ValueError):
+                      return False
+                  start = datetime.date.fromisoformat(opened)
+                  return start - datetime.timedelta(days=3) <= day <= start + datetime.timedelta(days=1)
+
+              new = {}
+              for field in ("verified_improvements", "literature_records", "relations", "sources"):
+                  added = appended(field)
+                  if added is None:
+                      return f"{field} is not append-only"
+                  new[field] = added
+              for idx, rec in enumerate(new["relations"]):
+                  if not own_reporter(rec):
+                      return f"new relations[{idx}].reported_by.handle is not the PR author"
+              first = head.get("first_stated_in")
+              if base.get("first_stated_in") != first:
+                  if base.get("first_stated_in") is not None:
+                      return "changes an existing first_stated_in"
+                  if not own_reporter(first):
+                      return "first_stated_in.reported_by.handle is not the PR author"
+                  if not fresh(first["reported_by"].get("date")):
+                      return "first_stated_in.reported_by.date is not close to the PR date"
+              old_xrefs, new_xrefs = base.get("xrefs") or {}, head.get("xrefs") or {}
+              if any(new_xrefs.get(key) != value for key, value in old_xrefs.items()):
+                  return "changes or removes an existing xref"
+              for idx, rec in enumerate(new["verified_improvements"]):
+                  if not fresh(rec.get("date")):
+                      return f"new verified_improvements[{idx}].date is not close to the PR date"
+              for field in ("literature_records", "relations"):
+                  for idx, rec in enumerate(new[field]):
+                      rb = rec.get("reported_by") if isinstance(rec, dict) else None
+                      if rb is not None and not fresh(rb.get("date")):
+                          return f"new {field}[{idx}].reported_by.date is not close to the PR date"
+
+              # Derived fields always move with the records. Prose may move only beside a new result.
+              free = {"verified_improvements", "literature_records", "relations", "sources",
+                      "first_stated_in", "xrefs", "status", "bound"}
+              free_bound = {"best_verified", "next_target"}
+              if new["verified_improvements"] or new["literature_records"]:
+                  free.add("summary")
+                  free_bound.add("target_description")
+              changed = sorted(k for k in {*base, *head} - free if base.get(k) != head.get(k))
+              old_bound, new_bound = base.get("bound") or {}, head.get("bound") or {}
+              changed += sorted(f"bound.{k}" for k in {*old_bound, *new_bound} - free_bound
+                                if old_bound.get(k) != new_bound.get(k))
+              return f"changes {', '.join(changed)}" if changed else None
+          # END tier1_paper_review_reason
 
           # 1. Download ci-verified-meta artifact binding CI approval to exact PR, base_sha, and head_sha.
           meta_dir = pathlib.Path("/tmp/ci-verified-meta")
@@ -220,6 +289,10 @@ jobs:
                               f"PR #{pr_num} adds {paper_path} literature_records[{idx}].reported_by.handle={rb_handle!r} "
                               f"!= PR author {author!r} (Tier 2 review required)"
                           )
+
+              reason = tier1_paper_review_reason(base_doc, head_doc, author, str(pr.get("created_at") or "")[:10])
+              if reason:
+                  skip(f"PR #{pr_num} {paper_path}: {reason} (Tier 2 review required)")
 
           # 5. Squash-merge pinned to the exact CI-verified head SHA.
           print(f"Auto-merging Tier 1 PR #{pr_num} (head {head_sha}, base {tested_base_sha}, papers={sorted(touched_papers)})")
