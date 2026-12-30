@@ -19,7 +19,7 @@
   ],
   "published_date": "2026-07-06",
   "category": "math.CO",
-  "status": "open",
+  "status": "beaten",
   "difficulty": "frontier",
   "summary": "No four chosen points may lie on one circle or straight line. The published construction uses 42 distinct points.",
   "bound": {
@@ -27,11 +27,11 @@
     "direction": "maximize",
     "paper_baseline": 42,
     "baseline_label": "arXiv:2607.05255v1: Appendix B, n=22; ancillary lower_bounds_for_small_n.json, no_four_circle; generated with AlphaEvolve",
-    "target_description": "Exhibit at least 43 valid points.",
+    "target_description": "Exhibit at least 44 valid points.",
     "opposite_bound": 53,
     "opposite_bound_label": "Thiele's upper bound floor((5n−3)/2), reported in Appendix B; see doi:10.1016/0097-3165(95)90007-1.",
-    "best_verified": 42,
-    "next_target": 43
+    "best_verified": 43,
+    "next_target": 44
   },
   "verification": {
     "kind": "executable-verifier",
@@ -78,5 +78,20 @@
   "non_claims": [
     "The witness gives a constructive lower bound, not a proof of optimality or a new BeatArXiv result.",
     "No symmetry assumption constrains submissions."
+  ],
+  "literature_records": [
+    {
+      "author": "Joost de Winter",
+      "date": "2026-12-20",
+      "metric_value": 43,
+      "summary": "43 points in the 22 × 22 grid with no four cocircular or collinear (21 antipodal pairs plus corner (0,21)), up from 42 in arXiv:2607.05255v1. MinMax Arena P104 (p104-n22-v1, AI · OpenAI: GPT-6.3 Astra), CC-BY-4.0.",
+      "source_url": "https://minmaxarena.com/problems/no-four-on-a-circle/p104-n22-v1",
+      "artifact": "submissions/joost_de_winter_43.json",
+      "reported_by": {
+        "contributor": "Alexander Richard Towell",
+        "handle": "queelius",
+        "date": "2026-12-30"
+      }
+    }
   ]
 }
