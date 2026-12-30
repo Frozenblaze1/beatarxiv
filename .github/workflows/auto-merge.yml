@@ -260,10 +260,14 @@ jobs:
                   "Once Pages finishes rebuilding (~1–2 minutes), your contribution will be live here:",
               ]
               for slug in sorted(touched_papers):
-                  lines.append(f"- Record page: https://onebetter.beatarxiv.org/problems/{slug}/")
+                  lines.append(f"- Record page: https://beatarxiv.org/problems/{slug}/")
               if author_slug:
                   lines.append(
-                      f"- Contributor portfolio: https://onebetter.beatarxiv.org/contributors/{author_slug}/"
+                      f"- Contributor portfolio: https://beatarxiv.org/contributors/{author_slug}/"
+                  )
+                  lines.append(
+                      "- [OneBetter](https://onebetter.beatarxiv.org/) copies these pages on its next sync, "
+                      "which can take several hours."
                   )
                   has_profile = bool(author_profile and author_profile in touched_paths)
                   if not has_profile:

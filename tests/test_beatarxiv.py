@@ -133,10 +133,11 @@ def test_auto_merge_workflow_security_invariants() -> None:
     # Tier 1 auto-merge must enforce PR author == added record handle (prevent handle spoofing).
     assert "imp_handle.casefold() == author.casefold()" in am_text
     assert "rb_handle.casefold() == author.casefold()" in am_text
-    # Post-merge thank-you comment links live OneBetter pages, stays concise & non-fatal.
+    # The thank-you comment links the pages this deployment updates; OneBetter syncs later.
     assert '"gh", "pr", "comment"' in am_text
-    assert "https://onebetter.beatarxiv.org/problems/" in am_text
-    assert "https://onebetter.beatarxiv.org/contributors/" in am_text
+    assert "https://beatarxiv.org/problems/{slug}/" in am_text
+    assert "https://beatarxiv.org/contributors/{author_slug}/" in am_text
+    assert "https://onebetter.beatarxiv.org/) copies these pages on its next sync" in am_text
     assert "::warning::Post-merge thank-you comment" in am_text
     assert "Zenodo" not in am_text
     assert "example.org" not in am_text
