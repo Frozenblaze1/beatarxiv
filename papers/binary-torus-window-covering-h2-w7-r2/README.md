@@ -7,7 +7,7 @@ Minimize the area $H \times W$ of a doubly periodic binary tile ($H \ge 2$, $W \
 ## Live State of the Art
 
 - **Pinned baseline:** **506 cells** ($23 \times 22$ torus; Construction 5 & Example 26 of Chee, Etzion, Ta & Vu, `arXiv:2502.08424v2` / *Designs, Codes and Cryptography* 2025, DOI `10.1007/s10623-025-01726-5`, built from cumulative cyclic shifts of the length-22 `(7, 1)`-CS `1111001010110010000110`).
-- **Target:** area `<= 505`.
+- **Target:** area `<= 255`.
 - **Known lower bound:** **155 cells** (sphere-covering bound $\lceil 2^{14} / (1 + 14 + \binom{14}{2}) \rceil = \lceil 16384 / 106 \rceil = 155$).
 
 ## Witness Format

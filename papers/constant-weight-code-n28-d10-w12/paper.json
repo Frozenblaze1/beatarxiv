@@ -32,7 +32,7 @@
     "best_verified": 406,
     "next_target": 407,
     "baseline_label": "Brouwer table (cwc/d10/i28.12): A(28, 10, 12) >= 390",
-    "target_description": "Exhibit >= 393 distinct 28-bit weight-12 vectors with all-pairs Hamming distance >= 10 passing verify.py."
+    "target_description": "Exhibit >= 407 distinct 28-bit weight-12 vectors with all-pairs Hamming distance >= 10 passing verify.py."
   },
   "verification": {
     "kind": "executable-verifier",

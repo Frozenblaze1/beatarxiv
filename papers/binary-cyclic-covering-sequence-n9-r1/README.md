@@ -5,8 +5,8 @@ Given a cyclic binary word, take the nine consecutive bits starting at each posi
 | Metric | Length |
 |---|---:|
 | Pinned paper upper bound (§III, Table I) | 93 |
-| This repository's verified upper bound | 90 |
-| Next target | ≤89 |
+| This repository's verified upper bound | 71 |
+| Next target | ≤70 |
 
 The [93-bit baseline](data/chee_et_al_v2_cover9_radius1.json) comes from [Chee, Etzion, Ta and Vu, arXiv:2502.08424v2](https://arxiv.org/html/2502.08424v2#S3) and is pinned by SHA-256. The [90-bit witness](submissions/turing_cover9_radius1_len90.json) deletes zero-based positions 55, 57 and 81 from that transcription. Of the 512 target words, 89 occur exactly and 423 occur at distance one. Deleting the first bit again leaves 15 uncovered words; the first is `000011001`. No claim of global optimality or literature-wide priority is made.
 

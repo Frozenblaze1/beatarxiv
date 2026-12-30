@@ -21,7 +21,7 @@
   "category": "math.CO",
   "status": "beaten",
   "difficulty": "stretch",
-  "summary": "Cover all 4096 oriented binary 2 × 6 windows within two mismatches with area at most 155.",
+  "summary": "Cover all 4096 oriented binary 2 × 6 windows within two mismatches with area at most 95.",
   "bound": {
     "metric_name": "Torus area",
     "direction": "minimize",
@@ -29,7 +29,7 @@
     "best_verified": 96,
     "next_target": 95,
     "baseline_label": "156 cells (13 × 12) in Construction 5, Example 25",
-    "target_description": "Cover all 4096 oriented binary 2 × 6 windows within two mismatches with area at most 155.",
+    "target_description": "Cover all 4096 oriented binary 2 × 6 windows within two mismatches with area at most 95.",
     "opposite_bound": 52,
     "opposite_bound_label": "52 cells by the radius-two Hamming ball volume bound",
     "known_exact": false

@@ -3,7 +3,7 @@
 Minimize the area of a binary rectangular doubly periodic tile whose consecutive h × w windows cover all oriented binary h × w patterns within Hamming distance r; the tile has at least h rows and w columns.
 
 - **Baseline:** 156 cells (13 × 12) in Construction 5, Example 25.
-- **Next target:** Cover all 4096 oriented binary 2 × 6 windows within two mismatches with area at most 155.
+- **Next target:** Cover all 4096 oriented binary 2 × 6 windows within two mismatches with area at most 95.
 - **Opposite bound:** 52 cells by the radius-two Hamming ball volume bound.
 
 Exact replay covers all 4096 target arrays from 144 distinct windows. The verifier checks orientation as given and permits no independent rotations/reflections of a window. The opposite bound counts at most 79 patterns per position.

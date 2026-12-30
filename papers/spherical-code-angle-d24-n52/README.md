@@ -4,7 +4,7 @@ For exactly n distinct unit vectors in real Euclidean dimension d, minimize the 
 
 **Published baseline:** Vahteristo’s exact 1/22 cosine; upper-rounded leaderboard value 45,454,546 nanocosine ticks.
 
-**Challenge:** Give a code with maximum cosine at most 45,454,545/1,000,000,000, below the exact published 1/22.
+**Challenge:** Give a code with maximum cosine at most 44,381,133/1,000,000,000.
 
 The pinned rational Gram matrix has rank 24. A rational Gram matrix can represent a real configuration with irrational coordinates. The score is the ceiling of a billion times the exact largest cosine. Distinctions within a tick are not ranked. The floor 1/300 follows by summing (t+1)(t−c) over dot products t with c their maximum off the diagonal and using the trace bound sum of squared dot products ≥52²/24.
 

@@ -22,7 +22,7 @@
   "category": "math.CO",
   "status": "beaten",
   "difficulty": "accessible",
-  "summary": "Cover all 16,384 oriented binary 2 x 7 windows within Hamming distance 2 using a doubly periodic binary torus of area at most 505. Example 26 (Construction 5) of Chee, Etzion, Ta and Vu (arXiv:2502.08424v2) constructs a 23 x 22 torus of area 506, leaving substantial room above the sphere-covering lower bound of 155.",
+  "summary": "Cover all 16,384 oriented binary 2 x 7 windows within Hamming distance 2 using a doubly periodic binary torus of area at most 255. Example 26 (Construction 5) of Chee, Etzion, Ta and Vu (arXiv:2502.08424v2) constructs a 23 x 22 torus of area 506, leaving substantial room above the sphere-covering lower bound of 155.",
   "bound": {
     "metric_name": "Torus area",
     "direction": "minimize",
@@ -30,7 +30,7 @@
     "best_verified": 256,
     "next_target": 255,
     "baseline_label": "arXiv:2502.08424v2 Construction 5, Example 26: 23 x 22 torus (506 cells)",
-    "target_description": "Exhibit a binary rectangular torus (H >= 2, W >= 7) of area H * W <= 505 whose wrapped 2 x 7 windows cover all 16,384 binary 2 x 7 patterns within Hamming distance 2.",
+    "target_description": "Exhibit a binary rectangular torus (H >= 2, W >= 7) of area H * W <= 255 whose wrapped 2 x 7 windows cover all 16,384 binary 2 x 7 patterns within Hamming distance 2.",
     "opposite_bound": 155,
     "opposite_bound_label": "Sphere-covering bound: ceil(2^14 / (1 + 14 + C(14,2))) = ceil(16384 / 106) = 155"
   },

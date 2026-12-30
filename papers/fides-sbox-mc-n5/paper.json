@@ -26,7 +26,7 @@
     "best_verified": 7,
     "next_target": 6,
     "baseline_label": "arXiv:2405.20713 Appendix B-C Figure 8: 10 AND gates",
-    "target_description": "Exhibit an XOR-AND-NOT Boolean circuit computing the Fides-80 5-bit S-box using at most 9 two-input AND gates.",
+    "target_description": "Exhibit an XOR-AND-NOT Boolean circuit computing the Fides-80 5-bit S-box using at most 6 two-input AND gates.",
     "opposite_bound": 5,
     "opposite_bound_label": "Linear algebra lower bound: 5 output bits are linearly independent modulo affine functions"
   },

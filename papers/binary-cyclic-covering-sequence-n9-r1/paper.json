@@ -31,7 +31,7 @@
     "best_verified": 71,
     "next_target": 70,
     "baseline_label": "Chee et al., arXiv:2502.08424v2, Section III and Table I: upper bound 93",
-    "target_description": "Submit a cyclic binary word of at most 89 bits whose length-nine windows cover every nine-bit word within Hamming distance one.",
+    "target_description": "Submit a cyclic binary word of at most 70 bits whose length-nine windows cover every nine-bit word within Hamming distance one.",
     "opposite_bound": 62,
     "opposite_bound_label": "Lower bound in Chee et al., Table I",
     "known_exact": false

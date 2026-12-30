@@ -6,7 +6,7 @@ Multiplicative complexity (AND-gate count) of the Fides-80 5-bit cryptographic S
 - **Anchor:** E. Pohle, A. Abidin & B. Preneel, *Fast Evaluation of S-boxes with Garbled Circuits* ([arXiv:2405.20713](https://arxiv.org/abs/2405.20713), Appendix B-C, Figure 8).
 - **Baseline:** `10` two-input AND gates (pinned in `data/baseline_and10.json`).
 - **Opposite bound:** `5` AND gates (the 5 output bits are linearly independent modulo affine functions).
-- **Target:** `<= 9` two-input AND gates in an `{XOR, AND, NOT}` Boolean circuit.
+- **Target:** `<= 6` two-input AND gates in an `{XOR, AND, NOT}` Boolean circuit.
 
 ## Verification
 
