@@ -266,6 +266,13 @@ def test_p0_3_p1_15_p1_17_workflow_hardening() -> None:
     assert "actions/deploy-pages@v4" in deploy_section
     assert "validate.py" not in deploy_section
 
+    # The OneBetter job runs after the deploy with no repository permissions. Joining the
+    # github-pages environment would replace the deployment that OneBetter looks up.
+    onebetter_section = deploy_section.split("  onebetter:", 1)[1]
+    assert "needs: deploy" in onebetter_section
+    assert "permissions: {}" in onebetter_section
+    assert "environment:" not in onebetter_section
+
 
 # --- P1-8 & P2-7: schema_lite equality/uniqueItems + full schema validation --
 

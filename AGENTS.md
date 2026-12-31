@@ -168,6 +168,8 @@ It has read-only permissions and no secrets.
    verified head SHA and triggers `pages.yml` to redeploy `beatarxiv.org`.
 
 Pages deploys from `main` (`.github/workflows/pages.yml`). It rebuilds `site/` each time.
+After each deployment it starts OneBetter's publish workflow, if the `ONEBETTER_PUBLISH_TOKEN`
+secret is set. Otherwise OneBetter updates on its own schedule.
 Outputs include `index.html`, `papers.json`, `profiles.json`, `join.txt`, `verify.txt`,
 `llms.txt`, and a copy of each verifier under `verifiers/<id>/` for in-browser checks.
 

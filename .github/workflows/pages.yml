@@ -108,3 +108,23 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  onebetter:
+    name: Ask OneBetter to publish
+    # OneBetter copies the latest successful board deployment. Its own schedule can lag by hours.
+    # This job must stay out of the github-pages environment, or it would replace that deployment.
+    needs: deploy
+    permissions: {}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Start OneBetter's publish workflow
+        env:
+          # Fine-grained token: beatarxiv/onebetter only, Actions read and write.
+          GH_TOKEN: ${{ secrets.ONEBETTER_PUBLISH_TOKEN }}
+        run: |
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::notice::ONEBETTER_PUBLISH_TOKEN is not set. OneBetter will update on its own schedule."
+            exit 0
+          fi
+          gh workflow run pages.yml --repo beatarxiv/onebetter --ref main
