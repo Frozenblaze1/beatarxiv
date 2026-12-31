@@ -26,6 +26,7 @@ from contributor_pages import (
     authenticated_onebetter_handles,
     avatar_html,
     contributor_handle,
+    contributor_names,
     first_blood_index,
     http_url,
     render_contributor_site,
@@ -34,10 +35,12 @@ from contributor_pages import (
 from credits_feed import render_credits_json
 from fetch_research_notes import load_threads
 from field_notes import (
-    FIELD_NOTES_PATH,
-    load_field_notes,
+    HOME_PROJECT,
     load_hub_project_registry,
+    load_posts,
     render_field_notes_site,
+    render_linked_field_notes_section,
+    render_posts_json,
 )
 from problem_pages import render_problem_page
 from research_notes_ui import discussion_url
@@ -736,8 +739,12 @@ def render_site_html(
     profiles: dict[str, dict[str, Any]] | None = None,
     witnesses: list[dict[str, Any]] | None = None,
     families: dict[str, dict[str, Any]] | None = None,
+    featured_posts: list[dict[str, Any]] | None = None,
 ) -> str:
     families = families or {}
+    featured_html = render_linked_field_notes_section(
+        featured_posts or [], section_id="featured-posts", heading="Featured posts", notes_prefix="notes/"
+    )
     prompt = agent_prompt()
     witnesses = witnesses or []
     total = len(papers)
@@ -1102,6 +1109,21 @@ def render_site_html(
     .project-resources .hero-links {{ margin: 0.7rem 0 0; }}
     .project-resources .btn {{ font-family: var(--mono); font-size: 0.78rem; padding: 0.34rem 0.72rem; }}
     .recent-spotlight {{ margin: 0 0 1.45rem; }}
+    #featured-posts {{ margin: 0 0 1.45rem; }}
+    #featured-posts h2 {{ margin: 0; font-size: 1.28rem; }}
+    #featured-posts .record-id {{ margin: 0.2rem 0 0; color: var(--muted); font-size: 0.8rem; }}
+    #featured-posts ol {{ display: grid; gap: 0.7rem; list-style: none; padding: 0; margin: 0.7rem 0 0; }}
+    #featured-posts .entry {{
+      background: var(--panel); border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-2); border-radius: 10px; padding: 0.8rem 1rem;
+    }}
+    #featured-posts .entry-meta, #featured-posts .note-meta-row {{
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 0.8rem;
+      color: var(--muted); font-size: 0.82rem;
+    }}
+    #featured-posts h3 {{ margin: 0.25rem 0; font-size: 1.05rem; line-height: 1.35; }}
+    #featured-posts .editor-badge, #featured-posts .featured-badge {{ color: var(--accent); font-weight: 650; }}
+    #featured-posts .note-meta-row {{ justify-content: flex-start; }}
     .spotlight-head {{
       display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
       gap: 0.4rem 1rem; margin-bottom: 0.75rem;
@@ -1503,6 +1525,7 @@ def render_site_html(
 
     <main>
       {recent_spotlight_html}
+      {featured_html}
       <details class="catalog" id="catalog">
       <summary>All benchmarks ({total})</summary>
       <div class="controls">
@@ -2537,6 +2560,7 @@ def build(
     check: bool = False,
     site_dir: Path | None = None,
     update_readme: bool = True,
+    hub: bool = False,
 ) -> int:
     papers = load_papers(root)
     profiles = load_profiles(root)
@@ -2556,20 +2580,22 @@ def build(
     unknown = threads.keys() - paper_id_set
     if unknown:
         raise ValueError(f"Research threads reference unknown benchmarks: {sorted(unknown)}")
-    hub_registry = load_hub_project_registry(root)
-    hub_hosts = {proj: host for proj, (_, host) in hub_registry.items()} if hub_registry else None
-    hub_names = {proj: name for proj, (name, _) in hub_registry.items()} if hub_registry else None
-    field_notes = load_field_notes(root / FIELD_NOTES_PATH, hub_projects=hub_hosts)
-    unknown_note_papers = sorted(
-        {pid for note in field_notes for pid in note.get("papers", []) if pid not in paper_id_set}
+    hub_names = {proj: name for proj, (name, _) in load_hub_project_registry(root).items()} or None
+    # OneBetter builds from this script too and shows only the posts pinned to it.
+    field_notes = load_posts(
+        root,
+        project=None if hub else HOME_PROJECT,
+        paper_ids=paper_id_set,
+        names=contributor_names(papers, profiles),
     )
-    if unknown_note_papers:
-        raise ValueError(f"Field notes reference unknown benchmarks: {unknown_note_papers}")
     llms_text = render_llms_txt(papers, families=families)
     credits_json_new = render_credits_json(papers, profiles=profiles, root=root)
 
     out_site_dir = site_dir if site_dir is not None else (root / "site")
-    index_new = render_site_html(papers, profiles=profiles, witnesses=witnesses, families=families)
+    index_new = render_site_html(
+        papers, profiles=profiles, witnesses=witnesses, families=families,
+        featured_posts=[post for post in field_notes if HOME_PROJECT in post["featured_in"]],
+    )
     allowed_profile_handles = authenticated_onebetter_handles(papers, families=families)
     profiles_json_new = render_profiles_json(profiles, allowed_profile_handles)
     papers_json_new = json.dumps(
@@ -2609,12 +2635,14 @@ def build(
         field_notes, papers, project_names=hub_names
     ).items():
         targets.append((out_site_dir / "notes" / relative_path, content))
+    if hub:
+        targets.append((out_site_dir / "posts.json", render_posts_json(field_notes)))
     if update_readme:
         targets.insert(0, (readme_path, readme_new))
 
     notes_by_paper: dict[str, list[dict[str, Any]]] = {}
     for note in field_notes:
-        for pid in note.get("papers", []):
+        for pid in note["problems"] if HOME_PROJECT in note["pin"] else []:
             notes_by_paper.setdefault(pid, []).append(note)
 
     for p in papers:
@@ -2675,8 +2703,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--site-dir", type=Path, default=None, help="Override generated static site directory.")
     parser.add_argument("--no-readme", action="store_true", help="Skip reading/writing README.md.")
+    parser.add_argument(
+        "--hub", action="store_true",
+        help="Build for beatarxiv.org, with every post. Without it, only posts pinned to OneBetter appear.",
+    )
     args = parser.parse_args(argv)
-    return build(root=args.root, check=args.check, site_dir=args.site_dir, update_readme=not args.no_readme)
+    return build(root=args.root, check=args.check, site_dir=args.site_dir, update_readme=not args.no_readme, hub=args.hub)
 
 
 if __name__ == "__main__":

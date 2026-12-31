@@ -580,34 +580,11 @@ def test_hub_seed42_only_contributors_generate_pages_cards_and_profiles_json(tmp
         ),
         encoding="utf-8",
     )
-    # Add a personal Field Note authored by the Seed42-only contributor.
-    (repo / "docs" / "field-notes.json").write_text(
-        json.dumps(
-            {
-                "schema_version": 1,
-                "notes": [
-                    {
-                        "slug": "ada-co2-note",
-                        "title": "Seasonal residuals in atmospheric CO2",
-                        "date": "2026-12-29",
-                        "handle": "seed42-scientist",
-                        "display_name": "Ada Empirical",
-                        "declared_authorship": "human+agent",
-                        "featured": False,
-                        "discussion_url": "https://github.com/beatarxiv/beatarxiv/discussions/250",
-                        "credits": [
-                            {
-                                "project": "seed42",
-                                "id": "programs/co2-ada",
-                                "title": "CO2 harmonic model",
-                                "url": "https://seed42.beatarxiv.org/datasets/co2/history.html#ada",
-                            }
-                        ],
-                        "paragraphs": ["Harmonic fit leaves a small winter residual."],
-                    }
-                ],
-            }
-        ),
+    # Add a post by the Seed42-only contributor, pinned to Seed42.
+    (repo / "posts" / "seed42-scientist").mkdir(parents=True)
+    (repo / "posts" / "seed42-scientist" / "ada-co2-note.md").write_text(
+        "---\ntitle: Seasonal residuals in atmospheric CO2\ndate: 2026-12-29\n"
+        "written_by: human+agent\npin: [seed42]\n---\n\nHarmonic fit leaves a small winter residual.\n",
         encoding="utf-8",
     )
 

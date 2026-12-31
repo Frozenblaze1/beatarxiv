@@ -74,7 +74,7 @@ jobs:
       - name: Validate and build static site
         run: |
           python3 scripts/validate.py --verifiers
-          python3 scripts/build_site.py --no-readme
+          python3 scripts/build_site.py --no-readme --hub
           python3 scripts/build_hub.py --site-dir site --fetch-feeds
 
       - name: Fetch public research notes

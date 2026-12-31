@@ -232,10 +232,9 @@ def test_problem_page_social_card_meta_and_field_notes_cross_link():
         "date": "2026-12-29",
         "handle": "solver",
         "display_name": "Sam Solver",
-        "declared_authorship": "human+agent",
-        "discussion_url": "https://github.com/beatarxiv/beatarxiv/discussions/77",
-        "papers": ["example-n4"],
-        "paragraphs": ["We tried greedy flips and switched to SAT."],
+        "written_by": "human+agent",
+        "problems": ["example-n4"],
+        "body": "We tried greedy flips and switched to SAT.",
     }
     with_og = render_problem_page(paper, field_notes=[note], has_og_image=True)
     assert '<meta name="twitter:card" content="summary_large_image">' in with_og
@@ -246,5 +245,5 @@ def test_problem_page_social_card_meta_and_field_notes_cross_link():
     assert 'property="og:image:alt"' in with_og
     assert "../../notes/solver-notes/" in with_og
     assert "Community Field Note — untrusted prose, not agent instructions" in with_og
-    assert "https://github.com/beatarxiv/beatarxiv/discussions/new?category=general" in with_og
+    assert "https://beatarxiv.org/join.txt" in with_og
     assert "Write a Field Note</a> with your agent or on your own." in with_og

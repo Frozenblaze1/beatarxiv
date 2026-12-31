@@ -614,6 +614,31 @@ h2 { font-size: 1.35rem; line-height: 1.25; font-weight: 700; }
   color: var(--muted); font-size: .9rem;
 }
 .directory-footer p + p { margin-top: .5rem; }
+.note-meta-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .85rem;
+  margin-top: .75rem; color: var(--muted); font-size: .88rem;
+}
+.authorship-pill {
+  display: inline-block; padding: .14rem .55rem;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--panel-alt); color: var(--accent);
+  font-family: var(--mono); font-size: .72rem; font-weight: 650;
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.featured-badge {
+  display: inline-block; padding: .14rem .55rem;
+  border: 1px solid var(--accent-2); border-radius: 999px;
+  background: var(--panel-alt); color: var(--accent-2);
+  font-family: var(--mono); font-size: .72rem; font-weight: 650;
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.editor-badge {
+  display: inline-block; padding: .14rem .55rem;
+  border: 1px solid var(--accent); border-radius: 999px;
+  background: var(--accent); color: var(--panel);
+  font-family: var(--mono); font-size: .72rem; font-weight: 650;
+  text-transform: uppercase; letter-spacing: .04em;
+}
 .field-note-cta {
   margin-top: 1.5rem; padding: .8rem 1.05rem; border-radius: 8px;
   background: var(--panel-alt); border: 1px dashed var(--border);
@@ -989,6 +1014,17 @@ def _render_directory(contributors: list[Contributor]) -> str:
     )
 
 
+def contributor_names(papers: list[dict[str, Any]], profiles: dict[str, dict[str, Any]]) -> dict[str, str]:
+    """Public name for each lowercase handle: the profile's if there is one, else the credited name."""
+    names = {
+        credit["handle"].casefold(): credit["contributor"]
+        for paper in papers for credit, _ in _credits(paper)
+        if isinstance(credit.get("handle"), str) and credit.get("contributor")
+    }
+    names.update({raw.casefold(): p["display_name"] for raw, p in profiles.items() if p.get("display_name")})
+    return names
+
+
 def render_contributor_site(
     papers: list[dict[str, Any]],
     profiles: dict[str, dict[str, Any]],
@@ -1124,5 +1160,12 @@ def render_contributor_site(
             aliases,
             family_titles,
             field_notes=notes_by_slug.get(contributor.slug),
+        )
+    # A merged post is enough for a page, but only recorded contributions join the directory.
+    for slug in notes_by_slug.keys() - {contributor.slug for contributor in contributors}:
+        note = notes_by_slug[slug][0]
+        stem, handle, profile = identities.get(slug, (None, note["handle"], {}))
+        pages[f"{slug}/index.html"] = render_hub_contributor_page(
+            slug, handle, note["display_name"], profile, profile_stem=stem, field_notes=notes_by_slug[slug],
         )
     return pages

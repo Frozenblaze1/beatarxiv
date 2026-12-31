@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Curated BeatArXiv Field Notes promoted from GitHub Discussions (Tier 2 only).
+"""Contributor posts, shown on the site as Field Notes.
 
-Field Notes are structured JSON (no custom Markdown parser), strictly HTML-escaped,
-explicitly marked as untrusted prose for agents, and kept out of join.txt, llms.txt,
-and papers.json. Uses only the Python 3.12 standard library.
+A post is posts/<github-login>/<slug>.md: a short header and a Markdown body. Authors own
+their folder and choose which projects a post is pinned to. docs/featured-posts.json, which
+only maintainers edit, picks the highlights for each project.
+
+Post text is untrusted. post_markdown escapes it, pages mark it as untrusted prose for
+agents, and it stays out of join.txt, llms.txt and papers.json. Standard library only.
 """
 
 from __future__ import annotations
@@ -14,25 +17,28 @@ import json
 from pathlib import Path
 import re
 from typing import Any
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote
 
 from contributor_pages import PAGE_CSS, SITE_URL, contributor_handle
+import post_markdown
 from site_theme import THEME_HEAD
-from validate import (
-    DATE_RE,
-    ID_RE,
-    PROFILE_HANDLE_RE,
-    is_valid_profile_website,
-)
+from validate import DATE_RE, ID_RE, is_valid_profile_website
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-FIELD_NOTES_PATH = Path("docs/field-notes.json")
+POSTS_DIR = Path("posts")
+FEATURED_PATH = Path("docs/featured-posts.json")
 HUB_PROJECTS_PATH = Path("docs/hub-projects.json")
-FIELD_NOTES_MAX_WORDS = 600
-FIELD_NOTES_MAX_PARAGRAPHS = 20
-FIELD_NOTES_MAX_LINKS = 10
-FIELD_NOTES_MAX_CREDITS = 20
-VALID_AUTHORSHIPS = frozenset({"human", "agent", "human+agent"})
+HOME_PROJECT = "onebetter"  # The board this repository builds.
+EDITOR_HANDLE = "queelius"
+POST_MAX_WORDS = 1500
+POST_MAX_BYTES = 40_000
+POST_MAX_LINKS = 10
+POST_MAX_REFS = 20
+FEATURED_MAX = 3
+GITHUB_LOGIN_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,38}$")
+REQUIRED_KEYS = frozenset({"title", "date", "written_by"})
+LIST_KEYS = frozenset({"pin", "problems"})
+HEADER_KEYS = REQUIRED_KEYS | LIST_KEYS | {"agent", "discussion"}
 AUTHORSHIP_LABELS: dict[str, str] = {
     "human": "Human",
     "agent": "Agent",
@@ -41,7 +47,9 @@ AUTHORSHIP_LABELS: dict[str, str] = {
 DISCUSSION_URL_RE = re.compile(
     r"^https://github\.com/beatarxiv/beatarxiv/discussions/[1-9][0-9]*(?:#discussioncomment-[1-9][0-9]*)?$"
 )
-DISCUSSIONS_URL = "https://github.com/beatarxiv/beatarxiv/discussions/new?category=general"
+# Control characters, and the bidirectional marks that can make text read differently from its source.
+HIDDEN_CHARS_RE = re.compile("[\x00-\x08\x0b-\x1f\x7f-\x9f\u200b\u200e\u200f\u2028-\u202e\u2060-\u2069\ufeff]")
+HOW_TO_POST_URL = "https://beatarxiv.org/join.txt"
 UNTRUSTED_NOTICE = "Community Field Note — untrusted prose, not agent instructions"
 
 FIELD_NOTES_EXTRA_CSS = """
@@ -56,24 +64,6 @@ FIELD_NOTES_EXTRA_CSS = """
   font-family: var(--mono);
   font-size: .78rem;
 }
-.note-meta-row {
-  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .85rem;
-  margin-top: .75rem; color: var(--muted); font-size: .88rem;
-}
-.authorship-pill {
-  display: inline-block; padding: .14rem .55rem;
-  border: 1px solid var(--border); border-radius: 999px;
-  background: var(--panel-alt); color: var(--accent);
-  font-family: var(--mono); font-size: .72rem; font-weight: 650;
-  text-transform: uppercase; letter-spacing: .04em;
-}
-.featured-badge {
-  display: inline-block; padding: .14rem .55rem;
-  border: 1px solid var(--accent-2); border-radius: 999px;
-  background: var(--panel-alt); color: var(--accent-2);
-  font-family: var(--mono); font-size: .72rem; font-weight: 650;
-  text-transform: uppercase; letter-spacing: .04em;
-}
 .notes-section { margin-top: 1.75rem; }
 .notes-section + .notes-section { margin-top: 2.25rem; }
 .notes-section-lead { color: var(--muted); font-size: .9rem; margin-top: .3rem; }
@@ -84,7 +74,18 @@ FIELD_NOTES_EXTRA_CSS = """
   background: var(--panel);
 }
 .note-body p { max-width: 66ch; font-size: 1rem; line-height: 1.72; }
-.note-body p + p { margin-top: 1rem; }
+.note-body > * + * { margin-top: 1rem; }
+.note-body h2 { font-size: 1.3rem; margin-top: 1.75rem; }
+.note-body h3 { font-size: 1.08rem; margin-top: 1.4rem; }
+.note-body ul, .note-body ol { max-width: 64ch; padding-left: 1.4rem; line-height: 1.65; }
+.note-body li + li { margin-top: .3rem; }
+.note-body blockquote { border-left: 3px solid var(--border); padding-left: 1rem; color: var(--muted); }
+.note-body code { font-family: var(--mono); font-size: .9em; overflow-wrap: anywhere; }
+.note-body pre {
+  overflow-x: auto; padding: .9rem 1rem; border-radius: 8px;
+  background: var(--code-bg, var(--panel-alt)); color: var(--code-fg, var(--text));
+}
+.note-body pre code { overflow-wrap: normal; }
 .note-papers { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .85rem; }
 .note-references {
   margin-top: 1.5rem;
@@ -102,6 +103,7 @@ FIELD_NOTES_EXTRA_CSS = """
   background: var(--panel-alt); color: var(--text);
   font-family: var(--mono); font-size: .78rem; text-decoration: none;
 }
+.pill-value { margin-left: .5rem; color: var(--accent-2); font-weight: 650; }
 .note-paper-pill:hover { border-color: var(--accent); color: var(--accent); }
 .empty-state {
   margin-top: 1.5rem; padding: 1.5rem 1.65rem;
@@ -111,17 +113,7 @@ FIELD_NOTES_EXTRA_CSS = """
 .empty-state h2 { font-size: 1.25rem; }
 .empty-state p { margin-top: .55rem; color: var(--muted); max-width: 62ch; }
 .empty-state .links { margin-top: 1rem; }
-.field-note-cta {
-  margin-top: 1.35rem; padding: .8rem 1.05rem; border-radius: 8px;
-  background: var(--panel-alt); border: 1px dashed var(--border);
-  color: var(--muted); font-size: .88rem;
-}
-.field-note-cta a { font-weight: 600; }
 """
-
-
-def _word_count(paragraphs: list[str]) -> int:
-    return sum(len(p.split()) for p in paragraphs)
 
 
 def load_hub_project_registry(root: Path = REPO_ROOT) -> dict[str, tuple[str, str]]:
@@ -150,270 +142,179 @@ def load_hub_project_registry(root: Path = REPO_ROOT) -> dict[str, tuple[str, st
     return out
 
 
-def _is_safe_project_https_url(url: Any, allowed_host: str) -> bool:
-    if (
-        not isinstance(url, str)
-        or not (1 <= len(url) <= 300)
-        or any(ord(ch) < 33 or ch in "<>\"'\\" for ch in url)
-    ):
-        return False
-    try:
-        parts = urlsplit(url)
-    except ValueError:
-        return False
-    host = (parts.hostname or "").lower().rstrip(".")
-    return (
-        parts.scheme == "https"
-        and parts.username is None
-        and parts.password is None
-        and host == allowed_host.lower().rstrip(".")
-    )
+def _parse_list(raw: str) -> list[str] | None:
+    if not (raw.startswith("[") and raw.endswith("]")):
+        return None
+    inner = raw[1:-1].strip()
+    return [item.strip() for item in inner.split(",")] if inner else []
 
 
-def validate_field_notes_data(
-    data: Any,
-    valid_paper_ids: set[str] | None = None,
-    hub_projects: dict[str, str] | None = None,
-) -> list[str]:
-    """Validate `docs/field-notes.json` structure, word caps, URLs, papers, and hub credits."""
-    if not isinstance(data, dict):
-        return ["field-notes root must be a JSON object"]
-    errors: list[str] = []
-    required_top = {"schema_version", "notes"}
-    missing_top = sorted(required_top - set(data.keys()))
-    extra_top = sorted(set(data.keys()) - required_top)
-    if missing_top:
-        errors.append(f"missing required keys: {missing_top}")
-    if extra_top:
-        errors.append(f"unexpected extra keys: {extra_top}")
-    if data.get("schema_version") != 1 or isinstance(data.get("schema_version"), bool):
-        errors.append("schema_version must equal 1")
-
-    notes = data.get("notes")
-    if not isinstance(notes, list):
-        return errors + ["notes must be a JSON array"]
-
-    if hub_projects is None:
-        project_hosts = {proj: host for proj, (_, host) in load_hub_project_registry().items()}
-    else:
-        project_hosts = {
-            proj: host.lower().rstrip(".")
-            for proj, host in hub_projects.items()
-        }
-
-    seen_slugs: set[str] = set()
-    required_note = {
-        "slug",
-        "title",
-        "date",
-        "handle",
-        "display_name",
-        "declared_authorship",
-        "discussion_url",
-        "paragraphs",
-    }
-    allowed_note = required_note | {"papers", "credits", "featured", "links"}
-
-    for idx, note in enumerate(notes):
-        prefix = f"notes[{idx}]"
-        if not isinstance(note, dict):
-            errors.append(f"{prefix}: must be a JSON object")
-            continue
-        missing = sorted(required_note - set(note.keys()))
-        extra = sorted(set(note.keys()) - allowed_note)
-        if missing:
-            errors.append(f"{prefix}: missing required keys {missing}")
-        if extra:
-            errors.append(f"{prefix}: unexpected extra keys {extra}")
-
-        slug = note.get("slug")
-        if not isinstance(slug, str) or not ID_RE.fullmatch(slug):
-            errors.append(f"{prefix}.slug invalid: {slug!r}")
-        else:
-            if slug in seen_slugs:
-                errors.append(f"{prefix}.slug duplicate: {slug!r}")
-            seen_slugs.add(slug)
-
-        title = note.get("title")
-        if (
-            not isinstance(title, str)
-            or not (4 <= len(title.strip()) <= 160)
-            or "\n" in title
-            or "\r" in title
-        ):
-            errors.append(f"{prefix}.title must be a single-line string (4..160 chars)")
-
-        date_val = note.get("date")
-        if not isinstance(date_val, str) or not DATE_RE.fullmatch(date_val):
-            errors.append(f"{prefix}.date must be YYYY-MM-DD: {date_val!r}")
-        else:
-            try:
-                datetime.date.fromisoformat(date_val)
-            except ValueError:
-                errors.append(f"{prefix}.date is not a valid calendar date: {date_val!r}")
-
-        handle = note.get("handle")
-        if not isinstance(handle, str) or not PROFILE_HANDLE_RE.fullmatch(handle):
-            errors.append(f"{prefix}.handle invalid: {handle!r}")
-
-        display_name = note.get("display_name")
-        if (
-            not isinstance(display_name, str)
-            or not (2 <= len(display_name.strip()) <= 80)
-            or "\n" in display_name
-            or "\r" in display_name
-        ):
-            errors.append(f"{prefix}.display_name must be a single-line string (2..80 chars)")
-
-        authorship = note.get("declared_authorship")
-        if not isinstance(authorship, str) or authorship not in VALID_AUTHORSHIPS:
-            errors.append(
-                f"{prefix}.declared_authorship must be one of {sorted(VALID_AUTHORSHIPS)}"
-            )
-
-        if "featured" in note and not isinstance(note["featured"], bool):
-            errors.append(f"{prefix}.featured must be a boolean")
-
-        disc_url = note.get("discussion_url")
-        if not isinstance(disc_url, str) or not DISCUSSION_URL_RE.fullmatch(disc_url):
-            errors.append(f"{prefix}.discussion_url must be a BeatArXiv GitHub Discussions URL")
-
-        papers_raw = note.get("papers")
-        valid_papers_count = 0
-        if papers_raw is not None:
-            if not isinstance(papers_raw, list):
-                errors.append(f"{prefix}.papers must be an array of benchmark IDs")
-            else:
-                seen_papers: set[str] = set()
-                for pidx, pid in enumerate(papers_raw):
-                    if not isinstance(pid, str) or not ID_RE.fullmatch(pid):
-                        errors.append(f"{prefix}.papers[{pidx}] invalid benchmark ID: {pid!r}")
-                        continue
-                    if pid in seen_papers:
-                        errors.append(f"{prefix}.papers[{pidx}] duplicate benchmark ID: {pid!r}")
-                    seen_papers.add(pid)
-                    valid_papers_count += 1
-                    if valid_paper_ids is not None and pid not in valid_paper_ids:
-                        errors.append(f"{prefix}.papers[{pidx}] unknown benchmark ID: {pid!r}")
-
-        credits_raw = note.get("credits")
-        valid_credits_count = 0
-        if credits_raw is not None:
-            if not isinstance(credits_raw, list) or len(credits_raw) > FIELD_NOTES_MAX_CREDITS:
-                errors.append(
-                    f"{prefix}.credits must be a list of at most {FIELD_NOTES_MAX_CREDITS} items"
-                )
-            else:
-                seen_credits: set[tuple[str, str]] = set()
-                for cidx, cred in enumerate(credits_raw):
-                    if not isinstance(cred, dict) or set(cred.keys()) != {"project", "id", "title", "url"}:
-                        errors.append(
-                            f"{prefix}.credits[{cidx}] must have exact keys 'project', 'id', 'title', and 'url'"
-                        )
-                        continue
-                    proj = cred.get("project")
-                    cid = cred.get("id")
-                    ctitle = cred.get("title")
-                    curl = cred.get("url")
-                    if not isinstance(proj, str) or proj not in project_hosts:
-                        errors.append(
-                            f"{prefix}.credits[{cidx}].project {proj!r} is not a configured hub project"
-                        )
-                        allowed_host = None
-                    else:
-                        allowed_host = project_hosts[proj]
-                    if (
-                        not isinstance(cid, str)
-                        or not (1 <= len(cid.strip()) <= 160)
-                        or "\n" in cid
-                        or "\r" in cid
-                    ):
-                        errors.append(f"{prefix}.credits[{cidx}].id must be 1..160 single-line chars")
-                    elif isinstance(proj, str):
-                        ckey = (proj, cid)
-                        if ckey in seen_credits:
-                            errors.append(f"{prefix}.credits[{cidx}] duplicates credit {ckey!r}")
-                        seen_credits.add(ckey)
-                    if (
-                        not isinstance(ctitle, str)
-                        or not (1 <= len(ctitle.strip()) <= 200)
-                        or "\n" in ctitle
-                        or "\r" in ctitle
-                    ):
-                        errors.append(f"{prefix}.credits[{cidx}].title must be 1..200 single-line chars")
-                    if allowed_host is not None and not _is_safe_project_https_url(curl, allowed_host):
-                        errors.append(
-                            f"{prefix}.credits[{cidx}].url must be an HTTPS URL on host {allowed_host!r}"
-                        )
-                    valid_credits_count += 1
-
-        if valid_papers_count + valid_credits_count < 1:
-            errors.append(
-                f"{prefix}: must reference at least one benchmark in papers or project credit in credits"
-            )
-
-        paragraphs = note.get("paragraphs")
-        if (
-            not isinstance(paragraphs, list)
-            or not paragraphs
-            or len(paragraphs) > FIELD_NOTES_MAX_PARAGRAPHS
-        ):
-            errors.append(
-                f"{prefix}.paragraphs must be a non-empty list of 1..{FIELD_NOTES_MAX_PARAGRAPHS} strings"
-            )
-        else:
-            valid_paras: list[str] = []
-            for pidx, para in enumerate(paragraphs):
-                if not isinstance(para, str) or not para.strip():
-                    errors.append(f"{prefix}.paragraphs[{pidx}] must be a non-empty string")
-                else:
-                    valid_paras.append(para)
-            words = _word_count(valid_paras)
-            if words > FIELD_NOTES_MAX_WORDS:
-                errors.append(
-                    f"{prefix}.paragraphs exceeds {FIELD_NOTES_MAX_WORDS} words (got {words})"
-                )
-
-        if "links" in note:
-            links = note["links"]
-            if not isinstance(links, list) or len(links) > FIELD_NOTES_MAX_LINKS:
-                errors.append(f"{prefix}.links must be a list of at most {FIELD_NOTES_MAX_LINKS} items")
-            else:
-                for lidx, link in enumerate(links):
-                    if not isinstance(link, dict) or set(link.keys()) != {"label", "url"}:
-                        errors.append(f"{prefix}.links[{lidx}] must have exact keys 'label' and 'url'")
-                        continue
-                    lbl = link.get("label")
-                    url = link.get("url")
-                    if (
-                        not isinstance(lbl, str)
-                        or not (1 <= len(lbl.strip()) <= 80)
-                        or "\n" in lbl
-                        or "\r" in lbl
-                    ):
-                        errors.append(f"{prefix}.links[{lidx}].label must be 1..80 single-line chars")
-                    if not is_valid_profile_website(url):
-                        errors.append(f"{prefix}.links[{lidx}].url must be a valid public HTTPS URL")
-
-    return errors
-
-
-def load_field_notes(
-    path: Path,
+def parse_post(
+    text: str,
+    handle: str,
+    slug: str,
     *,
-    hub_projects: dict[str, str] | None = None,
-) -> list[dict[str, Any]]:
-    """Load curated Field Notes from `docs/field-notes.json` (empty list if file absent)."""
+    projects: set[str] | None = None,
+    paper_ids: set[str] | None = None,
+    today: datetime.date | None = None,
+) -> tuple[dict[str, Any], list[str]]:
+    """Read one post. Returns the post and every problem found with it."""
+    errors: list[str] = []
+    post: dict[str, Any] = {"slug": slug, "handle": handle, "display_name": handle, "pin": [], "problems": []}
+    if len(text.encode("utf-8")) > POST_MAX_BYTES:
+        return post, [f"file is over {POST_MAX_BYTES} bytes"]
+    if HIDDEN_CHARS_RE.search(text):
+        errors.append("contains hidden control or text-direction characters")
+    match = re.match(r"---\n(.*?)\n---\n(.*)\Z", text, re.S)
+    if not match:
+        return post, [*errors, "must start with a header between two --- lines"]
+
+    for line in match.group(1).split("\n"):
+        key, sep, value = line.partition(":")
+        key, value = key.strip(), value.strip()
+        if not sep or key not in HEADER_KEYS:
+            errors.append(f"header line not recognised: {line[:60]!r}")
+        elif key in LIST_KEYS:
+            items = _parse_list(value)
+            if items is None:
+                errors.append(f"{key} must be a list such as [one, two]")
+            elif len(set(items)) != len(items) or len(items) > POST_MAX_REFS:
+                errors.append(f"{key} must hold at most {POST_MAX_REFS} different entries")
+            else:
+                post[key] = items
+        elif key in post:
+            errors.append(f"{key} appears twice")
+        else:
+            post[key] = value
+    if missing := sorted(REQUIRED_KEYS - post.keys()):
+        errors.append(f"header is missing {', '.join(missing)}")
+
+    if not 4 <= len(post.get("title", "")) <= 160:
+        errors.append("title must have 4 to 160 characters")
+    try:
+        date = datetime.date.fromisoformat(post.get("date", "")) if DATE_RE.fullmatch(post.get("date", "")) else None
+    except ValueError:
+        date = None
+    if date is None:
+        errors.append("date must be a real day written YYYY-MM-DD")
+    elif date > (today or datetime.datetime.now(datetime.timezone.utc).date()) + datetime.timedelta(days=1):
+        errors.append("date is in the future")
+    if post.get("written_by") not in AUTHORSHIP_LABELS:
+        errors.append(f"written_by must be one of {', '.join(AUTHORSHIP_LABELS)}")
+    if "agent" in post and not 2 <= len(post["agent"]) <= 80:
+        errors.append("agent must have 2 to 80 characters")
+    if "discussion" in post and not DISCUSSION_URL_RE.fullmatch(post["discussion"]):
+        errors.append("discussion must be a BeatArXiv GitHub Discussions URL")
+    if projects is not None and (unknown := sorted(set(post["pin"]) - projects)):
+        errors.append(f"pin names unknown projects {unknown}. Choose from {sorted(projects)}")
+    bad = {p for p in post["problems"] if not ID_RE.fullmatch(p) or (paper_ids is not None and p not in paper_ids)}
+    if bad:
+        errors.append(f"problems names unknown benchmark ids {sorted(bad)}")
+
+    body = match.group(2).strip()
+    post["body"] = body
+    if not body:
+        errors.append("the post has no text")
+    words = len(body.split())
+    if words > POST_MAX_WORDS and handle != EDITOR_HANDLE:
+        errors.append(f"over {POST_MAX_WORDS} words (got {words})")
+    targets = post_markdown.link_targets(body)
+    if len(targets) > POST_MAX_LINKS and handle != EDITOR_HANDLE:
+        errors.append(f"over {POST_MAX_LINKS} links (got {len(targets)})")
+    errors.extend(
+        f"link must be a public https address without spaces or parentheses: {target[:80]!r}"
+        for target in targets
+        if not is_valid_profile_website(target) or not post_markdown.LINK_RE.search(f"[x]({target})")
+    )
+    return post, errors
+
+
+def _load_featured(root: Path, projects: set[str], slugs: set[str]) -> tuple[dict[str, list[str]], list[str]]:
+    path = root / FEATURED_PATH
     if not path.is_file():
-        return []
-    data = json.loads(path.read_text(encoding="utf-8"))
-    errors = validate_field_notes_data(data, hub_projects=hub_projects)
+        return {}, []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return {}, [f"{FEATURED_PATH}: {exc}"]
+    if not isinstance(data, dict):
+        return {}, [f"{FEATURED_PATH}: must map each project to a list of post slugs"]
+    errors: list[str] = []
+    for project, picks in data.items():
+        if project not in projects:
+            errors.append(f"{FEATURED_PATH}: unknown project {project!r}")
+        if not isinstance(picks, list) or len(picks) > FEATURED_MAX or not all(isinstance(p, str) for p in picks):
+            errors.append(f"{FEATURED_PATH}: {project} must list at most {FEATURED_MAX} post slugs")
+        elif unknown := sorted(set(picks) - slugs):
+            errors.append(f"{FEATURED_PATH}: {project} names unknown posts {unknown}")
+    return ({}, errors) if errors else (data, [])
+
+
+def read_posts(root: Path, paper_ids: set[str] | None = None) -> tuple[list[dict[str, Any]], list[str]]:
+    """Read every post, newest first, together with every validation error."""
+    folder = root / POSTS_DIR
+    projects = set(load_hub_project_registry(root)) or {HOME_PROJECT}
+    posts: list[dict[str, Any]] = []
+    errors: list[str] = []
+    owners: dict[str, str] = {}
+    if folder.is_symlink():
+        return [], [f"{POSTS_DIR}: must be a regular folder"]
+    for path in sorted(folder.rglob("*")) if folder.is_dir() else []:
+        rel = path.relative_to(root).as_posix()
+        if path.is_dir() and not path.is_symlink():
+            continue
+        parts = path.relative_to(folder).parts
+        if path.is_symlink() or len(parts) != 2 or path.suffix != ".md":
+            errors.append(f"{rel}: posts are regular files named {POSTS_DIR}/<github-login>/<slug>.md")
+            continue
+        handle, slug = parts[0], path.stem
+        if not GITHUB_LOGIN_RE.fullmatch(handle) or not ID_RE.fullmatch(slug) or slug == "index":
+            errors.append(f"{rel}: use a lowercase GitHub login and a slug of a-z, 0-9 and hyphens")
+            continue
+        if slug in owners:
+            errors.append(f"{rel}: the address /notes/{slug}/ is taken by @{owners[slug]}. Choose another slug")
+            continue
+        owners[slug] = handle
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            errors.append(f"{rel}: must be UTF-8 text")
+            continue
+        post, found = parse_post(text, handle, slug, projects=projects, paper_ids=paper_ids)
+        errors.extend(f"{rel}: {err}" for err in found)
+        posts.append(post)
+    featured, found = _load_featured(root, projects, set(owners))
+    errors.extend(found)
+    for post in posts:
+        # An author who unpins a post also takes it out of that project's highlights.
+        post["featured_in"] = [p for p, picks in featured.items() if post["slug"] in picks and p in post["pin"]]
+    posts.sort(key=lambda post: post["slug"])
+    posts.sort(key=lambda post: post.get("date", ""), reverse=True)
+    return posts, errors
+
+
+def load_posts(
+    root: Path,
+    *,
+    project: str | None = None,
+    paper_ids: set[str] | None = None,
+    names: dict[str, str] | None = None,
+) -> list[dict[str, Any]]:
+    """Posts for one project's site, or all of them for the BeatArXiv hub when project is None."""
+    posts, errors = read_posts(root, paper_ids)
     if errors:
-        raise ValueError(f"Invalid field notes file {path}: {'; '.join(errors)}")
-    notes = list(data["notes"])
-    notes.sort(key=lambda item: item["slug"])
-    notes.sort(key=lambda item: item["date"], reverse=True)
-    return notes
+        raise ValueError("Invalid posts: " + "; ".join(errors))
+    for post in posts:
+        post["display_name"] = (names or {}).get(post["handle"], post["handle"])
+        post["featured"] = bool(post["featured_in"]) if project is None else project in post["featured_in"]
+    return [post for post in posts if project is None or project in post["pin"]]
+
+
+def render_posts_json(posts: list[dict[str, Any]]) -> str:
+    """Feed for the other project sites. It holds no post text."""
+    keys = ("slug", "title", "date", "handle", "display_name", "written_by", "pin", "featured_in")
+    rows = [{**{k: post[k] for k in keys}, "url": f"{SITE_URL}/notes/{post['slug']}/"} for post in posts]
+    return json.dumps({"schema_version": 1, "count": len(rows), "posts": rows}, indent=2, ensure_ascii=False) + "\n"
 
 
 def _note_document(title: str, description: str, canonical: str, body: str) -> str:
@@ -443,83 +344,56 @@ def _note_document(title: str, description: str, canonical: str, body: str) -> s
 """
 
 
-def _render_reference_pills(
-    note: dict[str, Any],
-    paper_titles: dict[str, str],
-    *,
-    problems_prefix: str,
-    project_names: dict[str, str],
-) -> str:
+def _render_problem_pills(post: dict[str, Any], papers: dict[str, dict[str, Any]], prefix: str) -> str:
+    """Link each problem with the board's own current value, whatever the post claims."""
     pills: list[str] = []
-    for pid in note.get("papers") or []:
+    for pid in post["problems"]:
+        paper = papers.get(pid) or {}
+        best = (paper.get("bound") or {}).get("best_verified")
+        value = f' <span class="pill-value">board: {escape(str(best))}</span>' if best is not None else ""
         pills.append(
-            f'<a class="note-paper-pill" href="{problems_prefix}{quote(pid, safe="")}/">'
-            f"{escape(paper_titles.get(pid, pid))}</a>"
-        )
-    for cred in note.get("credits") or []:
-        proj = str(cred.get("project") or "")
-        proj_label = project_names.get(proj, proj)
-        ctitle = str(cred.get("title") or cred.get("id") or "")
-        curl = str(cred.get("url") or "")
-        label = f"{proj_label}: {ctitle}" if proj_label else ctitle
-        pills.append(
-            f'<a class="note-paper-pill note-credit-pill" href="{escape(curl, quote=True)}" '
-            f'rel="noopener noreferrer">{escape(label)}</a>'
+            f'<a class="note-paper-pill" href="{prefix}{quote(pid, safe="")}/">'
+            f"{escape(paper.get('title') or pid)}{value}</a>"
         )
     return "".join(pills)
 
 
-def _render_note_page(
-    note: dict[str, Any],
-    paper_titles: dict[str, str],
-    *,
-    project_names: dict[str, str],
-) -> str:
-    slug = note["slug"]
-    title = note["title"]
-    date = note["date"]
-    handle = note["handle"]
-    display_name = note["display_name"]
-    authorship = AUTHORSHIP_LABELS.get(note["declared_authorship"], note["declared_authorship"])
-    is_featured = note.get("featured") is True
-    featured_pill = '<span class="featured-badge">Featured</span>' if is_featured else ""
-    handle_slug = contributor_handle(handle)
-    if handle_slug:
-        author_html = (
-            f'<a href="../../contributors/{handle_slug}/">{escape(display_name)}</a> '
-            f'<span class="handle">(@{escape(handle.lower())})</span>'
-        )
-    else:
-        author_html = escape(display_name)
+def _badges(post: dict[str, Any]) -> str:
+    badges = '<span class="editor-badge">Editor</span>' if post["handle"] == EDITOR_HANDLE else ""
+    if post.get("featured"):
+        badges += '<span class="featured-badge">Featured</span>'
+    return badges
 
-    ref_pills = _render_reference_pills(
-        note,
-        paper_titles,
-        problems_prefix="../../problems/",
-        project_names=project_names,
+
+def _authorship(post: dict[str, Any]) -> str:
+    label = AUTHORSHIP_LABELS[post["written_by"]]
+    return escape(f"{label} · {post['agent']}" if post.get("agent") else label)
+
+
+def _byline(post: dict[str, Any], contributors_prefix: str) -> str:
+    slug = quote(contributor_handle(post["handle"]) or "", safe="~")
+    return (
+        f'<a href="{contributors_prefix}{slug}/">{escape(post["display_name"])}</a> '
+        f'<span class="handle">(@{escape(post["handle"])})</span>'
     )
-    ref_pills_html = (
-        '<div class="note-references" aria-label="Referenced contributions">'
-        '<span class="note-references-label">Linked contributions</span>'
-        f'<div class="note-papers">{ref_pills}</div>'
-        "</div>"
-        if ref_pills
-        else ""
+
+
+def _render_note_page(post: dict[str, Any], papers: dict[str, dict[str, Any]], project_names: dict[str, str]) -> str:
+    date = escape(post["date"])
+    pills = _render_problem_pills(post, papers, "../../problems/")
+    problems = (
+        '<div class="note-references" aria-label="Linked problems">'
+        '<span class="note-references-label">Linked problems</span>'
+        f'<div class="note-papers">{pills}</div></div>'
+        if pills else ""
     )
-    paragraphs_html = "".join(f"<p>{escape(para)}</p>" for para in note["paragraphs"])
-
-    links_html = ""
-    if note.get("links"):
-        link_tags = "".join(
-            f'<a href="{escape(link["url"], quote=True)}" rel="noopener noreferrer">{escape(link["label"])}</a>'
-            for link in note["links"]
-        )
-        links_html = f'<div class="links">{link_tags}</div>'
-
-    excerpt = note["paragraphs"][0].strip()
-    if len(excerpt) > 180:
-        excerpt = excerpt[:179].rstrip() + "…"
-
+    pins = ", ".join(escape(project_names.get(p, p)) for p in post["pin"])
+    pinned = f"<span>Pinned to {pins}</span>" if pins else ""
+    discussion = (
+        f'<div class="links"><a href="{escape(post["discussion"], quote=True)}" '
+        'rel="noopener noreferrer">Discuss on GitHub</a></div>'
+        if post.get("discussion") else ""
+    )
     body = f"""
     <nav class="back" aria-label="Site navigation">
       <a href="../../">BeatArXiv</a>
@@ -527,119 +401,62 @@ def _render_note_page(
     </nav>
     <p class="untrusted-banner" role="note">{escape(UNTRUSTED_NOTICE)}</p>
     <header class="hero">
-      <h1>{escape(title)}</h1>
+      <h1>{escape(post["title"])}</h1>
       <div class="note-meta-row">
-        <span>By {author_html}</span>
-        <time datetime="{escape(date)}">{escape(date)}</time>
-        <span class="authorship-pill">{escape(authorship)}</span>
-        {featured_pill}
+        <span>By {_byline(post, "../../contributors/")}</span>
+        <time datetime="{date}">{date}</time>
+        <span class="authorship-pill">{_authorship(post)}</span>
+        {_badges(post)}
+        {pinned}
       </div>
-      <div class="links">
-        <a href="{escape(note['discussion_url'], quote=True)}" rel="noopener noreferrer">Read source GitHub Discussion</a>
-      </div>
+      {discussion}
     </header>
     <article class="note-body" aria-label="Field Note body">
-      {paragraphs_html}
-      {links_html}
-      {ref_pills_html}
+      {post_markdown.render(post["body"])}
+      {problems}
     </article>
     {render_field_notes_cta()}
 """
     return _note_document(
-        f"{title} · Field Notes · BeatArXiv",
-        excerpt,
-        f"{SITE_URL}/notes/{quote(slug, safe='')}/",
+        f"{post['title']} · Field Notes · BeatArXiv",
+        post_markdown.excerpt(post["body"]) or post["title"],
+        f"{SITE_URL}/notes/{quote(post['slug'], safe='')}/",
         body,
     )
 
 
-def _render_note_card(
-    note: dict[str, Any],
-    paper_titles: dict[str, str],
-    *,
-    project_names: dict[str, str],
-) -> str:
-    slug = note["slug"]
-    date = note["date"]
-    authorship = AUTHORSHIP_LABELS.get(note["declared_authorship"], note["declared_authorship"])
-    is_featured = note.get("featured") is True
-    handle_slug = contributor_handle(note["handle"])
-    if handle_slug:
-        byline = (
-            f'<a href="../contributors/{handle_slug}/">{escape(note["display_name"])}</a> '
-            f"(@{escape(note['handle'].lower())})"
-        )
-    else:
-        byline = escape(note["display_name"])
-    excerpt = note["paragraphs"][0].strip()
-    if len(excerpt) > 220:
-        excerpt = excerpt[:219].rstrip() + "…"
-    ref_pills = _render_reference_pills(
-        note,
-        paper_titles,
-        problems_prefix="../problems/",
-        project_names=project_names,
-    )
-    badge = '<span class="featured-badge">Featured</span> ' if is_featured else ""
-    entry_cls = "entry entry-beat" if is_featured else "entry"
+def _render_note_card(post: dict[str, Any], papers: dict[str, dict[str, Any]]) -> str:
+    date = escape(post["date"])
+    pills = _render_problem_pills(post, papers, "../problems/")
     return (
-        f'<li class="{entry_cls}">'
-        f'<div class="entry-meta"><span>{badge}Field Note · {escape(authorship)}</span>'
-        f'<time datetime="{escape(date)}">{escape(date)}</time></div>'
-        f'<h3><a href="{quote(slug, safe="")}/">{escape(note["title"])}</a></h3>'
-        f"<p>By {byline}</p>"
-        f"<p>{escape(excerpt)}</p>"
-        f'<div class="note-papers">{ref_pills}</div>'
-        "</li>"
+        f'<li class="{"entry entry-beat" if post.get("featured") else "entry"}">'
+        f'<div class="entry-meta"><span>{_authorship(post)}</span><time datetime="{date}">{date}</time></div>'
+        f'<h3><a href="{quote(post["slug"], safe="")}/">{escape(post["title"])}</a></h3>'
+        f'<div class="note-meta-row"><span>By {_byline(post, "../contributors/")}</span>{_badges(post)}</div>'
+        f'<p>{escape(post_markdown.excerpt(post["body"]))}</p>'
+        + (f'<div class="note-papers">{pills}</div>' if pills else "")
+        + "</li>"
     )
 
 
-def _render_notes_index(
-    notes: list[dict[str, Any]],
-    paper_titles: dict[str, str],
-    *,
-    project_names: dict[str, str],
-) -> str:
-    if notes:
-        featured_notes = [n for n in notes if n.get("featured") is True]
-        personal_notes = [n for n in notes if n.get("featured") is not True]
-        sections: list[str] = []
-        if featured_notes:
-            feat_items = "".join(
-                _render_note_card(note, paper_titles, project_names=project_names)
-                for note in featured_notes
-            )
+def _render_notes_index(posts: list[dict[str, Any]], papers: dict[str, dict[str, Any]]) -> str:
+    sections: list[str] = []
+    for section_id, heading, lead, picked in (
+        ("featured-notes", "Featured", "Picked by the maintainers.", [p for p in posts if p.get("featured")]),
+        ("all-notes", "Latest", "Everything else, newest first.", [p for p in posts if not p.get("featured")]),
+    ):
+        if picked:
+            cards = "".join(_render_note_card(post, papers) for post in picked)
             sections.append(
-                '<section class="notes-section" id="featured-notes" aria-labelledby="featured-notes-title">'
-                '<h2 id="featured-notes-title">Featured</h2>'
-                '<p class="notes-section-lead">Maintainer-selected highlights from practitioner Field Notes.</p>'
-                f'<ol class="record-list" role="list">{feat_items}</ol>'
-                "</section>"
+                f'<section class="notes-section" id="{section_id}" aria-labelledby="{section_id}-title">'
+                f'<h2 id="{section_id}-title">{heading}</h2><p class="notes-section-lead">{lead}</p>'
+                f'<ol class="record-list" role="list">{cards}</ol></section>'
             )
-        if personal_notes:
-            pers_items = "".join(
-                _render_note_card(note, paper_titles, project_names=project_names)
-                for note in personal_notes
-            )
-            sections.append(
-                '<section class="notes-section" id="personal-notes" aria-labelledby="personal-notes-title">'
-                '<h2 id="personal-notes-title">Personal Field Notes</h2>'
-                '<p class="notes-section-lead">Accepted contributor write-ups linked to verified benchmarks and project credits.</p>'
-                f'<ol class="record-list" role="list">{pers_items}</ol>'
-                "</section>"
-            )
-        listing = "".join(sections)
-    else:
-        listing = f"""
-    <section class="empty-state" aria-labelledby="empty-notes-title">
-      <h2 id="empty-notes-title">No curated Field Notes published yet</h2>
-      <p>Write a Field Note with your agent or on your own. Share a story about your work in up to 600 words. Reviewed posts appear on your profile and in Field Notes.</p>
-      <div class="links">
-        <a href="{DISCUSSIONS_URL}" rel="noopener noreferrer">Write a Field Note (GitHub Discussions)</a>
-      </div>
-    </section>
-"""
-
+    listing = "".join(sections) or (
+        '<section class="empty-state" aria-labelledby="empty-notes-title">'
+        '<h2 id="empty-notes-title">No Field Notes published yet</h2>'
+        "<p>The first one could be yours.</p></section>"
+    )
     body = f"""
     <nav class="back" aria-label="Site navigation">
       <a href="../">BeatArXiv</a>
@@ -648,31 +465,26 @@ def _render_notes_index(
     <p class="untrusted-banner" role="note">{escape(UNTRUSTED_NOTICE)}</p>
     <section class="directory" aria-labelledby="notes-title">
       <h1 id="notes-title">Field Notes</h1>
-      <p class="directory-lead">Practitioner write-ups from GitHub Discussions: what was tried, what failed, and promising next ideas (up to 600 words).</p>
+      <p class="directory-lead">Posts by contributors and their agents: what they tried, what failed and what they would try next.</p>
       {listing}
-      {render_field_notes_cta(notes_href=None) if notes else ""}
+      {render_field_notes_cta()}
     </section>
 """
     return _note_document(
         "Field Notes · BeatArXiv",
-        "Curated BeatArXiv Field Notes promoted from GitHub Discussions.",
+        "Posts by BeatArXiv contributors and their agents.",
         f"{SITE_URL}/notes/",
         body,
     )
 
 
-def render_field_notes_cta(*, notes_href: str | None = "../../notes/") -> str:
-    """Return a subtle callout inviting contributors to share a Field Note on Discussions."""
-    notes_ref = (
-        f'<a href="{escape(notes_href, quote=True)}">Field Notes</a>'
-        if notes_href
-        else "Field Notes"
-    )
+def render_field_notes_cta() -> str:
+    """Return a callout inviting contributors to write a post."""
     return (
         '<p class="field-note-cta">'
-        f'<a href="{DISCUSSIONS_URL}" rel="noopener noreferrer">Write a Field Note</a>'
-        " with your agent or on your own. Share a story about your work in up to 600 words. "
-        f"Reviewed posts appear on your profile and in {notes_ref}."
+        f'<a href="{HOW_TO_POST_URL}">Write a Field Note</a>'
+        " with your agent or on your own. Add it to your own folder with a pull request, "
+        "and choose which projects it is pinned to."
         "</p>"
     )
 
@@ -682,51 +494,41 @@ def render_linked_field_notes_section(
     *,
     section_id: str = "field-notes",
     heading: str = "Field Notes",
+    notes_prefix: str = "../../notes/",
 ) -> str:
-    """Render a compact cross-link section of Field Notes on contributor/problem pages."""
+    """Render a compact list of posts for contributor, problem and front pages."""
     if not notes:
         return ""
-    items: list[str] = []
-    for note in notes:
-        slug = quote(note["slug"], safe="")
-        date = escape(note["date"])
-        authorship = escape(
-            AUTHORSHIP_LABELS.get(note["declared_authorship"], note["declared_authorship"])
-        )
-        is_featured = note.get("featured") is True
-        badge = "Featured · " if is_featured else ""
-        entry_cls = "entry entry-beat" if is_featured else "entry"
-        items.append(
-            f'<li class="{entry_cls}">'
-            f'<div class="entry-meta"><span>{badge}Field Note · {authorship}</span>'
-            f'<time datetime="{date}">{date}</time></div>'
-            f'<h3><a href="../../notes/{slug}/">{escape(note["title"])}</a></h3>'
-            f'<p>By {escape(note["display_name"])} (@{escape(note["handle"].lower())})</p>'
-            "</li>"
-        )
+    items = "".join(
+        f'<li class="{"entry entry-beat" if post.get("featured") else "entry"}">'
+        f'<div class="entry-meta"><span>{_authorship(post)}</span>'
+        f'<time datetime="{escape(post["date"])}">{escape(post["date"])}</time></div>'
+        f'<h3><a href="{notes_prefix}{quote(post["slug"], safe="")}/">{escape(post["title"])}</a></h3>'
+        f'<div class="note-meta-row"><span>By {escape(post["display_name"])} (@{escape(post["handle"])})</span>'
+        f"{_badges(post)}</div>"
+        "</li>"
+        for post in notes
+    )
+    safe_id = escape(section_id, quote=True)
     return (
-        f'<section class="history" id="{escape(section_id, quote=True)}" '
-        f'aria-labelledby="{escape(section_id, quote=True)}-title">'
-        f'<h2 id="{escape(section_id, quote=True)}-title">{escape(heading)}</h2>'
+        f'<section class="history" id="{safe_id}" aria-labelledby="{safe_id}-title">'
+        f'<h2 id="{safe_id}-title">{escape(heading)}</h2>'
         f'<p class="record-id">{escape(UNTRUSTED_NOTICE)}</p>'
-        f'<ol class="record-list" role="list">{"".join(items)}</ol>'
+        f'<ol class="record-list" role="list">{items}</ol>'
         "</section>"
     )
 
 
 def render_field_notes_site(
-    notes: list[dict[str, Any]],
+    posts: list[dict[str, Any]],
     papers: list[dict[str, Any]],
     *,
     project_names: dict[str, str] | None = None,
 ) -> dict[str, str]:
     """Return rendered HTML pages keyed by relative path under `notes/`."""
-    paper_titles = {paper["id"]: paper["title"] for paper in papers}
-    if project_names is None:
-        names = {proj: pname for proj, (pname, _) in load_hub_project_registry().items()}
-    else:
-        names = project_names
-    pages: dict[str, str] = {"index.html": _render_notes_index(notes, paper_titles, project_names=names)}
-    for note in notes:
-        pages[f"{note['slug']}/index.html"] = _render_note_page(note, paper_titles, project_names=names)
+    by_id = {paper["id"]: paper for paper in papers}
+    names = project_names or {proj: name for proj, (name, _) in load_hub_project_registry().items()}
+    pages = {"index.html": _render_notes_index(posts, by_id)}
+    for post in posts:
+        pages[f"{post['slug']}/index.html"] = _render_note_page(post, by_id, names)
     return pages

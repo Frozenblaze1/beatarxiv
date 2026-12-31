@@ -16,7 +16,8 @@ Python 3.10+ verifier (`papers/<id>/verify.py`).
    or their own fork. CI identifies them by GitHub account ID. Alias checks, verifier replay, the site
    build, and tests still run. Either maintainer can finish a passing PR without an owner sign-off.
    An outside PR may only add or modify `papers/<id>/paper.json`, `papers/<id>/README.md`,
-   `CONTRIBUTORS.md`, and the author's own `profiles/<login>.json`; add (never modify)
+   `CONTRIBUTORS.md`, the author's own `profiles/<login>.json`, and posts in the author's own
+   `posts/<login>/` folder; add (never modify)
    `papers/<id>/submissions/*.json`; in a new paper folder also add `verify.py` and `data/*.json`;
    and add (never modify) a `families/<family>.json`.
    Everything else is blocked, as are deletions, renames, and executable files. These fields of

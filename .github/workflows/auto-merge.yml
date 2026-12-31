@@ -161,6 +161,30 @@ jobs:
               return f"changes {', '.join(changed)}" if changed else None
           # END tier1_paper_review_reason
 
+          # BEGIN post_review_reason (unit-tested by tests/test_post_rules.py)
+          def post_review_reason(login: str, author_id: object, slugs: set, base_sha: str, api) -> str | None:
+              """Say why these posts need a maintainer, or None if the author's earlier post was approved.
+
+              `api` reads GitHub and returns None on failure, so an unreadable answer waits for review.
+              The account is matched by its permanent ID, because a login can change hands.
+              """
+              if isinstance(author_id, bool) or not isinstance(author_id, int):
+                  return "the author's account ID is missing"
+              featured = api(f"contents/docs/featured-posts.json?ref={base_sha}")
+              if not isinstance(featured, dict):
+                  return "the featured list could not be read"
+              picked = {slug for picks in featured.values() if isinstance(picks, list) for slug in picks}
+              if edited := sorted(slugs & picked):
+                  return f"{edited[0]} is featured, so a maintainer reviews its edits"
+              commits = api(f"commits?path=posts/{login}&sha={base_sha}&per_page=30")
+              for commit in commits if isinstance(commits, list) else []:
+                  for pull in api(f"commits/{commit.get('sha')}/pulls") or []:
+                      same_repo = ((pull.get("base") or {}).get("repo") or {}).get("full_name") == repo
+                      if same_repo and pull.get("merged_at") and (pull.get("user") or {}).get("id") == author_id:
+                          return None
+              return "this is the author's first post"
+          # END post_review_reason
+
           # 1. Download ci-verified-meta artifact binding CI approval to exact PR, base_sha, and head_sha.
           meta_dir = pathlib.Path("/tmp/ci-verified-meta")
           dl = subprocess.run(
@@ -217,6 +241,10 @@ jobs:
 
           author = (pr.get("user") or {}).get("login") or ""
           author_profile = f"profiles/{author.lower()}.json" if re.fullmatch(r"[a-z0-9][a-z0-9-]*", author.lower()) else None
+          own_post_re = (
+              re.compile(rf"^posts/{re.escape(author.lower())}/({SLUG})\.md\Z")
+              if re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,38}", author.lower()) else None
+          )
 
           # 3. Fetch all changed files (paginated) and enforce strict Tier 1 data-only allow-list.
           files, err = gh_api(f"repos/{repo}/pulls/{pr_num}/files?per_page=100", paginate=True)
@@ -226,6 +254,7 @@ jobs:
               skip(f"PR #{pr_num} file count mismatch ({len(files)} vs {pr.get('changed_files')})")
 
           touched_papers: set[str] = set()
+          touched_posts: set[str] = set()
           for f in files:
               path = f.get("filename", "")
               status = f.get("status", "")
@@ -243,7 +272,25 @@ jobs:
                   continue
               if author_profile and path == author_profile:
                   continue
+              m_post = own_post_re.fullmatch(path) if own_post_re else None
+              if m_post:
+                  touched_posts.add(m_post.group(1))
+                  continue
               skip(f"PR #{pr_num} touches non-Tier-1 path: {path}")
+
+          # The first post by each account waits for a maintainer. Later ones need only the checks.
+          if touched_posts:
+              def read_repo(endpoint: str):
+                  if endpoint.startswith("contents/"):
+                      rel, _, ref = endpoint.removeprefix("contents/").partition("?ref=")
+                      return gh_api_raw_json(repo, rel, ref)[0]
+                  return gh_api(f"repos/{repo}/{endpoint}")[0]
+
+              reason = post_review_reason(
+                  author.lower(), (pr.get("user") or {}).get("id"), touched_posts, tested_base_sha, read_repo
+              )
+              if reason:
+                  skip(f"PR #{pr_num}: {reason} (maintainer review required)")
 
           # 4. Verify every touched benchmark already exists on main and check Tier 1 handle attribution
           #    (never auto-merge new benchmarks or records attributing a handle different from PR author).
@@ -334,6 +381,8 @@ jobs:
               ]
               for slug in sorted(touched_papers):
                   lines.append(f"- Record page: https://beatarxiv.org/problems/{slug}/")
+              for slug in sorted(touched_posts):
+                  lines.append(f"- Field Note: https://beatarxiv.org/notes/{slug}/")
               if author_slug:
                   lines.append(
                       f"- Contributor portfolio: https://beatarxiv.org/contributors/{author_slug}/"

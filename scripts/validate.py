@@ -1173,21 +1173,9 @@ def validate_repo(root: Path = REPO_ROOT, run_verifiers: bool = False) -> list[s
                                     f"docs/hub-projects.json: projects[{idx}].credits_url host {host!r} != allowed_host"
                                 )
 
-    field_notes_file = root / "docs" / "field-notes.json"
-    if field_notes_file.is_file():
-        try:
-            fn_data = load_json_strict(field_notes_file.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, StrictJSONError) as exc:
-            errors.append(f"docs/field-notes.json: invalid JSON ({exc})")
-        else:
-            from field_notes import validate_field_notes_data
+    from field_notes import read_posts
 
-            for err in validate_field_notes_data(
-                fn_data,
-                valid_paper_ids=set(loaded.keys()),
-                hub_projects=hub_project_hosts,
-            ):
-                errors.append(f"docs/field-notes.json: {err}")
+    errors.extend(read_posts(root, paper_ids=set(loaded))[1])
 
     errors.extend(check_privacy_and_secrets(root))
     return errors

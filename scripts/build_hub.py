@@ -28,12 +28,13 @@ import urllib.request
 
 from contributor_pages import (
     contributor_handle,
+    contributor_names,
     render_hub_contributor_page,
     render_hub_directory_card,
     render_profiles_json,
 )
 from credits_feed import validate_credits_feed
-from field_notes import FIELD_NOTES_PATH, load_field_notes, load_hub_project_registry
+from field_notes import load_posts
 from validate import DATE_RE, PROFILE_HANDLE_RE
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -1318,10 +1319,8 @@ def apply_cross_project_portfolios(
         return {}
 
     profiles_by_handle, profiles_by_slug = _load_repo_profiles(root)
-    hub_registry = load_hub_project_registry(root)
-    hub_hosts = {proj: host for proj, (_, host) in hub_registry.items()} if hub_registry else None
     notes_by_slug: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for note in load_field_notes(root / FIELD_NOTES_PATH, hub_projects=hub_hosts):
+    for note in load_posts(root, names=contributor_names([], profiles_by_handle)):
         nslug = contributor_handle(note.get("handle"))
         if nslug:
             notes_by_slug[nslug].append(note)
@@ -1334,7 +1333,8 @@ def apply_cross_project_portfolios(
     for slug in sorted(all_portfolios.keys()):
         summaries = all_portfolios[slug]
         page_path = contributors_dir / slug / "index.html"
-        if page_path.is_file():
+        # Someone with only a post and Seed42 credits has a page here without a board history.
+        if page_path.is_file() and 'id="history"' in page_path.read_text(encoding="utf-8"):
             if len(summaries) > 1:
                 updated = enrich_contributor_page(page_path.read_text(encoding="utf-8"), summaries)
                 page_path.write_text(updated, encoding="utf-8")

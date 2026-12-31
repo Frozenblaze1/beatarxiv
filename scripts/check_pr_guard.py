@@ -38,6 +38,9 @@ ALLOW_NEW_FILE = [
     re.compile(rf"^families/{SLUG}\.json\Z"),
 ]
 
+# A post lives in its author's own folder: posts/<github-login>/<slug>.md
+LOGIN_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,38}\Z")
+
 # Fields of an existing paper.json that outside PRs must not change (dotted paths).
 PROTECTED_PAPER_FIELDS = (
     "arxiv_id",
@@ -78,6 +81,12 @@ REGULAR_FILE_MODE = "100644"
 def _git(repo: Path, *args: str) -> str:
     proc = subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True, check=True)
     return proc.stdout
+
+
+def own_post_pattern(pr_author: str) -> re.Pattern[str] | None:
+    """Pattern for the post files this GitHub login may add or edit."""
+    login = pr_author.lower()
+    return re.compile(rf"^posts/{re.escape(login)}/{SLUG}\.md\Z") if LOGIN_RE.fullmatch(login) else None
 
 
 def _merge_base(repo: Path, base_sha: str, head_sha: str) -> str:
@@ -325,6 +334,7 @@ def check_protected_paths(
         p.split("/")[1] for p in [*mb_paths, *base_paths] if p.count("/") >= 2
     }
     own_profile = f"profiles/{pr_author.lower()}.json" if pr_author else None
+    own_post = own_post_pattern(pr_author)
     changes = changed_files(repo, base_sha, head_sha)
 
     for status, path in changes:
@@ -338,6 +348,8 @@ def check_protected_paths(
         if any(r.fullmatch(path) for r in ALLOW_ANY_PAPER):
             continue
         if own_profile and path == own_profile:
+            continue
+        if own_post and own_post.fullmatch(path):
             continue
         if any(r.fullmatch(path) for r in ALLOW_NEW_PAPER) and path.split("/")[1] not in existing_papers:
             continue
